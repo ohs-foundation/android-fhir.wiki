@@ -2,7 +2,7 @@ The product roadmap is where you can learn about what features are being working
 
 ## Guide to the roadmap
 
-Every item on the roadmap is an issue, with a label that indicates each of the following:
+Every item on the roadmap relates to one or more issues on the individual feature area project boards, with a label that indicates each of the following:
 * A **release phase** that describes the next expected phase of the roadmap item. See below for a guide to release phases.
 * A **feature area** that indicates the specific library to which the item belongs. For a list of feature areas, see below.
 
@@ -26,7 +26,7 @@ The roadmap is arranged on a project board to give a sense for how far out each 
 ## Feature areas
 The SDK is designed in a modular fashion to enable developers to layer in a rich set of features for building FHIR native mobile solutions. The feature areas, which are packaged as separate libraries are defined as follows:
 
-+ Core SDK: includes APIs for managing FHIR resources (using FHIR protos), interacting with the storage layer (sqllite db), searching and syncing
-+ Data Capture Library: Implementation of the FHIR SDC specification for interacting with Questionnaires
-+ CQL Library: Planning to separate into CQL Library using https://github.com/DBCG/cql_engine
-+ Smart Guidelines Library: Identified as a future feature area to support the [WHO Smart Guidelines content](https://www.who.int/news/item/18-02-2021-from-paper-to-digital-pathway-who-launches-first-smart-guidelines) 
++ **Core SDK:** includes APIs for managing FHIR resources (using FHIR protos), interacting with the storage layer (sqllite db), searching and syncing
++ **Data Capture Library:** Implementation of the FHIR SDC specification for interacting with Questionnaires
++ **CQL Library:** Planning to separate into CQL Library using https://github.com/DBCG/cql_engine
++ **Smart Guidelines Library:** Identified as a future feature area to support the [WHO Smart Guidelines content](https://www.who.int/news/item/18-02-2021-from-paper-to-digital-pathway-who-launches-first-smart-guidelines) 
