@@ -1,16 +1,32 @@
-## SDK Design
+The product roadmap is where you can learn about what features are being working on, what stage they're in, and release timelines. Have any questions or comments about items on the roadmap? Share feedback
 
-The SDK is designed in a modular fashion to layer in a rich set of features for building FHIR native mobile solutions. The repository is split into two libraries: Core SDK, Data Capture with a current proposal to create a new library for CQL.
+## Guide to the roadmap
 
-The initial set of features has been developed in consultation with a consortium of development partners. The current set of features being developed include:
+Every item on the roadmap is an issue, with a label that indicates each of the following:
+* A **release phase** that describes the next expected phase of the roadmap item. See below for a guide to release phases.
+* A **feature area** that indicates the specific library to which the item belongs. For a list of feature areas, see below.
 
-+ Data Access API (FHIR resource management using FHIR protos)
-+ Storage API (via Sqlite DB)
-+ Sync API (sync capabilities to a FHIR server)
-+ Search API
-+ Data Capture API (Structured Data Capture library)
-+ CQL Engine API (Planning to separate into CQL Library using https://github.com/DBCG/cql_engine)
-+ Smart Guidelines API (future support: see https://www.who.int/news/item/18-02-2021-from-paper-to-digital-pathway-who-launches-first-smart-guidelines) 
+## Release phases
+Release phases indicate the stages that the product or feature goes through, from early testing to general availability.
+* **alpha**: Primarily for testing and feedback
+Features still under heavy development, and subject to change. Not for production use, and no documentation provided.
+* **beta**: Available in full or limited capacity
+Features mostly complete and documented.
+* **ga**: Generally available
+Confidence within that community that this is ready for production use. Implementer able to provide support or leverage open source community
 
-## Roadmap
-The current plan is for alpha release of the Core SDK
+Some features will be in exploratory stages, and have no timeframe available. These are included in the roadmap for early feedback. These are marked as follows:
+
+* **in design**: Feature in discovery phase. We have decided to build this feature, but are still figuring out how.
+* **exploring**: Feature under consideration. We are considering building this feature, and gathering feedback on it or doing R&D.
+
+## Roadmap stages
+The roadmap is arranged on a project board to give a sense for how far out each item is on the horizon (broken down by quarters). This is just indicative at this stage and is subject to change, especially further out on the timeline. There is also a specific board for exploratory items where no current timeline has been decided.
+
+## Feature areas
+The SDK is designed in a modular fashion to enable developers to layer in a rich set of features for building FHIR native mobile solutions. The feature areas, which are packaged as separate libraries are defined as follows:
+
++ Core SDK: includes APIs for managing FHIR resources (using FHIR protos), interacting with the storage layer (sqllite db), searching and syncing
++ Data Capture Library: Implementation of the FHIR SDC specification for interacting with Questionnaires
++ CQL Library: Planning to separate into CQL Library using https://github.com/DBCG/cql_engine
++ Smart Guidelines Library: Identified as a future feature area to support the [WHO Smart Guidelines content](https://www.who.int/news/item/18-02-2021-from-paper-to-digital-pathway-who-launches-first-smart-guidelines) 
