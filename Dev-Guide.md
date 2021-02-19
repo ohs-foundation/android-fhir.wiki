@@ -7,7 +7,7 @@
 
 ## Naming conventions
 
-We follow the naming convention 
+We follow the following naming convention for our test cases:
 ```
 methodName_conditionUnderTest_expectedBehavior
 ```
