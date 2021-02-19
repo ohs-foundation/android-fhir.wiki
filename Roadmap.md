@@ -1,4 +1,4 @@
-The product roadmap is where you can learn about what features are being working on, what stage they're in, and release timelines. Have any questions or comments about items on the roadmap? Share feedback
+The [product roadmap board](https://github.com/google/android-fhir/projects/7) is where you can learn about what features are being working on, what stage they're in, and release timelines. Have any questions or comments about items on the roadmap or want to know how to get involved? Please use the [discussions section](https://github.com/google/android-fhir/discussions), or email us at <android-fhir-sdk-feedback@google.com>.
 
 ## Guide to the roadmap
 
