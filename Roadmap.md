@@ -21,7 +21,7 @@ Some features will be in exploratory stages, and have no timeframe available. Th
 * **exploring**: Feature under consideration. We are considering building this feature, and gathering feedback on it or doing R&D.
 
 ## Roadmap stages
-The roadmap is arranged on a project board to give a sense for how far out each item is on the horizon (broken down by quarters). This is just indicative at this stage and is subject to change, especially further out on the timeline. There is also a specific board for exploratory items where no current timeline has been decided.
+The roadmap is arranged on a [project board](https://github.com/google/android-fhir/projects/7) to give a sense for how far out each item is on the horizon (broken down by quarters). **This is just indicative at this stage and is subject to change**, especially further out on the timeline. There is also a specific column for exploratory R&D items where no current timeline has been decided.
 
 ## Feature areas
 The SDK is designed in a modular fashion to enable developers to layer in a rich set of features for building FHIR native mobile solutions. The feature areas, which are packaged as separate libraries are defined as follows:
