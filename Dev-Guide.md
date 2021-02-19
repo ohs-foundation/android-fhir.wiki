@@ -5,7 +5,9 @@
 
 # Testing
 
-## Naming conventions
+## Unit Tests
+
+### Naming conventions
 
 We follow the following naming convention for our test cases:
 ```
@@ -17,5 +19,3 @@ For example:
 isNumberEven_one_shouldReturnFalse
 isNumberEven_two_shouldReturnTrue
 ```
-
-
