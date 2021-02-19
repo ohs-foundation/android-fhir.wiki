@@ -2,7 +2,8 @@ The [product roadmap board](https://github.com/google/android-fhir/projects/7) i
 
 ## Guide to the roadmap
 
-Every item on the roadmap relates to one or more issues on the individual feature area project boards, with a label that indicates each of the following:
+Every item pre-fixed with [Roadmap] relates to one or more issues on individual feature area project boards, with a label that indicates each of the following:
+
 * A **release phase** that describes the next expected phase of the roadmap item. See below for a guide to release phases.
 * A **feature area** that indicates the specific library to which the item belongs. For a list of feature areas, see below.
 
