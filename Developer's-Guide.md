@@ -5,10 +5,10 @@
 
 ## Branch Naming
 
-Create a new branch using the following naming convention
+Create a new branch using the following naming convention:
 
 ```
-your intials/feature-name
+intials/feature-name
 ```
 
 For example:
