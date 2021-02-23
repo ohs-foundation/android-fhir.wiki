@@ -56,7 +56,7 @@ addlicense -c "Google LLC" -l apache .
 
 # Code Reviews
 
-The code can only be merged if all of the following requirements are met:
+PRs can only be merged if all of the following requirements are met:
 * Require approval from [code owners](https://github.com/google/android-fhir/blob/master/CODEOWNERS)
 * Require status checks to pass before merging
 * Require branches to be up to date before merging
