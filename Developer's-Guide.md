@@ -48,7 +48,7 @@ and run the following command to apply fixes to the violations:
 ```
 
 ## License Headers
-Spotless maintains the license headers for Java and Kotlin files. Use addlicense to maintain license headers in other files:
+Spotless maintains the license headers for Kotlin files. Use addlicense to maintain license headers in other files:
 
 ```
 addlicense -c "Google LLC" -l apache .
