@@ -1,7 +1,7 @@
 # Common build problems
 1. Build failed java heap space
 
-   Set `org.gradle.jvmargs=-Xmx2048m` in project gradle.properties . If it still fails you can further increase the memory 
+   Set `org.gradle.jvmargs=-Xmx2048m` in project gradle.properties . If it still fails you can further increase the memory.
 
 2.  More than one file was found with OS independent path 'mozilla/public-suffix-list.txt'.
 
