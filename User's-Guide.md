@@ -1,3 +1,12 @@
+# Usage
+
+```
+dependencies {
+    ...
+    implementation 'com.google.android.fhir:data-capture:0.1.0-alpha01'
+}
+```
+
 # Common build problems
 1. Build failed java heap space
 
