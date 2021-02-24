@@ -1,10 +1,9 @@
 # Usage
 
-Gradle:
+To use the SDC library, add the following to your `build.gradle` script:
 
 ```
 dependencies {
-    ...
     implementation 'com.google.android.fhir:data-capture:0.1.0-alpha01'
 }
 ```
