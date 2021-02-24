@@ -1,1 +1,12 @@
-This page details how to use the libraries.
+# Common build problems
+1. Build failed java heap space
+
+   Set `org.gradle.jvmargs=-Xmx12800M` in project gradle.properties
+
+2.  More than one file was found with OS independent path 'mozilla/public-suffix-list.txt'.
+
+    Add this line to the packagingOptions in the build.gradle of you app
+
+    `packagingOptions {
+            exclude 'mozilla/public-suffix-list.txt'
+        }`
