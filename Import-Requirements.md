@@ -1,0 +1,1 @@
+Import requirement is single name import. To set single name import, go to File -> Settings -> Editor -> Code Style -> Kotlin -> Imports and in Top-level Symbols section and in Java statics and Enum Members section select Use single name import option. Click Apply and OK. Now the right import option has been set.
