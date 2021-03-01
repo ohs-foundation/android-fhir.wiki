@@ -1,5 +1,5 @@
 # Set Up
-* Kotlin indentation of 4 spaces
+* Kotlin indentation of 4 spaces. To set indentation as 4, go to File -> Settings -> Editor -> Code Style -> Kotlin -> Tabs and Indents and set Tab size, Indent,and Continuation indent all three fields to four. Click Apply and OK. Now the indentation has been set to 4. Press Ctrl+Alt+l to auto indent lines or go to Code in Android Studio from Toolbar and select auto indent lines, both ways the code will be indented as per the required indentation
 
 # Development
 
