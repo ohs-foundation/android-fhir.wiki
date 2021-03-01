@@ -8,6 +8,9 @@ dependencies {
 }
 ```
 
+# Customization
+1. Dimensions defined in values/dimens.xml belonging to the SDC library can be overridden by defining `<dimen tools:override="true" name="item_name_in_SDC">"any_value"</dimen>` in the application values/dimens.xml file.
+
 # Common build problems
 1. Build failed java heap space
 
