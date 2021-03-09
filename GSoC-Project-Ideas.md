@@ -1,3 +1,5 @@
+This page contains projects for the Google Summer of Code. Please refer to the application website for contacting the team.
+
 # Projects
 1. [CQL Library for Android](#cql-library-for-android)
 2. [SDC Population](#sdc-population)
