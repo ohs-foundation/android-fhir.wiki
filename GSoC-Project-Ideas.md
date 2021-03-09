@@ -168,7 +168,7 @@ To encourage adoption of the Android FHIR SDK and the use of best practices arou
 ## Skills required / preferred
 ### Required:
 * Android development especially Android UI experience
-## Preferred:
+### Preferred:
 * Kotlin
 ## Possible mentors
 * Jing (Google) / Ronald (Ona)
