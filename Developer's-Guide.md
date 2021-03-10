@@ -6,7 +6,7 @@ The codebase follows [google-java-format](https://github.com/google/google-java-
 
 1. Install and configure the [ktfmt plugin](https://github.com/facebookincubator/ktfmt) in Android Studio by following these steps:
     1. Go to Android Studio's `Settings` (or `Preferences`), select the `Plugins` category, click the `Marketplace` tab, search for the `ktfmt` plugin, and click the `Install` button
-    1. In Android Studio's `Settings` (or `Preferences`), go to `Editor` -> `ktfmt Settings`, tick `Enable ktfmt`, change the `Code style` to `Google (Internal)`, and click `OK`
+    1. In Android Studio's `Settings` (or `Preferences`), go to `Editor` → `ktfmt Settings`, tick `Enable ktfmt`, change the `Code style` to `Google (Internal)`, and click `OK`
 1. Indent 2 spaces. In Android Studio's `Settings` (or `Preferences`), go to `Editor` -> `Code Style` -> `Kotlin` -> `Tabs and Indents`, set `Tab size`, `Indent` and `Continuation indent` to `2`, and click `OK`.
 1. Use single name import. In Android Studio's `Settings` (or `Preferences`), go to `Editor` -> `Code Style` -> `Kotlin` -> `Imports`, in `Top-level Symbols` and `Java statics and Enum Members` sections select `Use single name import` option, and click `OK`.
 
