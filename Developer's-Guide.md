@@ -2,8 +2,8 @@
 
 ## Kotlin coding conventions
 1. Install and configure the [ktfmt plugin](https://github.com/facebookincubator/ktfmt) in Android Studio by following these steps:
-  1.1 Go to Android Studio's `Settings` (or `Preferences`), select the `Plugins` category, click the `Marketplace` tab, search for the `ktfmt` plugin, and click the `Install` button
-  1.1 In Android Studio's `Settings` (or `Preferences`), select the `Editor` cateogry, select `ktfmt Settings`, tick `Enable ktfmt`, and change the `Code style` to `Google (Internal)`, and click `OK`
+    1. Go to Android Studio's `Settings` (or `Preferences`), select the `Plugins` category, click the `Marketplace` tab, search for the `ktfmt` plugin, and click the `Install` button
+    1. In Android Studio's `Settings` (or `Preferences`), select the `Editor` cateogry, select `ktfmt Settings`, tick `Enable ktfmt`, and change the `Code style` to `Google (Internal)`, and click `OK`
 1. Configure Kotlin indentation to 2 spaces. Go to File -> Settings -> Editor -> Code Style -> Kotlin -> Tabs and Indents and set Tab size, Indent,and Continuation indent all three fields to four.
 1. Import requirement is single name import. To set single name import, go to File -> Settings -> Editor -> Code Style -> Kotlin -> Imports and in Top-level Symbols section and in Java statics and Enum Members section select Use single name import option. Click Apply and OK. Now the right import option has been set.
 
