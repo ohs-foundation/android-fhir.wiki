@@ -1,6 +1,9 @@
 # Setup
 
 ## Kotlin coding conventions
+
+The codebase follows [google-java-format](https://github.com/google/google-java-format). The reason that we have chosen to follow it instead of the [Kotlin coding conventions](https://kotlinlang.org/docs/coding-conventions.html) is that google-java-format is strict and deterministic and therefore removes formatting concerns for developers altogether. Follow these steps to set up your Android Studio:
+
 1. Install and configure the [ktfmt plugin](https://github.com/facebookincubator/ktfmt) in Android Studio by following these steps:
     1. Go to Android Studio's `Settings` (or `Preferences`), select the `Plugins` category, click the `Marketplace` tab, search for the `ktfmt` plugin, and click the `Install` button
     1. In Android Studio's `Settings` (or `Preferences`), select the `Editor` cateogry, select `ktfmt Settings`, tick `Enable ktfmt`, and change the `Code style` to `Google (Internal)`, and click `OK`
