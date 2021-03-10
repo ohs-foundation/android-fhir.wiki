@@ -1,6 +1,10 @@
 # Set Up
-* Kotlin indentation of 4 spaces. To set indentation as 4, go to File -> Settings -> Editor -> Code Style -> Kotlin -> Tabs and Indents and set Tab size, Indent,and Continuation indent all three fields to four. Click Apply and OK. Now the indentation has been set to 4. Press Ctrl+Alt+l to auto indent lines or go to Code in Android Studio from Toolbar and select auto indent lines, both ways the code will be indented as per the required indentation
 
+## Kotlin coding style
+* Install and configure the [ktfmt plugin](https://github.com/facebookincubator/ktfmt) in Android Studio by following these steps:
+  1. Go to your IDE's settings, select the `Plugins` category, click the Marketplace tab, search for the ktfmt plugin, and click the Install button
+  1. In your IDE's settings, select the `Editor` cateogry, select `ktfmt Settings`, tick `Enable ktfmt`, and change the Code style to `Google (Internal)`, and click OK
+* Kotlin indentation of 4 spaces. To set indentation as 4, go to File -> Settings -> Editor -> Code Style -> Kotlin -> Tabs and Indents and set Tab size, Indent,and Continuation indent all three fields to four. Click Apply and OK. Now the indentation has been set to 4. Press Ctrl+Alt+l to auto indent lines or go to Code in Android Studio from Toolbar and select auto indent lines, both ways the code will be indented as per the required indentation
 * Import requirement is single name import. To set single name import, go to File -> Settings -> Editor -> Code Style -> Kotlin -> Imports and in Top-level Symbols section and in Java statics and Enum Members section select Use single name import option. Click Apply and OK. Now the right import option has been set.
 
 # Development
