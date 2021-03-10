@@ -7,10 +7,10 @@ The codebase follows [google-java-format](https://github.com/google/google-java-
 1. Install and configure the [ktfmt plugin](https://github.com/facebookincubator/ktfmt) in Android Studio by following these steps:
     1. Go to Android Studio's `Settings` (or `Preferences`), select the `Plugins` category, click the `Marketplace` tab, search for the `ktfmt` plugin, and click the `Install` button
     1. In Android Studio's `Settings` (or `Preferences`), go to `Editor` → `ktfmt Settings`, tick `Enable ktfmt`, change the `Code style` to `Google (Internal)`, and click `OK`
-1. Indent 2 spaces. In Android Studio's `Settings` (or `Preferences`), go to `Editor` -> `Code Style` -> `Kotlin` -> `Tabs and Indents`, set `Tab size`, `Indent` and `Continuation indent` to `2`, and click `OK`.
-1. Use single name import. In Android Studio's `Settings` (or `Preferences`), go to `Editor` -> `Code Style` -> `Kotlin` -> `Imports`, in `Top-level Symbols` and `Java statics and Enum Members` sections select `Use single name import` option, and click `OK`.
+1. Indent 2 spaces. In Android Studio's `Settings` (or `Preferences`), go to `Editor` → `Code Style` → `Kotlin` → `Tabs and Indents`, set `Tab size`, `Indent` and `Continuation indent` to `2`, and click `OK`.
+1. Use single name import. In Android Studio's `Settings` (or `Preferences`), go to `Editor` → `Code Style` → `Kotlin` → `Imports`, in `Top-level Symbols` and `Java statics and Enum Members` sections select `Use single name import` option, and click `OK`.
 
-Press Ctrl+Alt+l to auto indent lines or go to Code in Android Studio from Toolbar and select auto indent lines, both ways the code will be indented as per the required indentation
+Now you can go to `Code` → `Reformat code`, or press `Ctrl+Alt+L` (`⌘+⌥+L` for Mac) to automatically format code in Android Studio.
 
 # Development
 
