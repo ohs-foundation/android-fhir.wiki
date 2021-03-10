@@ -2,13 +2,13 @@
 
 ## Kotlin coding conventions
 
-The codebase follows [google-java-format](https://github.com/google/google-java-format). The reason that we have chosen to follow it instead of the [Kotlin coding conventions](https://kotlinlang.org/docs/coding-conventions.html) is that google-java-format is strict and deterministic and therefore removes formatting concerns for developers altogether. Follow these steps to set up your Android Studio:
+The codebase follows [google-java-format](https://github.com/google/google-java-format) instead of the [Kotlin coding conventions](https://kotlinlang.org/docs/coding-conventions.html) because google-java-format is strict and deterministic, and therefore removes formatting as a concern for developers altogether. Follow these steps to set up your Android Studio:
 
 1. Install and configure the [ktfmt plugin](https://github.com/facebookincubator/ktfmt) in Android Studio by following these steps:
     1. Go to Android Studio's `Settings` (or `Preferences`), select the `Plugins` category, click the `Marketplace` tab, search for the `ktfmt` plugin, and click the `Install` button
-    1. In Android Studio's `Settings` (or `Preferences`), select the `Editor` cateogry, select `ktfmt Settings`, tick `Enable ktfmt`, and change the `Code style` to `Google (Internal)`, and click `OK`
-1. Configure Kotlin indentation to 2 spaces. Go to File -> Settings -> Editor -> Code Style -> Kotlin -> Tabs and Indents and set Tab size, Indent,and Continuation indent all three fields to four.
-1. Import requirement is single name import. To set single name import, go to File -> Settings -> Editor -> Code Style -> Kotlin -> Imports and in Top-level Symbols section and in Java statics and Enum Members section select Use single name import option. Click Apply and OK. Now the right import option has been set.
+    1. In Android Studio's `Settings` (or `Preferences`), go to `Editor` -> `ktfmt Settings`, tick `Enable ktfmt`, change the `Code style` to `Google (Internal)`, and click `OK`
+1. Indent 2 spaces. In Android Studio's `Settings` (or `Preferences`), go to `Editor` -> `Code Style` -> `Kotlin` -> `Tabs and Indents`, set `Tab size`, `Indent` and `Continuation indent` to `2`, and click `OK`.
+1. Use single name import. In Android Studio's `Settings` (or `Preferences`), go to `Editor` -> `Code Style` -> `Kotlin` -> `Imports`, in `Top-level Symbols` and `Java statics and Enum Members` sections select `Use single name import` option, and click `OK`.
 
 Press Ctrl+Alt+l to auto indent lines or go to Code in Android Studio from Toolbar and select auto indent lines, both ways the code will be indented as per the required indentation
 
