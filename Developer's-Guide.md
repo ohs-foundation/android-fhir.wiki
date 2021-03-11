@@ -1,5 +1,9 @@
 # Setup
 
+## Android Studio
+
+Use Android Studio 4.2+.
+
 ## Kotlin coding conventions
 
 The codebase follows [google-java-format](https://github.com/google/google-java-format) instead of the [Kotlin coding conventions](https://kotlinlang.org/docs/coding-conventions.html) because google-java-format is strict and deterministic, and therefore removes formatting as a concern for developers altogether. Follow these steps to set up your Android Studio:
