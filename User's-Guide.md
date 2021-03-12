@@ -1,4 +1,4 @@
-# Usage
+# Add the Android FHIR SDK dependency to your project
 
 ## Google Maven
 
