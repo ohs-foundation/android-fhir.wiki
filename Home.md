@@ -9,5 +9,5 @@ Welcome to the android-fhir wiki!
 # Resources
 
 * [Zulip FHIR chat](https://chat.fhir.org/) has the following streams that are relevant to this codebase:
-* > [#android](https://chat.fhir.org/#narrow/stream/276344-android)
-* > [#implementers](https://chat.fhir.org/#narrow/stream/179166-implementers)
+   * [#android](https://chat.fhir.org/#narrow/stream/276344-android)
+   * [#implementers](https://chat.fhir.org/#narrow/stream/179166-implementers)
