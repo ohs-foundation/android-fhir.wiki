@@ -11,3 +11,4 @@ Welcome to the android-fhir wiki!
 * [Zulip FHIR chat](https://chat.fhir.org/) has the following streams that are relevant to this codebase:
    * [#android](https://chat.fhir.org/#narrow/stream/276344-android)
    * [#implementers](https://chat.fhir.org/#narrow/stream/179166-implementers)
+   * [#questionnaire](https://chat.fhir.org/#narrow/stream/179255-questionnaire) for the SDC library and gallery
