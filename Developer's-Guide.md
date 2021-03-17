@@ -4,7 +4,7 @@
 
 Use Android Studio 4.2+.
 
-## Kotlin coding conventions
+## Kotlin style
 
 The codebase follows [google-java-format](https://github.com/google/google-java-format) instead of the [Kotlin coding conventions](https://kotlinlang.org/docs/coding-conventions.html) because google-java-format is strict and deterministic, and therefore removes formatting as a concern for developers altogether. Follow these steps to set up your Android Studio:
 
@@ -15,6 +15,10 @@ The codebase follows [google-java-format](https://github.com/google/google-java-
 1. Use single name import. In Android Studio's `Settings` (or `Preferences`), go to `Editor` → `Code Style` → `Kotlin` → `Imports`, in `Top-level Symbols` and `Java statics and Enum Members` sections select `Use single name import` option, and click `OK`.
 
 Now you can go to `Code` → `Reformat code`, or press `Ctrl+Alt+L` (`⌘+⌥+L` for Mac) to automatically format code in Android Studio.
+
+## XML style
+
+We use [prettier](https://prettier.io/)'s [XML plugin](https://github.com/prettier/plugin-xml) to format the XML code. At the moment we have not discovered an Android Studio style configuration that would produce the same result. As a result, please run `./gradlew spotlessApply` to format the XML files.
 
 # Development
 
