@@ -4,6 +4,10 @@
 
 Use Android Studio 4.2+.
 
+## Node.js
+
+Install Node.js (e.g. [via package manager](https://nodejs.org/en/download/package-manager/)) which is needed for the `prettier` plugin we use to format `XML` files.
+
 ## Kotlin style
 
 The codebase follows [google-java-format](https://github.com/google/google-java-format) instead of the [Kotlin coding conventions](https://kotlinlang.org/docs/coding-conventions.html) because google-java-format is strict and deterministic, and therefore removes formatting as a concern for developers altogether. Follow these steps to set up your Android Studio:
