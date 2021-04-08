@@ -10,6 +10,32 @@ dependencies {
 }
 ```
 
+## Using a local build of the library
+
+Assuming that the Project directory structure is Project/libs Project/app
+
+1. Clone the android-fhir repository
+2. Make the Project
+3. Locate the aar eg: You will find the core.aar in android-fhir\core\build\outputs 
+4. Copy the aar to the Project/libs directory 
+
+5. edit build.gradle of the Project
+
+```
+allprojects {
+    repositories {
+        google()
+        jcenter()
+        flatDir {
+            dirs '../libs'
+        }
+        
+    }
+}
+```
+And then you can import the library in your app / module by adding it as a dependency in the build.gradle (app)
+    implementation(name:'aar_name', ext:'aar')
+
 ## Using snapshots
 
 If you want to use an unreleased version of android-fhir, you can do so by downloading the maven repository that is created in each build.
