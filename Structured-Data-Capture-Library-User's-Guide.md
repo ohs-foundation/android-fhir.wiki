@@ -54,6 +54,25 @@ repositories {
 
 These artifacts are versioned as a combination of the current version + buildid (e.g. `0.1.0-alpha01-build_123`). You can find the version in the zip file by checking the contents of it and update your build file to match that version.
 
+# Add a `QuestionnaireFragment`
+
+The following code snippet renders a questionnaire using a FHIR questionnaire resource and an optional questionnaire response resource.
+
+```
+if (savedInstanceState == null) {
+    val fragment = QuestionnaireFragment()
+    fragment.arguments = bundleOf(
+        QuestionnaireFragment.BUNDLE_KEY_QUESTIONNAIRE to questionnaireJsonString
+        QuestionnaireFragment.BUNDLE_KEY_QUESTIONNAIRE_RESPONSE to
+            questionnaireResponseJsonString
+    )
+
+    supportFragmentManager.commit {
+        add(R.id.container, fragment, QUESTIONNAIRE_FRAGMENT_TAG)
+    }
+}
+```
+
 # Localization
 The library will attempt to find translations in the questionnaire that match Android's system default locale. However, if you intend to use a custom locale for the questionnaire, you can use `Locale.setDefault` method to override the system default.
 
