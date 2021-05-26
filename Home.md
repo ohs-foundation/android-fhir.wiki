@@ -1,6 +1,6 @@
 Welcome to the android-fhir wiki!
 
-# Android FHIR SDK
+# Project Information
 
 * [Project Roadmap](https://github.com/google/android-fhir/wiki/Roadmap)
 
