@@ -1,18 +1,5 @@
 Welcome to the android-fhir wiki!
 
-# Background
-
-FHIR and implementation guides
-
-* [HL7 FHIR](https://www.hl7.org/fhir/)
-* [Structured Data Capture](http://hl7.org/fhir/us/sdc/)
-* [Clinical Quality Lanugage (CQL)](https://cql.hl7.org/)
-
-Mobile health landscape
-
-* [Digital Health Atlas](https://digitalhealthatlas.org/)
-* [Global Goods Guidebook](https://digitalsquare.org/global-goods-guidebook)
-
 # Android FHIR SDK
 
 * [Project Roadmap](https://github.com/google/android-fhir/wiki/Roadmap)
@@ -24,6 +11,19 @@ Mobile health landscape
 * [Developer's guide](https://github.com/google/android-fhir/wiki/Developer's-Guide)
 
 # Resources
+
+FHIR and implementation guides
+
+* [HL7 FHIR](https://www.hl7.org/fhir/)
+* [Structured Data Capture](http://hl7.org/fhir/us/sdc/)
+* [Clinical Quality Lanugage (CQL)](https://cql.hl7.org/)
+
+More on mobile health landscape
+
+* [Digital Health Atlas](https://digitalhealthatlas.org/)
+* [Global Goods Guidebook](https://digitalsquare.org/global-goods-guidebook)
+
+Communities
 
 * [Zulip FHIR chat](https://chat.fhir.org/) has the following streams that are relevant to this codebase:
    * [#android](https://chat.fhir.org/#narrow/stream/276344-android)
