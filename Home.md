@@ -13,9 +13,12 @@ Mobile health landscape
 * [Digital Health Atlas](https://digitalhealthatlas.org/)
 * [Global Goods Guidebook](https://digitalsquare.org/global-goods-guidebook)
 
-# Guides
+# Android FHIR SDK
 
 * [Project Roadmap](https://github.com/google/android-fhir/wiki/Roadmap)
+
+# Guides
+
 * [FHIR Engine Library User's guide](https://github.com/google/android-fhir/wiki/FHIR-Engine-Library-User's-Guide)
 * [Structured Data Capture Library User's guide](https://github.com/google/android-fhir/wiki/Structured-Data-Capture-Library-User's-Guide)
 * [Developer's guide](https://github.com/google/android-fhir/wiki/Developer's-Guide)
