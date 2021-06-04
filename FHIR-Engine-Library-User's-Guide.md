@@ -4,7 +4,7 @@ To use the FHIR engine library, add the following dependency to your build scrip
 
 ```
 dependencies {
-  implementation("com.google.android.fhir:engine:0.1.0-alpha01")
+  implementation("com.google.android.fhir:engine:0.1.0-alpha02")
 }
 ```
 
