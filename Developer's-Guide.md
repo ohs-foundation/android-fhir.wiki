@@ -87,3 +87,17 @@ PRs can only be merged if all of the following requirements are met:
 * Require approval from [code owners](https://github.com/google/android-fhir/blob/master/CODEOWNERS)
 * Require status checks to pass before merging
 * Require branches to be up to date before merging
+
+# Use unreleased GitHub build (for development/testing only)
+
+Each GitHub build of the project also contains a maven repository. You can access unreleased features by downloading it and including it in your project. To acquire the maven repository, go the the [actions](https://github.com/google/android-fhir/actions) page, and click on the build you want. In the build `artifacts` dropdown, you will find a `maven-repository.zip` file. After downloading and extracting it to a local folder, you can add it to your gradle setup via:
+
+```
+repositories {
+  maven {
+    url "file:///<path to the unzipped folder>"
+  }
+}
+```
+
+These artifacts are versioned as a combination of the current version + buildid (e.g. `0.1.0-alpha01-build_123`). You can find the version in the zip file by checking the contents of it and update your build file to match that version.
