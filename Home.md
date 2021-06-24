@@ -9,6 +9,7 @@ Welcome to the android-fhir wiki!
 * [FHIR Engine Library User's guide](https://github.com/google/android-fhir/wiki/FHIR-Engine-Library-User's-Guide)
 * [Structured Data Capture Library User's guide](https://github.com/google/android-fhir/wiki/Structured-Data-Capture-Library-User's-Guide)
 * [Developer's guide](https://github.com/google/android-fhir/wiki/Developer's-Guide)
+* [FAQ](https://github.com/google/android-fhir/wiki/FAQ)
 
 # Resources
 
