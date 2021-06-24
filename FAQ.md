@@ -1,4 +1,4 @@
-[1. Do I have control of the data collected using the SDK?](#do-i-have-control-of-the-data-collected-using-the-sdk)
+[1. Do I have control of the data collected using the SDK?](#1-do-i-have-control-of-the-data-collected-using-the-sdk)
 
 ## 1. Do I have control of the data collected using the SDK?
 
