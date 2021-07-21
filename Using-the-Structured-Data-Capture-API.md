@@ -6,10 +6,10 @@ This library is a partial implementation of the Structured Data Capture FHIR IG 
 3. Support for extracting data elements from a completed QuestionnaireResponse to generate other FHIR resources such as Observations, Conditions, Allergies etc via [Definition Based Extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html#definition-extract)
 
 ## Authoring FHIR Questionnaires
-There are a number of existing tools that can be used to author FHIR Questionnaires. 
+There are a number of existing tools that can be used to author FHIR Questionnaires. The FHIR website has a list of tools including https://lhcforms.nlm.nih.gov/
 
 ## Common SDC Examples
-Pagination
-Auto-complete (filter forward)
-Definition Based Extraction
+* Pagination
+* Auto-complete (filter forward)
+* Definition Based Extraction
 
