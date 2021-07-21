@@ -5,7 +5,8 @@ This library is a partial implementation of the Structured Data Capture FHIR IG 
 2. Support for populating questionnaires from existing clinical data based on the current patient, encounter via [Expression Based Population](http://build.fhir.org/ig/HL7/sdc/populate.html#exp-pop)
 3. Support for extracting data elements from a completed QuestionnaireResponse to generate other FHIR resources such as Observations, Conditions, Allergies etc via [Definition Based Extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html#definition-extract)
 
-## Authoring Questionnaires to use SDC components
+## Authoring FHIR Questionnaires
+There are a number of existing tools that can be used to author FHIR Questionnaires. 
 
 ## Common SDC Examples
 Pagination
