@@ -13,11 +13,11 @@ This is the main library for building a mobile based clinical data repository us
 
 ## Add FHIR Engine to your project
 
-To use the FHIR engine library, add the following dependency to your build script:
+To use the FHIR engine library, add the following dependency to your build script. Note: this is based on the latest version at time of writing
 
 ```
 dependencies {
-  implementation("com.google.android.fhir:engine:0.1.0-alpha02")
+  implementation("com.google.android.fhir:engine:0.1.0-alpha04")
 }
 ```
 
@@ -32,26 +32,50 @@ android {
 }
 ```
 
+to create a fhir engine instance as a property:
+
+```
+val fhirEngine: FhirEngine by lazy { FhirEngineBuilder(this).build() }
+```
+
 ## Data Storage (on device database) and Data Access APIs
 We have implemented a SQLite database on Android for FHIR resources. Access to the data is via the Data Access APIs
 
-**Storing a patient** (in Kotlin)
-```
-fhirEngine.save(patient)
-fhirEngine.saveAll(patient1, patient2)
-```
+**Creating and saving a patient** (in Kotlin)
 
-**Database operations** (in Kotlin)
+To create a patient (we use hapi structures lib)
 
-The data access APIs provides CRUD capabilities.
-```
-val patient = fhirEngine.load(Patient::class.java, id: "first-patient")
+val patient = Patient().apply{
+  id = "19682646"
+  gender = Enumerations.AdministrativeGender.MALE
+  name = HumanName().apply {
+    addGiven("Lance")
+    addGiven("Thomas")
+    family = "East"
+  }
+}
 
-patient.gender = Enumeration.AdministrativeGender.MALE
-fhirEngine.update(patient)
+To save a patient using coroutine:
 
-fhirEngine.remove(Patient::class.java, id: "first-patient")
-```
+viewModelScope.launch {
+  fhirEngine.save(resource)
+}
+
+**Updating a patient**
+
+To update an existing patient:
+
+viewModelScope.launch {
+  fhirEngine.update(patient)
+}
+
+**Loading or removing a resource**
+to load or remove a resource, you only need to specify the type and the id
+
+viewModelScope.launch {
+  fhirEngine.load(Patient::class.java, "19682646")
+  fhirEngine.remove(Patient::class.java, "19682646")
+}
 
 ## Search API
 
