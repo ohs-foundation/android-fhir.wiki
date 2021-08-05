@@ -91,3 +91,12 @@ The library will attempt to find translations in the questionnaire that match An
     `packagingOptions {
             exclude 'mozilla/public-suffix-list.txt'
         }`
+
+# Defining custom widgets
+in order to use custom widgets for questionnaires, you can provide your own implementation of `QuestionnaireItemViewHolderFactory` by overriding `getCustomQuestionnaireItemViewHolderFactoryMatchers`. 
+
+[Todo: add code snippet]
+
+* First, create a layout file and use a `QuestionnaireItemViewHolderFactory` that references the layout file. This is where the behavior of the widget is implemented. [See code sample](https://github.com/google/android-fhir/blob/master/datacapturegallery/src/main/java/com/google/android/fhir/datacapture/gallery/CustomNumberPickerFactory.kt)
+* Secondly, create a `QuestionnaireItemViewHolderFactoryMatcher` that matches a questionnaire item to the custom widget. This logic will be called to determine if the custom widget should be used during the rendering of a questionnaire. 
+* Finally, override `getCustomQuestionnaireItemViewHolderFactoryMatchers` and add your fragment to the UI as above.
