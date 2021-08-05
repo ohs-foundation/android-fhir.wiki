@@ -45,6 +45,7 @@ We have implemented a SQLite database on Android for FHIR resources. Access to t
 
 To create a patient (we use hapi structures lib)
 
+```
 val patient = Patient().apply{
   id = "19682646"
   gender = Enumerations.AdministrativeGender.MALE
@@ -54,6 +55,7 @@ val patient = Patient().apply{
     family = "East"
   }
 }
+```
 
 To save a patient using coroutine:
 
@@ -65,23 +67,28 @@ viewModelScope.launch {
 
 To update an existing patient:
 
+```
 viewModelScope.launch {
   fhirEngine.update(patient)
 }
+```
 
 **Loading or removing a resource**
-to load or remove a resource, you only need to specify the type and the id
 
+To load or remove a resource, you only need to specify the type and the id
+
+```
 viewModelScope.launch {
   fhirEngine.load(Patient::class.java, "19682646")
   fhirEngine.remove(Patient::class.java, "19682646")
 }
+```
 
 ## Search API
 
-Provides support for the FHIR search specification. Uses the Kotlin DSL syntax for constructing queries
+Provides support for the FHIR search specification. Uses the Kotlin DSL syntax for constructing queries. The SDK supports all search parameters specified in https://www.hl7.org/fhir/searchparameter-registry.html.
 
-Example: Searching for patients from the city of Nairobi (Kotlin)
+Ex 1: Searching for patients from the city of Nairobi (Kotlin)
 
 ```
 val patients: List<Patient> = fhirEngine.search()
@@ -89,5 +96,21 @@ val patients: List<Patient> = fhirEngine.search()
     .filter(string(Patient.ADDRESS_CITY, ParamPrefixEnum.EQUAL, value: "NAIROBI"))
     .run()
 ```
+
+Ex 2: Search for a resource by search parameters:
+
+```
+val patients = fhirEngine
+  .search<Patient> {
+    filter(Patient.NAME) {
+      modifier = StringFilterModifier.CONTAINS
+      value = "Lance"
+    }
+    sort(Patient.FAMILY, Order.ASCENDING)
+    count = 100
+    from = 0
+  }
+```
+In the above example, the query will return up to 100 patients whose name contains the string "Lance" (case insensitive) and the list will be ordered by family name in ascending order.
 
 ## Sync API
