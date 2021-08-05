@@ -113,4 +113,21 @@ val patients = fhirEngine
 ```
 In the above example, the query will return up to 100 patients whose name contains the string "Lance" (case insensitive) and the list will be ordered by family name in ascending order.
 
+[Todo: explain how to search by different data types? string, number etc and the search modifiers? Add additional examples for common search use cases]
+
 ## Sync API
+
+There are two ways to synchronize with a FHIR server, you can use one-time sync to trigger a sync job on user demand, or schedule a periodic sync job that will synchronize automatically with the FHIR server.
+
+In both cases, you need to provide an implementation of FhirSyncWorker :
+
+```
+class FhirPeriodicSyncWorker(context: Context) : FhirSyncWorker(context) {
+  override fun getFhirEngine() = ...
+  override fun getDataSource() = ...
+  override fun getSyncData() = ...
+}
+```
+in which getFhirEngine() returns the fhir engine instance you created earlier, getDataSource() implements the DataSource interface that specifies how the server returns data. 
+
+For detailed implementation see https://github.com/google/android-fhir/blob/master/reference/src/main/java/com/google/android/fhir/reference/data/FhirPeriodicSyncWorker.kt
