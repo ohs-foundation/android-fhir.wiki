@@ -16,7 +16,7 @@ This is the main library for building a mobile based clinical data repository us
 * SQLite database for FHIR resources
 * Set of Data-Access APIs (create, read, update, and delete) for accessing FHIR resources in the database - [view examples](#data-storage-on-device-database-and-data-access-apis)
 * Search APIs searching FHIR resources in the database - [view examples](#search-api)
-* Sync API for synchronization of resources with a FHIR server
+* [Sync API](#sync-api) for synchronization of resources with a FHIR server
 
 ## Add FHIR Engine to your project
 
