@@ -3,7 +3,7 @@
 For instructions on how to add the data capture library to your project - [see here](Structured-Data-Capture-Library-User's-Guide)
 
 ## Introduction to the SDC API
-This library is a partial implementation of the Structured Data Capture FHIR IG on Android. It includes the UI components and APIs to capture healthcare data using FHIR questionnaires. 
+This library is a partial implementation of the [Structured Data Capture FHIR IG](http://build.fhir.org/ig/HL7/sdc/) on Android. It includes the UI components and APIs to capture healthcare data using FHIR questionnaires. 
 
 The library offers a number of benefits to implementers looking to build FHIR compliant solutions:
 
@@ -20,7 +20,7 @@ There are a number of existing tools that can be used to author FHIR Questionnai
 All of these examples and others are available within the SDC Gallery App. If you would like to contribute other examples please reach out.
 
 ### Questionnaire with different form item controls
-Using the FHIR SDC specification it is possible to author advanced Questionnaires that can be rendered as forms for data input within an application. The following Questionnaire shows the following controls:
+Using the FHIR SDC specification it is possible to author advanced Questionnaires that can be rendered as forms for data input within an application. Some common examples include:
 
 * Drop down lists
 * Auto-complete (filter forward)
@@ -165,6 +165,10 @@ To enable the auto-complete item control, add the following extension.
       ],
 ```
 
+Ex 3: enableWhen
+
+[Todo: add snippet]
+
 ### Pagination
 The pagination extension is useful for constructing multi-step forms from a single Questionnaire. To enable pagination add the extension to a group of items. Reference example [link to gallery app]
 
@@ -280,16 +284,11 @@ The pagination extension is useful for constructing multi-step forms from a sing
   ]
 }
 ```
-
-### How to render a questionnaire from a questionnaire resource
-
-### How to get the questionnaire response
-
-### Definition Based Extraction
-
-### Pre-populate the questionnaire from FHIR Resources
-
-### How to validate the QuestionnaireResponse against the Questionnaire
-
-### How to customise the UI
+[To do]
+* How to render a questionnaire from a questionnaire resource
+* How to get the questionnaire response
+* Definition Based Extraction
+* Pre-populate the questionnaire from FHIR Resources
+* How to validate the QuestionnaireResponse against the Questionnaire
+* How to customise the UI
 
