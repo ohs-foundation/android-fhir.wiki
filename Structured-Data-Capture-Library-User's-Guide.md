@@ -1,16 +1,25 @@
-# Add the Android FHIR SDK dependency to your project
+# Outline:
 
-## Google Maven
+1. [Using the data-capture library in your project](#add-the-data-capture-dependency-to-your-project) 
+2. [Adding a Questionnaire Fragment](#add-a-questionnairefragment)
+3. [Localisation (internationalisation)](#localization)
+4. [Customization](#customization)
+5. [Common problems](#common-problems)
+6. [Using the SDC API](../Using-the-Structured-Data-Capture-API) 
+
+## Add the data-capture dependency to your project
+
+### Google Maven
 
 To use the SDC library, add the following to your `build.gradle` script:
 
 ```
 dependencies {
-    implementation 'com.google.android.fhir:data-capture:0.1.0-alpha01'
+    implementation 'com.google.android.fhir:data-capture:0.1.0-alpha04'
 }
 ```
 
-## Using a local build of the library
+### Using a local build of the library
 
 Assuming that the Project directory structure is Project/libs Project/app
 
@@ -36,7 +45,7 @@ allprojects {
 And then you can import the library in your app / module by adding it as a dependency in the build.gradle (app)
     implementation(name:'aar_name', ext:'aar')
 
-## Using snapshots
+### Using snapshots
 
 If you want to use an unreleased version of android-fhir, you can do so by downloading the maven repository that is created in each build.
 
@@ -54,7 +63,7 @@ repositories {
 
 These artifacts are versioned as a combination of the current version + buildid (e.g. `0.1.0-alpha01-build_123`). You can find the version in the zip file by checking the contents of it and update your build file to match that version.
 
-# Add a `QuestionnaireFragment`
+## Add a `QuestionnaireFragment`
 
 The following code snippet renders a questionnaire using a FHIR questionnaire resource and an optional questionnaire response resource.
 
@@ -73,13 +82,13 @@ if (savedInstanceState == null) {
 }
 ```
 
-# Localization
+## Localization
 The library will attempt to find translations in the questionnaire that match Android's system default locale. However, if you intend to use a custom locale for the questionnaire, you can use `Locale.setDefault` method to override the system default.
 
-# Customization
+## Customization
 1. Dimensions defined in values/dimens.xml belonging to the SDC library can be overridden by defining `<dimen tools:override="true" name="item_name_in_SDC">"any_value"</dimen>` in the application values/dimens.xml file.
 
-# Common build problems
+## Common build problems
 1. Build failed java heap space
 
    Set `org.gradle.jvmargs=-Xmx2048m` in project gradle.properties . If it still fails you can further increase the memory.
@@ -92,7 +101,7 @@ The library will attempt to find translations in the questionnaire that match An
             exclude 'mozilla/public-suffix-list.txt'
         }`
 
-# Defining custom widgets
+## Defining custom widgets
 in order to use custom widgets for questionnaires, you can provide your own implementation of `QuestionnaireItemViewHolderFactory` by overriding `getCustomQuestionnaireItemViewHolderFactoryMatchers`. 
 
 [Todo: add code snippet]
