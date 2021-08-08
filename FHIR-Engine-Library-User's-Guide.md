@@ -13,11 +13,11 @@ This is the main library for building a mobile based clinical data repository us
 
 ## Add FHIR Engine to your project
 
-To use the FHIR engine library, add the following dependency to your build script. Note: this is based on the latest version at time of writing
+To use the FHIR engine library, add the following dependency to your build script. Note: this is based on the latest version at time of writing. See [releases here](https://github.com/google/android-fhir/releases)
 
 ```
 dependencies {
-  implementation("com.google.android.fhir:engine:0.1.0-alpha04")
+  implementation("com.google.android.fhir:engine:0.1.0-alpha03")
 }
 ```
 
