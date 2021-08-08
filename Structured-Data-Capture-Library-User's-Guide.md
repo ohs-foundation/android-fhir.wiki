@@ -1,6 +1,4 @@
-## This documentation is under contstruction
-
-***
+## This documentation is under construction
 
 # Outline
 
@@ -16,7 +14,7 @@
 
 ### Google Maven
 
-To use the SDC library, add the following to your `build.gradle` script:
+To use the SDC library, add the following to your `build.gradle` script. Note: this is based on the latest version at time of writing. See [releases here](https://github.com/google/android-fhir/releases)
 
 ```
 dependencies {
