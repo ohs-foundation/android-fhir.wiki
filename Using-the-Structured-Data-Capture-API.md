@@ -1,6 +1,9 @@
-## Adding the library to your project
-
-For instructions on how to add the data capture library to your project - [see here](Structured-Data-Capture-Library-User's-Guide)
+# Outline
+1. [Introduction to the SDC API](#introduction-to-the-sdc-api)
+2. [Adding the library to your project](#adding-the-library-to-your-project)
+3. [Authoring FHIR Questionnaires](#authoring-FHIR-questionnaires)
+4. [Common item-control examples](#common-item-control-examples)
+5. [Pagination](#pagination)
 
 ## Introduction to the SDC API
 This library is a partial implementation of the [Structured Data Capture FHIR IG](http://build.fhir.org/ig/HL7/sdc/) on Android. It includes the UI components and APIs to capture healthcare data using FHIR questionnaires. 
@@ -11,12 +14,14 @@ The library offers a number of benefits to implementers looking to build FHIR co
 2. Support for populating questionnaires from existing clinical data based on the current patient, encounter via [Expression Based Population](http://build.fhir.org/ig/HL7/sdc/populate.html#exp-pop)
 3. Support for extracting data elements from a completed QuestionnaireResponse to generate other FHIR resources such as Observations, Conditions, Allergies etc via [Definition Based Extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html#definition-extract)
 
+## Adding the library to your project
+
+For instructions on how to add the data capture library to your project - [see here](Structured-Data-Capture-Library-User's-Guide)
+
 ## Authoring FHIR Questionnaires
 There are a number of existing tools that can be used to author FHIR Questionnaires. The FHIR website has a list of tools including https://lhcforms.nlm.nih.gov/
 
-## 
-
-## Common SDC Examples
+## Common item-control examples
 All of these examples and others are available within the SDC Gallery App. If you would like to contribute other examples please reach out.
 
 ### Questionnaire with different form item controls
