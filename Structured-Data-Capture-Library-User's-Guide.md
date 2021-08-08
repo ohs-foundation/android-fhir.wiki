@@ -6,7 +6,7 @@
 4. [Customization](#customization)
 5. [Common problems](#common-problems)
 6. [Defining custom widgets](#defining-custom-widgets)
-6. [Using the SDC API](../Using-the-Structured-Data-Capture-API) 
+6. [Using the SDC API](Using-the-Structured-Data-Capture-API) 
 
 ## Add the data-capture dependency to your project
 
