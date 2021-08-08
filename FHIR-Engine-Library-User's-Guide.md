@@ -1,8 +1,15 @@
 ### **This documentation is under construction**
 
 ***
+# Outline
+1. [About the FHIR Engine Library](#about-the-fhir-engine-library)
+2. [Using the FHIR Engine Library in your project](#using-the-fhir-engine-library-in-your-project)
+3. [Data Storage and Data Access APIs](#data-storage-on-device-database-and-data-access-apis)
+4. [Search API](#search-api)
+5. [Sync API](#sync-api)
 
-# Using the FHIR Engine Library
+
+## About the FHIR Engine Library
 
 This is the main library for building a mobile based clinical data repository using FHIR. To use the FHIR Engine Library, first add it to your project. You will then have access to the set of supported APIs. Select from any to see common usage examples.
 
