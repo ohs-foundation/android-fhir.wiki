@@ -1,4 +1,3 @@
-# Android FHIR SDK Data Capture API
 
 Beta release   
 Last updated: August 2021
