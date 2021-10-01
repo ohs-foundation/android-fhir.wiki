@@ -1,5 +1,3 @@
-
-Beta release   
 Last updated: August 2021
 
 This document tracks the support for the [SDC Specification](http://build.fhir.org/ig/HL7/sdc/index.html) implemented within the SDK (data-capture library) over time. In addition we can use this to prioritise and work on examples using the SDC Library that can be added to the wiki.
