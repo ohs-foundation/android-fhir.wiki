@@ -25,11 +25,11 @@ The following table summarizes the support for the key fields in the questionnai
 |                   | Support | Notes                           |
 |:------------------|:--------|:--------------------------------|
 | linkId            | -       |                                 |
-| definition        | yes     | See definition-based extraction |
+| definition        | yes     | See [Definition-based extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html#definition-based-extraction) |
 | code              | no      |                                 |
 | prefix            | yes     |                                 |
 | text              | yes     |                                 |
-| type              | yes     | See next section                |
+| type              | yes     | See [Questionnaire item type support](#questionnaire-item-type-support)  |
 | enableWhen        | yes     |                                 |
 | enableBehavior    | yes     |                                 |
 | disabledDisplay   | no      |                                 |
