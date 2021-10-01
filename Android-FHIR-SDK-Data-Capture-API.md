@@ -62,8 +62,8 @@ The following table summarizes the library's support for questionnaire item type
 | String            | yes     | Rendered as single-line text box|
 | Text              | yes     | Rendered as multi-line text box |
 | Url               | no      |                                 |
-| Choice            | yes     |                                 |
-| Open Choice       | no      | See open issue <>               |
+| Choice            | yes     | Can be single or multi-selection depending on use of repeats |
+| Open Choice       | yes     | Enables a single-selection OR other value (entered as a string) |
 | Attachment        | no      |                                 |
 | Reference         | no      | Rarely rendered as an actual widget  
 | Quantity          | yes     |                                 |
