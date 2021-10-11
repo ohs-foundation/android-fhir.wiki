@@ -101,3 +101,16 @@ repositories {
 ```
 
 These artifacts are versioned as a combination of the current version + buildid (e.g. `0.1.0-alpha01-build_123`). You can find the version in the zip file by checking the contents of it and update your build file to match that version.
+
+## Common build problems
+1. Build failed java heap space
+
+   Set `org.gradle.jvmargs=-Xmx2048m` in project gradle.properties . If it still fails you can further increase the memory.
+
+2.  More than one file was found with OS independent path 'mozilla/public-suffix-list.txt'.
+
+    Add this line to the packagingOptions in the build.gradle of you app
+
+    `packagingOptions {
+            exclude 'mozilla/public-suffix-list.txt'
+        }`
