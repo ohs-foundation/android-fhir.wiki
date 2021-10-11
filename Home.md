@@ -8,8 +8,8 @@
 * [Structured Data Capture Library User's guide](https://github.com/google/android-fhir/wiki/Structured-Data-Capture-Library)
 
 # Guides and FAQs
-* [FAQ](https://github.com/google/android-fhir/wiki/FAQ)
 * [Developer's guide](https://github.com/google/android-fhir/wiki/Developer's-Guide)
+* [FAQ](https://github.com/google/android-fhir/wiki/FAQ)
 
 # Resources
 
