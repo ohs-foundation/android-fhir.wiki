@@ -2,12 +2,14 @@
 
 * [Project Roadmap](https://github.com/google/android-fhir/wiki/Roadmap)
 
-# Guides
+# Libraries
 
-* [FHIR Engine Library User's guide](https://github.com/google/android-fhir/wiki/FHIR-Engine-Library-User's-Guide)
-* [Structured Data Capture Library User's guide](https://github.com/google/android-fhir/wiki/Structured-Data-Capture-Library-User's-Guide)
-* [Developer's guide](https://github.com/google/android-fhir/wiki/Developer's-Guide)
+* [FHIR Engine Library User's guide](https://github.com/google/android-fhir/wiki/FHIR-Engine-Library)
+* [Structured Data Capture Library User's guide](https://github.com/google/android-fhir/wiki/Structured-Data-Capture-Library)
+
+# Guides and FAQs
 * [FAQ](https://github.com/google/android-fhir/wiki/FAQ)
+* [Developer's guide](https://github.com/google/android-fhir/wiki/Developer's-Guide)
 
 # Resources
 
