@@ -16,8 +16,6 @@ dependencies {
 }
 ```
 
-For unreleased builds see the [developers guide](https://github.com/google/android-fhir/wiki/Developer's-Guide#use-unreleased-github-build-for-developmenttesting-only)
-
 ### Add a `QuestionnaireFragment`
 
 The following code snippet renders a questionnaire using a FHIR questionnaire resource and an optional questionnaire response resource.
