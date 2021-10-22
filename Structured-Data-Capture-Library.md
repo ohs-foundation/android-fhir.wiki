@@ -10,8 +10,6 @@ The library offers a number of benefits to implementers looking to build FHIR co
 ### Using the Data Capture library
 To use the **Data Capture Library via Maven** in your project add the following dependency to your `build.gradle` script. 
 
-_Note: this is based on the latest version at time of writing. See [releases here](https://github.com/google/android-fhir/releases)_
-
 ```
 dependencies {
     implementation 'com.google.android.fhir:data-capture:0.1.0-alpha05'
