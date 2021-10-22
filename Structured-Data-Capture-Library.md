@@ -1,7 +1,5 @@
-_**This documentation is under construction**_
-
 ### On this page
-1. [Introduction](#introduction)
+1. [Overview](#Overview)
 2. [Using the data-capture library in your project](#add-the-data-capture-dependency-to-your-project) 
 3. [Adding a Questionnaire Fragment](#add-a-questionnairefragment)
 4. [Localization (internationalisation)](#localization)
@@ -10,7 +8,7 @@ _**This documentation is under construction**_
 7. [Common usage examples](#common-usage-examples) 
 8. [FHIR Specification support](#data-capture-specification-support)
 
-### Introduction
+### Overview
 This library is a partial implementation of the [Structured Data Capture FHIR IG](http://build.fhir.org/ig/HL7/sdc/) on Android. It includes the UI components and APIs to capture healthcare data using FHIR questionnaires. 
 
 The library offers a number of benefits to implementers looking to build FHIR compliant solutions:
