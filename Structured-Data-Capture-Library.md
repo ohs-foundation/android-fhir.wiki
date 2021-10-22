@@ -14,7 +14,7 @@ _Note: this is based on the latest version at time of writing. See [releases her
 
 ```
 dependencies {
-    implementation 'com.google.android.fhir:data-capture:0.1.0-alpha04'
+    implementation 'com.google.android.fhir:data-capture:0.1.0-alpha05'
 }
 ```
 
