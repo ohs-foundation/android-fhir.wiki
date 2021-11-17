@@ -172,7 +172,7 @@ See http://build.fhir.org/ig/HL7/sdc/behavior.html#choice-restriction
 
 
 ##### Other extensions
-* Hidden / WIP
+* Hidden / Yes
 * choice orientation (for itemLayout) / WIP
 * entryFormat / No
 * optionPrefix / No
