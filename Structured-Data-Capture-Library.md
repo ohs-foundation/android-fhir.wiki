@@ -83,7 +83,6 @@ The following table summarizes the support for the key fields in the questionnai
 | type              | yes     | See [Questionnaire item type support](#questionnaire-item-type-support)  |
 | enableWhen        | yes     |                                 |
 | enableBehavior    | yes     |                                 |
-| disabledDisplay   | no      |                                 |
 | required          | yes     |                                 |
 | repeats           | yes     |                                 |
 | readOnly          | no      | See open issue <>               |
