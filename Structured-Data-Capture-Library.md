@@ -24,8 +24,8 @@ The following code snippet renders a questionnaire using a FHIR questionnaire re
 if (savedInstanceState == null) {
     val fragment = QuestionnaireFragment()
     fragment.arguments = bundleOf(
-        QuestionnaireFragment.BUNDLE_KEY_QUESTIONNAIRE to questionnaireJsonString
-        QuestionnaireFragment.BUNDLE_KEY_QUESTIONNAIRE_RESPONSE to
+        QuestionnaireFragment.EXTRA_QUESTIONNAIRE_JSON_STRING to questionnaireJsonString
+        QuestionnaireFragment.EXTRA_QUESTIONNAIRE_RESPONSE_JSON_STRING to
             questionnaireResponseJsonString
     )
 
@@ -34,6 +34,10 @@ if (savedInstanceState == null) {
     }
 }
 ```
+
+#### Large FHIR questionnaires
+In Android, the memory allocated for async binder is 512KB. For large FHIR questionnaire resources, you should stream a JSON encrypted questionnaire using `EXTRA_QUESTIONNAIRE_JSON_URI`. You should either provide `EXTRA_QUESTIONNAIRE_JSON_URI` or `EXTRA_QUESTIONNAIRE_JSON_STRING`. If both extras are presented, `EXTRA_QUESTIONNAIRE_JSON_STRING` will be ignored.
+
 
 ### Localization
 The library will attempt to find translations in the questionnaire that match Android's system default locale. However, if you intend to use a custom locale for the questionnaire, you can use `Locale.setDefault` method to override the system default.
