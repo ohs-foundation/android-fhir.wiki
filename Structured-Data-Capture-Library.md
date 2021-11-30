@@ -89,7 +89,7 @@ The following table summarizes the support for the key fields in the questionnai
 | enableBehavior    | yes     |                                 |
 | required          | yes     |                                 |
 | repeats           | yes     |                                 |
-| readOnly          | no      | See open issue <>               |
+| readOnly          | yes     |                                 |
 | maxLength         | yes     |                                 |
 | answerConstraint  | no      |                                 |
 | answerValueSet    | WIP     |                                 |
