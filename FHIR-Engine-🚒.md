@@ -1,9 +1,10 @@
 ### On this page
 
 1. [Introduction](#introduction)
-2. [Using the FHIREngine Library](#using-the-fhirengine-library)
-3. [FHIREngine APIs](#fhirengine-apis)
-4. [Best Practices] - Under construction
+1. [Using the FHIREngine Library](#using-the-fhirengine-library)
+1. [Database Encryption](#database-encryption)
+1. [FHIREngine APIs](#fhirengine-apis)
+1. [Best Practices] - Under construction
 
 ### Introduction
 
@@ -37,6 +38,21 @@ val fhirEngine: FhirEngine by lazy { FhirEngineBuilder(this).build() }
 ```
 
 You will then have access to the set of [supported APIs](#fhirengine-apis).
+
+### Database encryption
+In FHIREngine, by default, we store FHIR resources in a SQLite database which is unencrypted unless it is stored on a device that supports [Full-Disk Encryption](https://source.android.com/security/encryption/full-disk) or [File-Based Encryption](https://source.android.com/security/encryption/file-based). On Android 6.0 or above, FHIREngine offers an application level database encryption via SQLChiper. To enable database encryption, you should invoke the `FhirEngineProvider#init(FhirEngineConfiguration)` in your `Application#onCreate` before creating any instance of `FhirEngine`. You can select one of the two database error handlings:
+* `UNSPECIFIED`: All database errors will be propagated to the call site. The caller shall handle the database error on a case-by-case basis.
+* `RECREATE_AT_OPEN`: If a database error occurs at open, automatically recreate the database. This strategy is **NOT** respected when opening a previously unencrypted database with an encrypted configuration or vice versa. An `IllegalStateException` is thrown instead.
+
+Here is a code snippet of enabling database encryption with `RECREATE_AT_OPEN` error handling strategy:
+```
+FhirEngineProvider.init(
+  FhirEngineConfiguration(
+    enableEncryptionIfSupported = true, 
+    databaseErrorStrategy = RECREATE_AT_OPEN
+  )
+)
+```
 
 ### FHIREngine APIs
 - [Data Storage and Data Access APIs](#local-data-storage-and-data-access-apis)
