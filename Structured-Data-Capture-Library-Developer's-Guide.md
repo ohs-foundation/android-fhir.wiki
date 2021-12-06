@@ -1,7 +1,7 @@
 ### Overview
 The _Structured Data Capture Library_ implements the HL7 [Structured Data Capture](http://build.fhir.org/ig/HL7/sdc/) Implementation Guide on Android. It makes it easy to build Android applications that capture and process healthcare data using FHIR questionnaires. 
 
-The library offers a number of benefits to implementers looking to build FHIR compliant solutions:
+The library offers a number of benefits to developers looking to build FHIR compliant solutions:
 
 1. Advanced questionnaires including enabling of questions and groups based on complex logic, drop-downs driven by answers to other questions
 2. Support for populating questionnaires from existing clinical data based on the current patient, encounter via [Expression Based Population](http://build.fhir.org/ig/HL7/sdc/populate.html#exp-pop)
