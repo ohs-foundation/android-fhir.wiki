@@ -1,20 +1,31 @@
 ### Overview
 The _Structured Data Capture Library_ implements the HL7 [Structured Data Capture](http://build.fhir.org/ig/HL7/sdc/) Implementation Guide on Android. It makes it easy to build Android applications that capture and process healthcare data using FHIR questionnaires. 
 
-The library offers a number of benefits to developers building applications using FHIR:
+The library offers a number of benefits to developers building healthcare applications using FHIR:
 
+1. Less time spent writing Android UI
+2. Standardized approach to data capture, leveraging implementation guides and artifacts developed by industry experts
+3. Up-to-date and consistent UX with Google Material
+4. Advanced rendering and form behavior such as skip-logic, paging, validation
+5. Pathway to further FHIR integration using extraction + population
+
+=
 1. Advanced questionnaires including enabling of questions and groups based on complex logic, drop-downs driven by answers to other questions
 2. Support for populating questionnaires from existing clinical data based on the current patient, encounter via [Expression Based Population](http://build.fhir.org/ig/HL7/sdc/populate.html#exp-pop)
 3. Support for extracting data elements from a completed QuestionnaireResponse to generate other FHIR resources such as Observations, Conditions, Allergies etc via [Definition Based Extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html#definition-extract)
 
 ### Using the Data Capture library
-To use the **Data Capture Library via Maven** in your project add the following dependency to your `build.gradle` script. 
+To get started with the **Data Capture Library** in your project, add the following dependency to your app's `build.gradle` file. 
 
 ```
 dependencies {
     implementation 'com.google.android.fhir:data-capture:0.1.0-alpha05'
 }
 ```
+
+Once you’ve added the dependencies and synchronized your Gradle project, the next step is to build a questionnaire screen.
+
+### Prepare a questionnaire
 
 ### Add a `QuestionnaireFragment`
 
