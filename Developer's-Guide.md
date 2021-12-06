@@ -81,6 +81,18 @@ Spotless maintains the license headers for Kotlin files. Use addlicense to maint
 addlicense -c "Google LLC" -l apache .
 ```
 
+## Jacoco Test Report
+
+### Run locally
+
+```
+To run the task locally: $./gradlew jacocoTestReport
+
+To run the task locally for a specific module: $./gradlew :<module>:jacocoTestReport
+```
+
+The Jacoco test coverage report will be in the folder `<module>/build/reports/jacoco/jacocoTestReport`.
+
 # Code Reviews
 
 PRs can only be merged if all of the following requirements are met:
