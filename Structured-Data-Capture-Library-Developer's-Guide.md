@@ -15,8 +15,10 @@ Previously, to build an Android application collecting healthcare data, develope
 2. Support for populating questionnaires from existing clinical data based on the current patient, encounter via [Expression Based Population](http://build.fhir.org/ig/HL7/sdc/populate.html#exp-pop)
 3. Support for extracting data elements from a completed QuestionnaireResponse to generate other FHIR resources such as Observations, Conditions, Allergies etc via [Definition Based Extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html#definition-extract)~~
 
-### Using the Data Capture library
-To get started with the **Data Capture Library** in your project, add the following dependency to your app's `build.gradle` file. 
+### Getting started
+
+#### Add the Structured Data Capture Library to your project
+To get started with the **Structured Data Capture Library** in your project, add the following dependency to your app's `build.gradle` file. 
 
 ```
 dependencies {
