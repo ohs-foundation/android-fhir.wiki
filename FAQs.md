@@ -47,7 +47,7 @@ The Android FHIR SDK stores data on device in a SQLite database and can be confi
 
 ### How is data encrypted?
 
-Data in the SQLite database is **encrypted at rest** using standard Android device encryption (minimum support for Android 5.0). For devices using Android 6.0 or above, additional level of application based encryption is provided by SQLCipher integration.
+Data in the SQLite database is **encrypted at rest** using standard Android device encryption (minimum support for Android 5.0). For devices using Android 6.0 or above, additional level of application based encryption is provided by SQLCipher integration. [Read more](https://github.com/google/android-fhir/wiki/FHIR-Engine-Developer's-Guide#database-encryption)
 
 There is no limitation on supporting **encryption in transit** and this is recommended best practice for all implementers to put in place when syncing data between the Android client and a FHIR server.
 
