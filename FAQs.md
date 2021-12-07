@@ -4,7 +4,7 @@
 1. [What are the components of the FHIR SDK?](#what-are-the-components-of-the-fhir-sdk)
 1. [What is Google’s role in this project?](#what-is-googles-role-in-this-project) 
 1. [Who else is involved?](#who-else-is-involved)
-1. [What is in/out of scope of the FHIR SDK?](#what-is-in-out-of-scope-of-the-fhir-sdk)
+1. [What is in/out of scope of the FHIR SDK?](#what-is-inout-of-scope-of-the-fhir-sdk)
 1. [Do I have control of the data collected using the SDK?](#do-i-have-control-of-the-data-collected-using-the-sdk)
 1. [How is data encrypted?](#how-is-data-encrypted)
 1. [How can I build cross-platform applications?](#how-can-i-build-cross-platform-application)
