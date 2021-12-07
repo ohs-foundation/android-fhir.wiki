@@ -51,7 +51,7 @@ Data in the SQLite database is **encrypted at rest** using standard Android devi
 
 There is no limitation on supporting **encryption in transit** and this is recommended best practice for all implementers to put in place when syncing data between the Android client and a FHIR server.
 
-### How can I build cross-platform applications for Android and iOS?
+### How can I build cross-platform applications?
 The Android FHIR SDK is designed for the Android OS. There are currently no plans to support iOS.
 
 ### What applications currently use the SDK?
