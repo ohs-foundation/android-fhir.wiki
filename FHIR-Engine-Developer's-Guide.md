@@ -1,6 +1,6 @@
 ### Introduction
 
-The FHIREngine Library is the main library for leveraging FHIR as a clinical data repository and building offline capable mobile first applications against the FHIR specification (e.g. for search). The goal is to greatly accelerate the adoption of FHIR by mobile application developers.
+The FHIR Engine 🚒 Library is the main library for leveraging FHIR as a clinical data repository and building offline capable mobile first applications against the FHIR specification (e.g. for search). The goal is to greatly accelerate the adoption of FHIR by mobile application developers.
 
 ### Using the FHIREngine Library
 To use the FHIR Engine Library in your project add the following dependency to your build script. 
