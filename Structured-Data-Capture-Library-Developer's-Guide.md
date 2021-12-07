@@ -7,14 +7,14 @@ Previously, to build an Android application collecting healthcare data, develope
 2. **More consistent UX** The library will make sure widgets and components in questionnaires always behave the same way. This provides the application users a more consistent experience within the same questionnaire, across different questionnaires, and even across different applications.
 3. **Higher data quality** Healthcare applications leveraging FHIR questionnaires developed by industry experts will collect better data. Developers no longer need to act like questionnaire designers.
 4. **Less coupling, more flexibility** The separation of the business logic (the questionnaire) and the UI code (the library) makes it much easier to make changes. Changing a questionnaire becomes a matter of redeploying a questionnaire resource rather than rewriting part of the application.
-5. **More up-to-date UI** The library keeps up to date with Google Material.
-6. **Feature rich** The library implements advanced rendering and form behavior such as skip-logic, paging, runtime validation 
-7. **FHIR integration** Pathway to further FHIR integration using extraction + population
+5. **More up-to-date UI** The library keeps up to date with [Google Material](https://material.io/).
+6. **More advanced features** The library implements advanced rendering and form behaviors such as skip-logic, paging, runtime validation and multi-language support. 
+7. **Better FHIR integration** [Data extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html) convert data collected using FHIR questionnaires to other FHIR resources (e.g. Patient); [questionnaire population](http://build.fhir.org/ig/HL7/sdc/populate.html) uses existing FHIR resources to prefill the questionnaire. These two processes make the data collected using FHIR questionnaires meaningful in clinical workflows, allowing more advanced use cases to emerge.
 
-=
+~~
 1. Advanced questionnaires including enabling of questions and groups based on complex logic, drop-downs driven by answers to other questions
 2. Support for populating questionnaires from existing clinical data based on the current patient, encounter via [Expression Based Population](http://build.fhir.org/ig/HL7/sdc/populate.html#exp-pop)
-3. Support for extracting data elements from a completed QuestionnaireResponse to generate other FHIR resources such as Observations, Conditions, Allergies etc via [Definition Based Extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html#definition-extract)
+3. Support for extracting data elements from a completed QuestionnaireResponse to generate other FHIR resources such as Observations, Conditions, Allergies etc via [Definition Based Extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html#definition-extract)~~
 
 ### Using the Data Capture library
 To get started with the **Data Capture Library** in your project, add the following dependency to your app's `build.gradle` file. 
