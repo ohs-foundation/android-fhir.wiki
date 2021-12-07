@@ -7,7 +7,7 @@
 1. [What is in/out of scope of the FHIR SDK?](#what-is-inout-of-scope-of-the-fhir-sdk)
 1. [Do I have control of the data collected using the SDK?](#do-i-have-control-of-the-data-collected-using-the-sdk)
 1. [How is data encrypted?](#how-is-data-encrypted)
-1. [How can I build cross-platform applications?](#how-can-i-build-cross-platform-application)
+1. [How can I build cross-platform applications?](#how-can-i-build-cross-platform-applications)
 1. [What applications currently use the SDK?](#what-applications-currently-use-the-sdk)
 
 ### What is the Android FHIR SDK?
