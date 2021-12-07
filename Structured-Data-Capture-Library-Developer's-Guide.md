@@ -1,13 +1,15 @@
 ### Introduction
-The _Structured Data Capture Library_ implements the HL7 [Structured Data Capture](http://build.fhir.org/ig/HL7/sdc/) Implementation Guide on Android. It makes it easy to build Android applications that capture and process healthcare data using FHIR questionnaires. 
+The _Structured Data Capture Library_ implements the HL7 [Structured Data Capture](http://build.fhir.org/ig/HL7/sdc/) Implementation Guide on Android. It makes it easy to build Android applications that capture and process healthcare data using [FHIR questionnaires](http://hl7.org/fhir/R4/questionnaire.html).
 
-The library offers a number of benefits to developers building healthcare applications using FHIR:
+Previously, to build an Android application collecting healthcare data, developers needed to spend a lot of time building the questionnaire UI, which is often tightly coupled with the application's business logic. With the Structured Data Capture Library, developers can use FHIR questionnaires to dynamically generate Android UI at runtime. This approach offers a number of benefits:
 
-1. Less time spent writing Android UI
-2. Standardized approach to data capture, leveraging implementation guides and artifacts developed by industry experts
-3. Up-to-date and consistent UX with Google Material
-4. Advanced rendering and form behavior such as skip-logic, paging, validation
-5. Pathway to further FHIR integration using extraction + population
+1. **Higher developer velocity** With the library handling the questionnaire UI, developers are free to focus on building high quality healthcare applications, instead of fixing UI bugs.
+2. **More consistent UX** The library will make sure widgets and components in questionnaires always behave the same way. This provides the application users a more consistent experience within the same questionnaire, across different questionnaires, and even across different applications.
+3. **Higher data quality** Healthcare applications leveraging FHIR questionnaires developed by industry experts will collect better data. Developers no longer need to act like questionnaire designers.
+4. **Less coupling, more flexibility** The separation of the business logic (the questionnaire) and the UI code (the library) makes it much easier to make changes. Changing a questionnaire becomes a matter of redeploying a questionnaire resource rather than rewriting part of the application.
+5. **More up-to-date UI** The library keeps up to date with Google Material.
+6. **Feature rich** The library implements advanced rendering and form behavior such as skip-logic, paging, runtime validation 
+7. **FHIR integration** Pathway to further FHIR integration using extraction + population
 
 =
 1. Advanced questionnaires including enabling of questions and groups based on complex logic, drop-downs driven by answers to other questions
