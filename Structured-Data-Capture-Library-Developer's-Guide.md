@@ -8,7 +8,7 @@ Previously, to build an Android application collecting healthcare data, develope
 3. **Higher data quality** Healthcare applications leveraging FHIR questionnaires developed by industry experts will collect better data. Developers no longer need to act like questionnaire designers.
 4. **Less coupling, more flexibility** The separation of the business logic (the questionnaire) and the UI code (the library) makes it much easier to make changes. Changing a questionnaire becomes a matter of redeploying a questionnaire resource rather than rewriting part of the application.
 5. **More up-to-date UI** The library keeps up to date with [Google Material](https://material.io/).
-6. **More advanced features** The library implements advanced rendering and form behaviors such as skip-logic, paging, runtime validation and multi-language support. 
+6. **More advanced features** The library implements advanced rendering and form behaviors such as skip-logic, pagination, runtime validation and multi-language support. 
 7. **Better FHIR integration** [Data extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html) convert data collected using FHIR questionnaires to other FHIR resources (e.g. Patient); [questionnaire population](http://build.fhir.org/ig/HL7/sdc/populate.html) uses existing FHIR resources to prefill the questionnaire. These two processes make the data collected using FHIR questionnaires meaningful in clinical workflows, allowing more advanced use cases to emerge.
 
 ~~1. Advanced questionnaires including enabling of questions and groups based on complex logic, drop-downs driven by answers to other questions
