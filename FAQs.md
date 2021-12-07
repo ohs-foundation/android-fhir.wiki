@@ -1,6 +1,6 @@
 1. [What is the Android FHIR SDK?](#what-is-the-android-fhir-sdk)
 1. [What is FHIR?](#what-is-fhir)
-1. [Why is a FHIR SDK needed? What problem does it solve?](#why-is-a-fhir-sdk-needed-what-proble-does-it-solve)
+1. [Why is a FHIR SDK needed? What problem does it solve?](#why-is-a-fhir-sdk-needed-what-problem-does-it-solve)
 1. [What are the components of the FHIR SDK?](#what-are-the-components-of-the-fhir-sdk)
 1. [What is Google’s role in this project?](#what-is-googles-role-in-this-project) 
 1. [Who else is involved?](#who-else-is-involved)
