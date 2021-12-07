@@ -1,15 +1,15 @@
 # Introduction
-The _Structured Data Capture Library_ implements the HL7 [Structured Data Capture](http://build.fhir.org/ig/HL7/sdc/) Implementation Guide on Android. It makes it easy to build Android applications that capture and process healthcare data using [FHIR questionnaires](http://hl7.org/fhir/R4/questionnaire.html).
+The _Structured Data Capture Library_ implements the HL7 [Structured Data Capture](http://build.fhir.org/ig/HL7/sdc/) Implementation Guide on Android. It makes it easy to build Android applications that capture and process healthcare data using [FHIR Questionnaires](http://hl7.org/fhir/R4/questionnaire.html).
 
-Previously, to build an Android application collecting healthcare data, developers needed to spend a lot of time building the questionnaire UI, which is often tightly coupled with the application's business logic. With the Structured Data Capture Library, developers can use FHIR questionnaires to dynamically generate Android UI at runtime. This approach offers a number of benefits:
+Previously, to build an Android application collecting healthcare data, developers needed to spend a lot of time building the questionnaire UI, which is often tightly coupled with the application's business logic. With the Structured Data Capture Library, developers can use FHIR Questionnaires to dynamically generate Android UI at runtime. This approach offers a number of benefits:
 
 1. **Higher developer velocity** With the library handling the questionnaire UI, developers are free to focus on building high quality healthcare applications, instead of fixing UI bugs.
 2. **More consistent UX** The library will make sure widgets and components in questionnaires always behave the same way. This provides the application users a more consistent experience within the same questionnaire, across different questionnaires, and even across different applications.
-3. **Higher data quality** Healthcare applications leveraging FHIR questionnaires developed by industry experts will collect better data. Developers no longer need to act like questionnaire designers.
+3. **Higher data quality** Healthcare applications leveraging FHIR Questionnaires developed by industry experts will collect better data. Developers no longer need to act like questionnaire designers.
 4. **Less coupling, more flexibility** The separation of the business logic (the questionnaire) and the UI code (the library) makes it much easier to make changes. Changing a questionnaire becomes a matter of redeploying a questionnaire resource rather than rewriting part of the application.
 5. **More up-to-date UI** The library keeps up to date with [Google Material](https://material.io/).
 6. **More advanced features** The library implements advanced rendering and form behaviors such as skip-logic, pagination, runtime validation and multi-language support. 
-7. **Better FHIR integration** [Data extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html) convert data collected using FHIR questionnaires to other FHIR resources (e.g. Patient); [questionnaire population](http://build.fhir.org/ig/HL7/sdc/populate.html) uses existing FHIR resources to prefill the questionnaire. These two processes make the data collected using FHIR questionnaires meaningful in clinical workflows, allowing more advanced use cases to emerge.
+7. **Better FHIR integration** [Data extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html) convert data collected using FHIR Questionnaires to other FHIR resources (e.g. Patient); [questionnaire population](http://build.fhir.org/ig/HL7/sdc/populate.html) uses existing FHIR resources to prefill the questionnaire. These two processes make the data collected using FHIR Questionnaires meaningful in clinical workflows, allowing more advanced use cases to emerge.
 
 ~~1. Advanced questionnaires including enabling of questions and groups based on complex logic, drop-downs driven by answers to other questions
 2. Support for populating questionnaires from existing clinical data based on the current patient, encounter via [Expression Based Population](http://build.fhir.org/ig/HL7/sdc/populate.html#exp-pop)
@@ -32,7 +32,7 @@ Once you’ve added the dependencies and synchronized your Gradle project, the n
 
 ## Add a `QuestionnaireFragment`
 
-The following code snippet renders a questionnaire using a FHIR questionnaire resource and an optional questionnaire response resource.
+The following code snippet renders a questionnaire using a FHIR Questionnaire resource and an optional questionnaire response resource.
 
 ```
 if (savedInstanceState == null) {
@@ -49,8 +49,8 @@ if (savedInstanceState == null) {
 }
 ```
 
-## Large FHIR questionnaires
-In Android, the memory allocated for async binder is 512KB. For large FHIR questionnaire resources, you should stream a JSON encrypted questionnaire using `EXTRA_QUESTIONNAIRE_JSON_URI`. You should either provide `EXTRA_QUESTIONNAIRE_JSON_URI` or `EXTRA_QUESTIONNAIRE_JSON_STRING`. If both extras are presented, `EXTRA_QUESTIONNAIRE_JSON_STRING` will be ignored.
+## Large FHIR Questionnaires
+In Android, the memory allocated for async binder is 512KB. For large FHIR Questionnaire resources, you should stream a JSON encrypted questionnaire using `EXTRA_QUESTIONNAIRE_JSON_URI`. You should either provide `EXTRA_QUESTIONNAIRE_JSON_URI` or `EXTRA_QUESTIONNAIRE_JSON_STRING`. If both extras are presented, `EXTRA_QUESTIONNAIRE_JSON_STRING` will be ignored.
 
 
 ## Localization
@@ -83,8 +83,8 @@ _This section is under construction_
     * _DefinitionBased_
     * _StructureMap_
 
-# Data Capture specification support
-The Structured Data Capture Library provides core FHIR Specification support for Questionnaires and partial implementation of the [SDC Specification](http://build.fhir.org/ig/HL7/sdc/index.html) 
+# FHIR specification support
+The Structured Data Capture Library supports the [FHIR Questionnaire resource](https://www.hl7.org/fhir/questionnaire.html) and the [Structured Data Capture Specification](http://build.fhir.org/ig/HL7/sdc/index.html). Details are listed in the following sections.
 
 ## FHIR Questionnaire
 
@@ -94,7 +94,7 @@ The following table summarizes the support for the key fields in the questionnai
 |                   | Support | Notes                           |
 |:------------------|:--------|:--------------------------------|
 | linkId            | -       |                                 |
-| definition        | yes     | See [Definition-based extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html#definition-based-extraction) |
+| definition        | yes     | See also [Definition-based extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html#definition-based-extraction) |
 | code              | no      |                                 |
 | prefix            | yes     |                                 |
 | text              | yes     |                                 |
@@ -136,7 +136,8 @@ The following table summarizes the library's support for questionnaire item type
 | Quantity          | yes     |                                 |
 
 
-## SDC Extensions
+## Structured Data Capture Specification
+
 ### Questionnaire item control support
 Amongst SDC advanced rendering extensions (see http://build.fhir.org/ig/HL7/sdc/rendering.html), we provide limited support for `itemControl` extensions (see http://hl7.org/fhir/R4/valueset-questionnaire-item-control.html and https://build.fhir.org/codesystem-questionnaire-item-control.html for the value set expansion) which allows for the selection of a specific control widget for questionnaire items. See example usage: http://build.fhir.org/ig/HL7/sdc/examples.html#itemControl. Please note that item controls are only compatible with certain questionnaire item types (e.g. drop down item control cannot be applied to boolean type questions). This is listed in the `Compatible item type` column in the following table. Unsupported item controls are omitted in the table below.
 
@@ -194,7 +195,7 @@ See http://build.fhir.org/ig/HL7/sdc/behavior.html#choice-restriction
 * entryFormat / No
 * optionPrefix / No
 
-## Extraction/Population
+### Extraction/Population
 The SDC library provides support for data extraction (transforming questionnaire responses to FHIR resources, http://build.fhir.org/ig/HL7/sdc/extraction.html) and questionnaire population (transforming FHIR resources to questionnaire responses for prefilling questionnaires, see http://build.fhir.org/ig/HL7/sdc/populate.html).
 
 There are three questionnaire population mechanisms: Observation-based population, Expression-based population, and StructureMap-based population. There are three corresponding data extraction mechanisms that are the reverse processes of the population mechanisms: Observation-based extraction, Definition-based extraction, and StructureMap-based extraction. The following table lists the corresponding population/extraction mechanisms on the same row and indicates the library's support.
