@@ -1,4 +1,4 @@
-1. [What is the Android FHIR SDK?](#what-is-the-fhir-sdk)
+1. [What is the Android FHIR SDK?](#what-is-the-android-fhir-sdk)
 1. [What is FHIR?](#what-is-fhir)
 1. [Why is a FHIR SDK needed? What problem does it solve?](#why-is-a-fhir-sdk-needed-what-proble-does-it-solve)
 1. [What are the components of the FHIR SDK?](#what-are-the-components-of-the-fhir-sdk)
@@ -20,7 +20,7 @@ FHIR (Fast Healthcare Interoperability Resources) is the latest version of the H
 Today there is no simple way to build a FHIR compliant app on Android that is suited to the needs of LMICs - particularly offline capabilities due to poor connectivity. The FHIR SDK makes it easy for developers to build custom applications without needing to also build and maintain all the underlying components.
 
 ### What are the components of the FHIR SDK?
-The SDK enables the common components that developers need to build rich, offline-capable, standard-compliant applications. This includes APIs for standard data capture, data access, search and sync as well as encrypted local storage (using SQLlite DB). 
+The SDK enables the common components that developers need to build rich, offline-capable, standard-compliant applications. This includes APIs for standard data capture, data access, search and sync as well as encrypted local storage (using SQLite DB). 
 
 ### What is Google’s role in this project? 
 We are contributing to the design and development of the open source FHIR SDK
