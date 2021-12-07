@@ -1,11 +1,3 @@
-### On this page
-
-1. [Introduction](#introduction)
-1. [Using the FHIREngine Library](#using-the-fhirengine-library)
-1. [Database Encryption](#database-encryption)
-1. [FHIREngine APIs](#fhirengine-apis)
-1. [Best Practices] - Under construction
-
 ### Introduction
 
 The FHIREngine Library is the main library for leveraging FHIR as a clinical data repository and building offline capable mobile first applications against the FHIR specification (e.g. for search). The goal is to greatly accelerate the adoption of FHIR by mobile application developers.
