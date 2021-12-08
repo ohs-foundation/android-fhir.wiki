@@ -1,5 +1,5 @@
 # Introduction
-The _Structured Data Capture Library_ implements the HL7 [Structured Data Capture](http://build.fhir.org/ig/HL7/sdc/) Implementation Guide on Android. It makes it easy to build Android applications that capture and process healthcare data using [FHIR Questionnaires](http://hl7.org/fhir/R4/questionnaire.html).
+The _Structured Data Capture Library_ implements the HL7 [Structured Data Capture](http://build.fhir.org/ig/HL7/sdc/) Implementation Guide on Android. It makes it easy to build Android applications that capture and process healthcare data using [FHIR Questionnaires](https://www.hl7.org/fhir/questionnaire.html).
 
 To build an Android application collecting healthcare data, developers need to spend time and effort in building the questionnaire UI. In the MVVM (Model—View—View Model) pattern (see [recommended app architecture](https://developer.android.com/jetpack/guide#recommended-app-arch)), the three UI componenets -- the view, the view model, and the model -- need to be built for each questionnaire to be developed. This process can be extremely time-consuming and error-prone, impacting development velocity and product quality.
 
@@ -27,37 +27,70 @@ Continue to the next section to start using the Structured Data Capture Library.
 
 # Getting started
 
-## Add the Structured Data Capture Library to your project
-To get started with the **Structured Data Capture Library** in your project, add the following dependency to your app's `build.gradle` file. 
+To get started, you need an Android Studio project first. If you are new to Android, start with the [Build Your First App](https://developer.android.com/training/basics/firstapp) tutorial. The rest of this document assumes familiarity with the fundamentals of Android development.
+
+TODO: Add Android Studio and Android API level requirements.
+
+## Add the Structured Data Capture Library
+
+Once you have set up your project in Android Studio, you can add the Structured Data Capture Library** to your app by adding the following dependency in your app's `build.gradle` file. 
 
 ```
 dependencies {
-    implementation 'com.google.android.fhir:data-capture:0.1.0-alpha05'
+    implementation("com.google.android.fhir:data-capture:0.1.0-alpha05")
 }
 ```
 
-Once you’ve added the dependencies and synchronized your Gradle project, the next step is to build a questionnaire screen.
+Once this is done and you have synchronized your Gradle project, the next step is to build a questionnaire screen.
 
-## Prepare a questionnaire
+## Prepare the questionnaire
 
-## Add a `QuestionnaireFragment`
+A [FHIR Questionnaire](https://www.hl7.org/fhir/questionnaire.html) is a structured set of questions for collecting data from the end users.  It is the fundamental data structure used by the Structured Data Capture Library. Before we create a questionnaire screen, we need to decide what questions to ask, what answers are permitted for these questions, and how the questions are rendered. These decisions can be recorded in a FHIR Questionnaire.
 
-The following code snippet renders a questionnaire using a FHIR Questionnaire resource and an optional questionnaire response resource.
+There are a number of web-based tools for building FHIR Questionnaires, such as the [LHC Form Builder](https://lhcformbuilder.nlm.nih.gov/). However, for demo purposes, we will be using a simple example from HL7's [examples](https://www.hl7.org/fhir/questionnaire-examples.html). Please go ahead and download the [Real-world lifelines questionnaire (fictively taken from the patient)](https://www.hl7.org/fhir/questionnaire-example-f201-lifelines.html) ([raw JSON](https://www.hl7.org/fhir/questionnaire-example-f201-lifelines.json)). You are also welcome to use your own FHIR Questionnaire if you already have one.
+
+Next, create a new folder `src/main/assets` in your app's module and place the JSON file inside the new folder.
+
+## Use QuestionnaireFragment
+
+`QuestionnaireFragment` is the main interface of the Structured Data Capture Library for displaying FHIR Questionnaires. You need to place a `QuestionnaireFragment` in your activity or fragment whenever you want to display a questionnaire. To do so, use the following code to create and configure the `QuestionnaireFragment` first:
 
 ```
-if (savedInstanceState == null) {
-    val fragment = QuestionnaireFragment()
-    fragment.arguments = bundleOf(
-        QuestionnaireFragment.EXTRA_QUESTIONNAIRE_JSON_STRING to questionnaireJsonString
-        QuestionnaireFragment.EXTRA_QUESTIONNAIRE_RESPONSE_JSON_STRING to
-            questionnaireResponseJsonString
-    )
+  // Create the QuestionnaireFragment
+  val fragment = QuestionnaireFragment()
 
-    supportFragmentManager.commit {
-        add(R.id.container, fragment, QUESTIONNAIRE_FRAGMENT_TAG)
-    }
-}
+  // Read the questionnaire
+  val questionnaireJsonString = application.assets.open("questionnaire-example-f201-lifelines.json").bufferedReader().use { it.readText() }
+
+  // Set the questionnaire for the fragment
+  fragment.arguments = bundleOf(
+    QuestionnaireFragment.EXTRA_QUESTIONNAIRE_JSON_STRING to questionnaireJsonString
+  )
 ```
+
+In the code above, the JSON of the FHIR Questionnaire is loaded from the asset file we created in the previous section. In a real application, the JSON can be loaded from a file, a database, the network, or even hardcoded.
+
+To add the QuestionnaireFragment to an activity:
+
+```
+  // Add the QuestionnaireFragment to the activity
+  // R.id.container is the ID of the view the QuestionnaireFragment will be nested under
+  supportFragmentManager.commit {
+    add(R.id.container, fragment, QUESTIONNAIRE_FRAGMENT_TAG)
+  }
+```
+
+To add the QuestionnaireFragment to a fragment:
+
+```
+  // Add the QuestionnaireFragment to the fragment
+  // R.id.container is the ID of the view the QuestionnaireFragment will be nested under
+  childFragmentManager.commit {
+    add(R.id.container, fragment, QUESTIONNAIRE_FRAGMENT_TAG)
+  }
+```
+
+Now run your app, and you should see the example questionnaire displayed in your app.
 
 ## Large FHIR Questionnaires
 In Android, the memory allocated for async binder is 512KB. For large FHIR Questionnaire resources, you should stream a JSON encrypted questionnaire using `EXTRA_QUESTIONNAIRE_JSON_URI`. You should either provide `EXTRA_QUESTIONNAIRE_JSON_URI` or `EXTRA_QUESTIONNAIRE_JSON_STRING`. If both extras are presented, `EXTRA_QUESTIONNAIRE_JSON_STRING` will be ignored.
