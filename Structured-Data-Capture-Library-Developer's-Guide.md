@@ -13,7 +13,7 @@ The emergence of FHIR Questionnaires provides an opportunity to streamline the d
 |:--:| 
 | Figure 2: The Structured Data Capture Library generates the UI components at run time (in dashed boxes), reducing the development effort required |
 
-The approach offers a number of benefits:
+This approach offers a number of benefits:
 
 1. **Higher developer velocity** With the library generating the questionnaire UI, developers are free to focus on building high quality healthcare applications, instead of fixing UI bugs.
 2. **More consistent UX** The library will make sure widgets and components in questionnaires always behave the same way. This provides the application users a more consistent experience within the same questionnaire, across different questionnaires, and even across different applications using the library.
