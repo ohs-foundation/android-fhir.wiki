@@ -33,7 +33,7 @@ TODO: Add Android Studio and Android API level requirements.
 
 ## Add the Structured Data Capture Library
 
-Once you have set up your project in Android Studio, you can add the Structured Data Capture Library** to your app by adding the following dependency in your app's `build.gradle` file. 
+Once you have set up your project in Android Studio, you can add the Structured Data Capture Library to your app by adding the following dependency in your app's `build.gradle` file. 
 
 ```
 dependencies {
