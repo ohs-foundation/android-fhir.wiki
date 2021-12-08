@@ -5,6 +5,8 @@ Previously, to build an Android application collecting healthcare data, develope
 
 [[sdc-lib-intro-1.png]]
 
+[[sdc-lib-intro-2.png]]
+
 This approach offers a number of benefits:
 
 1. **Higher developer velocity** With the library handling the questionnaire UI, developers are free to focus on building high quality healthcare applications, instead of fixing UI bugs.
