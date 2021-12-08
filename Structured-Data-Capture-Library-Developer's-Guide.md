@@ -51,7 +51,7 @@ There are a number of web-based tools for building FHIR Questionnaires, such as 
 
 Next, create a new folder `src/main/assets` in your app's module and place the JSON file inside the new folder.
 
-## Use QuestionnaireFragment
+## Display the questionnaire
 
 `QuestionnaireFragment` is the main interface of the Structured Data Capture Library for displaying FHIR Questionnaires. You need to place a `QuestionnaireFragment` in your activity or fragment whenever you want to display a questionnaire. To do so, use the following code to create and configure the `QuestionnaireFragment` first:
 
@@ -92,17 +92,26 @@ To add the QuestionnaireFragment to a fragment:
 
 Now run your app, and you should see the example questionnaire displayed in your app.
 
+## Collect the questionnaire response
+
+# QuestionnaireFragment
+
 ## Large FHIR Questionnaires
-In Android, the memory allocated for async binder is 512KB. For large FHIR Questionnaire resources, you should stream a JSON encrypted questionnaire using `EXTRA_QUESTIONNAIRE_JSON_URI`. You should either provide `EXTRA_QUESTIONNAIRE_JSON_URI` or `EXTRA_QUESTIONNAIRE_JSON_STRING`. If both extras are presented, `EXTRA_QUESTIONNAIRE_JSON_STRING` will be ignored.
+In Android, the memory allocated for async binder is 512KB. For large FHIR Questionnaire resources, you should stream a JSON encoded questionnaire using `EXTRA_QUESTIONNAIRE_JSON_URI`. You should either provide `EXTRA_QUESTIONNAIRE_JSON_URI` or `EXTRA_QUESTIONNAIRE_JSON_STRING`. If both extras are presented, `EXTRA_QUESTIONNAIRE_JSON_STRING` will be ignored.
 
+## Passing questionnaire response
 
-## Localization
+# Data extraction and questionnaire population
+
+# Localization
 The library will attempt to find translations in the questionnaire that match Android's system default locale. However, if you intend to use a custom locale for the questionnaire, you can use `Locale.setDefault` method to override the system default.
+
+# Customize the questionnaire
 
 ## Customization
 1. Dimensions defined in values/dimens.xml belonging to the SDC library can be overridden by defining `<dimen tools:override="true" name="item_name_in_SDC">"any_value"</dimen>` in the application values/dimens.xml file.
 
-## Defining custom widgets
+## Custom widgets
 in order to use custom widgets for questionnaires, you can provide your own implementation of `QuestionnaireItemViewHolderFactory` by overriding `getCustomQuestionnaireItemViewHolderFactoryMatchers`. 
 
 [Todo: add code snippet]
@@ -111,20 +120,14 @@ in order to use custom widgets for questionnaires, you can provide your own impl
 * Secondly, create a `QuestionnaireItemViewHolderFactoryMatcher` that matches a questionnaire item to the custom widget. This logic will be called to determine if the custom widget should be used during the rendering of a questionnaire. 
 * Finally, override `getCustomQuestionnaireItemViewHolderFactoryMatchers` and add your fragment to the UI as above.
 
-### Common usage examples 
-_This section is under construction_
-
+TODO:
 * **Create a Questionnaire UI**
-    * Pre-fill
     * Example controls
     * _Pagination_
 * **Collect a questionnaire response**
     * Show field level validations (displaying error messages)
     * Optionally running validation on submission (validation API WIP)
     * Get QuestionnaireResponse from the library
-* **(Optional) Extract responses to FHIR resources**
-    * _DefinitionBased_
-    * _StructureMap_
 
 # FHIR specification support
 The Structured Data Capture Library supports the [FHIR Questionnaire resource](https://www.hl7.org/fhir/questionnaire.html) and the [Structured Data Capture Specification](http://build.fhir.org/ig/HL7/sdc/index.html). Details are listed in the following sections.
