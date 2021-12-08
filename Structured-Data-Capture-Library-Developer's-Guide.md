@@ -1,23 +1,29 @@
 # Introduction
 The _Structured Data Capture Library_ implements the HL7 [Structured Data Capture](http://build.fhir.org/ig/HL7/sdc/) Implementation Guide on Android. It makes it easy to build Android applications that capture and process healthcare data using [FHIR Questionnaires](http://hl7.org/fhir/R4/questionnaire.html).
 
-To build an Android application collecting healthcare data, developers need to spend time and effort in building the questionnaire UI. In the MVVM (Model—View—View Model) pattern, if no code reuse was considered, the view, the view model, and the model need to be built for each questionnaire. This process can be extremely time-consuming and error-prone.
+To build an Android application collecting healthcare data, developers need to spend time and effort in building the questionnaire UI. In the MVVM (Model—View—View Model) pattern (see [recommended app architecture](https://developer.android.com/jetpack/guide#recommended-app-arch)), the three UI componenets -- the view, the view model, and the model -- need to be built for each questionnaire to be developed. This process can be extremely time-consuming and error-prone, impacting development velocity and product quality.
 
-[[sdc-lib-intro-1.png]]
+| [[sdc-lib-intro-1.png]] | 
+|:--:| 
+| Figure 1: The view, the view mode, and the model need to be built for each questionnaire |
 
-With the Structured Data Capture Library, developers can use FHIR Questionnaires to dynamically generate Android UI at runtime. Developers no longer need to build a custom view, custom view model, and custom model for each questionnaire. 
+The emergence of FHIR Questionnaires provides an opportunity to streamline the development process. With the Structured Data Capture Library, there is no longer any need to write UI code to build questionnaire UI. Developers can use the library to dynamically generate questionnaire UI for FHIR questionnaires at runtime.
 
-[[sdc-lib-intro-2.png]]
+| [[sdc-lib-intro-2.png]] | 
+|:--:| 
+| Figure 2: The Structured Data Capture Library generates the UI components at run time (in dashed boxes), reducing the development effort required |
 
 The approach offers a number of benefits:
 
-1. **Higher developer velocity** With the library handling the questionnaire UI, developers are free to focus on building high quality healthcare applications, instead of fixing UI bugs.
-2. **More consistent UX** The library will make sure widgets and components in questionnaires always behave the same way. This provides the application users a more consistent experience within the same questionnaire, across different questionnaires, and even across different applications.
-3. **Higher data quality** Healthcare applications leveraging FHIR Questionnaires developed by industry experts will collect better data. Developers no longer need to act like questionnaire designers.
-4. **Less coupling, more flexibility** The separation of the business logic (the questionnaire) and the UI code (the library) makes it much easier to make changes. Changing a questionnaire becomes a matter of redeploying a questionnaire resource rather than rewriting part of the application.
+1. **Higher developer velocity** With the library generating the questionnaire UI, developers are free to focus on building high quality healthcare applications, instead of fixing UI bugs.
+2. **More consistent UX** The library will make sure widgets and components in questionnaires always behave the same way. This provides the application users a more consistent experience within the same questionnaire, across different questionnaires, and even across different applications using the library.
+3. **Higher data quality** App developers are freed from the responsibility of building questionnaires (a skill set not typically found amongst app developers). Instead, questionnaire designers and healthcare data experts can focus on building the best questionnaires to collect high quality data. 
+4. **Less coupling, more flexibility** The separation of the business logic (the questionnaire) and the UI code (the library) makes it much easier to make changes. If a change is necessary, it becomes a matter of redeploying a FHIR questionnaire resource instead of rewriting part of the application and making a new release.
 5. **More up-to-date UI** The library keeps up to date with [Google Material](https://material.io/).
-6. **More advanced features** The library implements advanced rendering and form behaviors such as skip-logic, pagination, runtime validation and multi-language support. 
-7. **Better FHIR integration** [Data extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html) converts data collected using FHIR Questionnaires to other FHIR resources (e.g. Patient); [questionnaire population](http://build.fhir.org/ig/HL7/sdc/populate.html) uses existing FHIR resources to prefill the questionnaire. These two processes make the data collected using FHIR Questionnaires meaningful in clinical workflows, allowing more advanced use cases to emerge.
+6. **More advanced features** The library implements advanced rendering and form behaviors such as skip-logic, pagination, runtime validation and multi-language support as outlined in the [SDC IG](http://build.fhir.org/ig/HL7/sdc/).
+7. **Better FHIR integration** [Data extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html) is the process that converts data collected using FHIR Questionnaires to other FHIR resources (e.g. Patient); [questionnaire population](http://build.fhir.org/ig/HL7/sdc/populate.html) is the process that uses existing FHIR resources to prefill questionnaires. These two processes make the data collected using FHIR Questionnaires meaningful and useful in clinical workflows, giving rise to more advanced use cases.
+
+Continue to the next section to start using the Structured Data Capture Library.
 
 # Getting started
 
