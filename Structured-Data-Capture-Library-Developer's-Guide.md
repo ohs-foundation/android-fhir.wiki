@@ -1,13 +1,15 @@
 # Introduction
 The _Structured Data Capture Library_ implements the HL7 [Structured Data Capture](http://build.fhir.org/ig/HL7/sdc/) Implementation Guide on Android. It makes it easy to build Android applications that capture and process healthcare data using [FHIR Questionnaires](http://hl7.org/fhir/R4/questionnaire.html).
 
-Previously, to build an Android application collecting healthcare data, developers needed to spend a lot of time building the questionnaire UI, which is often tightly coupled with the application's business logic. With the Structured Data Capture Library, developers can use FHIR Questionnaires to dynamically generate Android UI at runtime.
+To build an Android application collecting healthcare data, developers need to spend time and effort in building the questionnaire UI. In the MVVM (Model—View—View Model) pattern, if no code reuse was considered, the view, the view model, and the model need to be built for each questionnaire. This process can be extremely time-consuming and error-prone.
 
 [[sdc-lib-intro-1.png]]
 
+With the Structured Data Capture Library, developers can use FHIR Questionnaires to dynamically generate Android UI at runtime. Developers no longer need to build a custom view, custom view model, and custom model for each questionnaire. 
+
 [[sdc-lib-intro-2.png]]
 
-This approach offers a number of benefits:
+The approach offers a number of benefits:
 
 1. **Higher developer velocity** With the library handling the questionnaire UI, developers are free to focus on building high quality healthcare applications, instead of fixing UI bugs.
 2. **More consistent UX** The library will make sure widgets and components in questionnaires always behave the same way. This provides the application users a more consistent experience within the same questionnaire, across different questionnaires, and even across different applications.
