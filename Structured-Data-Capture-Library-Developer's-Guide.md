@@ -94,6 +94,17 @@ Now run your app, and you should see the example questionnaire displayed in your
 
 ## Collect the questionnaire response
 
+Once the user has finished filling out the questionnaire, we need to collect the questionnaire response. This can be done using the code below:
+
+```
+  val questionnaireFragment =
+    childFragmentManager.findFragmentByTag(QUESTIONNAIRE_FRAGMENT_TAG) as
+      QuestionnaireFragment
+  val questionnaireResponse = questionnaireFragment.getQuestionnaireResponse()
+```
+
+The returned value is a [FHIR QuestionnaireResponse](http://www.hl7.org/fhir/questionnaireresponse.html).
+
 # QuestionnaireFragment
 
 ## Large FHIR Questionnaires
