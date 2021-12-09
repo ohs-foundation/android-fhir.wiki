@@ -68,7 +68,9 @@ Next, create a new folder `src/main/assets` in your app's module and place the J
   )
 ```
 
-In the code above, the JSON of the FHIR Questionnaire is loaded from the asset file we created in the previous section. In a real application, the JSON can be loaded from a file, a database, the network, or even hardcoded.
+In the code above, the JSON of the FHIR Questionnaire is loaded from the asset file we created in the previous section. In a real application, the JSON can be loaded from a file, a database, the network, or even hardcoded, depending on your use case.
+
+> NOTE: reading from a file is disk I/O and should be handled asynchronously in a real application, e.g. by using [coroutines](https://developer.android.com/kotlin/coroutines).
 
 To add the QuestionnaireFragment to an activity:
 
@@ -94,7 +96,7 @@ Now run your app, and you should see the example questionnaire displayed in your
 
 ## Collect the questionnaire response
 
-Once the user has finished filling out the questionnaire, we need to collect the questionnaire response. This can be done using the code below:
+Once the user has finished filling out the questionnaire, we need to collect the questionnaire response. This can be done using the code below (e.g., when the user clicks a button to submit the questionnaire):
 
 ```
   val questionnaireFragment =
@@ -103,16 +105,32 @@ Once the user has finished filling out the questionnaire, we need to collect the
   val questionnaireResponse = questionnaireFragment.getQuestionnaireResponse()
 ```
 
-The returned value is a [FHIR QuestionnaireResponse](http://www.hl7.org/fhir/questionnaireresponse.html).
+The return value is a [FHIR QuestionnaireResponse](http://www.hl7.org/fhir/questionnaireresponse.html), which is a structured set of answers to the questions in the corresponding FHIR Questionnaire. More specifically, it is an instance of `org.hl7.fhir.r4.model.QuestionnaireResponse`, a class in [HAPI FHIR Structures](https://hapifhir.io/hapi-fhir/apidocs/hapi-fhir-structures-r4/) library which is used as the in-memory data model for FHIR resources in the SDK. The class should be easy to work with, but you can  [learn more](https://hapifhir.io/hapi-fhir/docs/model/working_with_resources.html) about working with these resource classes in HAPI FHIR Structures.
 
 # QuestionnaireFragment
 
-## Large FHIR Questionnaires
-In Android, the memory allocated for async binder is 512KB. For large FHIR Questionnaire resources, you should stream a JSON encoded questionnaire using `EXTRA_QUESTIONNAIRE_JSON_URI`. You should either provide `EXTRA_QUESTIONNAIRE_JSON_URI` or `EXTRA_QUESTIONNAIRE_JSON_STRING`. If both extras are presented, `EXTRA_QUESTIONNAIRE_JSON_STRING` will be ignored.
+In the previous section we have seen how to use the `QuestionnaireFragment`, the main interface of the Structured Data Capture Library, to display a questionnaire in your Android app. In this section, we will discuss in more detail how to work with `QuestionnaireFragment`.
+
+## Passing questionnaire
+
+We have seen how to pass a questionnaire to the `QuestionnaireFragment` using a `Bundle` object. However, this approach is only suitable for questionnaires of size up to a few KB[^1]. For large FHIR Questionnaire resources, you should stream a JSON encoded questionnaire using `EXTRA_QUESTIONNAIRE_JSON_URI`. You should either provide `EXTRA_QUESTIONNAIRE_JSON_URI` or `EXTRA_QUESTIONNAIRE_JSON_STRING`. If both extras are presented, `EXTRA_QUESTIONNAIRE_JSON_STRING` will be ignored.
+
+
+[^1]: https://developer.android.com/guide/components/activities/parcelables-and-bundles.
 
 ## Passing questionnaire response
 
-# Data extraction and questionnaire population
+In summary,
+
+|           | Questionnaire                   | Questionnaire Response                   |
+| :-------: | ------------------------------- | ---------------------------------------- |
+| Raw JSON  | EXTRA_QUESTIONNAIRE_JSON_STRING | EXTRA_QUESTIONNAIRE_RESPONSE_JSON_STRING |
+| File Path | EXTRA_QUESTIONNAIRE_JSON_URI    | EXTRA_QUESTIONNAIRE_RESPONSE_JSON_URI    |
+
+# Mapping questionnaire response to FHIR resource
+
+## Data extraction 
+## Questionnaire population
 
 # Localization
 The library will attempt to find translations in the questionnaire that match Android's system default locale. However, if you intend to use a custom locale for the questionnaire, you can use `Locale.setDefault` method to override the system default.
