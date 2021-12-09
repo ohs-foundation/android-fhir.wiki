@@ -105,7 +105,7 @@ Once the user has finished filling out the questionnaire, we need to collect the
   val questionnaireResponse = questionnaireFragment.getQuestionnaireResponse()
 ```
 
-The return value is a [FHIR QuestionnaireResponse](http://www.hl7.org/fhir/questionnaireresponse.html), which is a structured set of answers to the questions in the corresponding FHIR Questionnaire. More specifically, it is an instance of `org.hl7.fhir.r4.model.QuestionnaireResponse`, a class in [HAPI FHIR Structures](https://hapifhir.io/hapi-fhir/apidocs/hapi-fhir-structures-r4/) library which is used as the in-memory data model for FHIR resources in the SDK. The class should be easy to work with, but you can  [learn more](https://hapifhir.io/hapi-fhir/docs/model/working_with_resources.html) about working with these resource classes in HAPI FHIR Structures.
+The return value is a [FHIR QuestionnaireResponse](http://www.hl7.org/fhir/questionnaireresponse.html), which is a structured set of answers to the questions in the corresponding FHIR Questionnaire. More specifically, it is an instance of `org.hl7.fhir.r4.model.QuestionnaireResponse`, a class in [HAPI FHIR Structures](https://hapifhir.io/hapi-fhir/apidocs/hapi-fhir-structures-r4/) library which is used as the in-memory data model for FHIR resources in the SDK. As with the other data model classes in HAPI FHIR Structures, the `QuestionnaireResponse` class reflects the structure of the FHIR resource and is easy to work with, but you can [learn more](https://hapifhir.io/hapi-fhir/docs/model/working_with_resources.html) about working with these resource classes in HAPI FHIR Structures.
 
 # QuestionnaireFragment
 
@@ -113,7 +113,9 @@ In the previous section we have seen how to use the `QuestionnaireFragment`, the
 
 ## Passing questionnaire
 
-We have seen how to pass a questionnaire to the `QuestionnaireFragment` using a `Bundle` object. However, this approach is only suitable for questionnaires of size up to a few KB (read [more](https://developer.android.com/guide/components/activities/parcelables-and-bundles)). For large FHIR Questionnaire resources, you should stream a JSON encoded questionnaire using `EXTRA_QUESTIONNAIRE_JSON_URI`.
+We have seen how to pass a questionnaire to the `QuestionnaireFragment` using a `Bundle` object. However, this approach is only suitable for questionnaires of size up to a few KB (read [more](https://developer.android.com/guide/components/activities/parcelables-and-bundles)). For large FHIR Questionnaire resources, you should provide a content URI instead of the actual questionnaire JSON to the `QuestionnaireFragment` to avoid crashing the application.
+
+The following code demonstrates how to create a content URI from an asset file containing the questionnaire JSON:
 
 ```
   private suspend fun createFileUri(filename: String) =
@@ -127,16 +129,24 @@ We have seen how to pass a questionnaire to the `QuestionnaireFragment` using a 
     }
 ```
 
-You should either provide `EXTRA_QUESTIONNAIRE_JSON_URI` or `EXTRA_QUESTIONNAIRE_JSON_STRING`. If both extras are presented, `EXTRA_QUESTIONNAIRE_JSON_STRING` will be ignored.
+Next, use `EXTRA_QUESTIONNAIRE_JSON_URI` to pass the content URI to the `QuestionnaireFragment`:
+
+```
+ encoded questionnaire using `EXTRA_QUESTIONNAIRE_JSON_URI`.
+```
+
+You should either provide `EXTRA_QUESTIONNAIRE_JSON_STRING` or `EXTRA_QUESTIONNAIRE_JSON_URI`. If both extras are presented, `EXTRA_QUESTIONNAIRE_JSON_STRING` will be ignored.
 
 ## Passing questionnaire response
 
-In summary,
+## Summary
 
-|           | Questionnaire                   | Questionnaire Response                   |
-| :-------: | ------------------------------- | ---------------------------------------- |
-| Raw JSON  | EXTRA_QUESTIONNAIRE_JSON_STRING | EXTRA_QUESTIONNAIRE_RESPONSE_JSON_STRING |
-| File Path | EXTRA_QUESTIONNAIRE_JSON_URI    | EXTRA_QUESTIONNAIRE_RESPONSE_JSON_URI    |
+The following table sums up the `extras` for passing data to `QuestionnaireFragment`:
+
+|          | Questionnaire                   | Questionnaire Response                   |
+| :------: | :-----------------------------: | :--------------------------------------: |
+| Raw JSON | EXTRA_QUESTIONNAIRE_JSON_STRING | EXTRA_QUESTIONNAIRE_RESPONSE_JSON_STRING |
+| URI      | EXTRA_QUESTIONNAIRE_JSON_URI    | EXTRA_QUESTIONNAIRE_RESPONSE_JSON_URI    |
 
 # Mapping questionnaire response to FHIR resource
 
