@@ -179,7 +179,13 @@ TODO:
     * Optionally running validation on submission (validation API WIP)
 
 # FHIR specification support
-The Structured Data Capture Library supports the [FHIR Questionnaire resource](https://www.hl7.org/fhir/questionnaire.html) and the [Structured Data Capture Specification](http://build.fhir.org/ig/HL7/sdc/index.html). Details are listed in the following sections.
+
+There are two specifications that serve as requirements for the library: 
+
+* [FHIR Questionnaire](https://www.hl7.org/fhir/questionnaire.html)
+* [Structured Data Capture Specification](http://build.fhir.org/ig/HL7/sdc/index.html)
+
+In this section, we will provide details on how each requirement in these two specifications is supported by the library.
 
 ## FHIR Questionnaire
 
@@ -229,7 +235,7 @@ The following table summarizes the library's support for [questionnaire item typ
 | Choice            | yes     | Can be single or multi-selection depending on use of repeats |
 | Open Choice       | yes     | Enables a single-selection OR other value (entered as a string) |
 | Attachment        | no      |                                 |
-| Reference         | no      | Rarely rendered as an actual widget  
+| Reference         | no      |                                 |  
 | Quantity          | yes     |                                 |
 
 
@@ -238,14 +244,14 @@ The following table summarizes the library's support for [questionnaire item typ
 ### Questionnaire item control support
 Amongst SDC [advanced rendering extensions](http://build.fhir.org/ig/HL7/sdc/rendering.html), we provide support for [`itemControl`](https://build.fhir.org/codesystem-questionnaire-item-control.html) which allows for the selection of a specific control widget for questionnaire items. See [example usage](http://build.fhir.org/ig/HL7/sdc/examples.html#itemControl). Please note that item controls are only compatible with certain questionnaire item types (e.g. drop down item control cannot be applied to boolean type questions). This is listed in the `Compatible item type` column in the following table. Unsupported item controls are omitted in the table below.
 
-|Item control   | Compatible item type | Notes                              |
-|:--------------|:---------------------|:-----------------------------------|
-| Page          | Group     |                                               |
-| Auto-complete	| Choice    | Filter-forward based on inlined answerOptions |
-| Drop down	| Choice    | Default for 4 or more answer options          |
-| Check-box	| Choice    | Default for repeat answers                    |
-| Radio Button	| Choice    | Default for less than 4 answer options        |
-| Slider        | Integer   | WIP                                           |
+|Item control   | Compatible item type | Notes                                         |
+|:--------------|:---------------------|:----------------------------------------------|
+| Page          | Group                |                                               |
+| Auto-complete	| Choice               | Filter-forward based on inlined answerOptions |
+| Drop down	| Choice               | Default for 4 or more answer options          |
+| Check-box	| Choice               | Default for repeat answers                    |
+| Radio Button	| Choice               | Default for less than 4 answer options        |
+| Slider        | Integer              | WIP                                           |
 
 ### Value constraint support
 
