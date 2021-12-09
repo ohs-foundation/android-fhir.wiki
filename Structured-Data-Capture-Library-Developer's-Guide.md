@@ -158,7 +158,7 @@ The library will attempt to find translations in the questionnaire that match An
 
 # Customize the questionnaire
 
-## Customization
+## Custom styles
 1. Dimensions defined in values/dimens.xml belonging to the SDC library can be overridden by defining `<dimen tools:override="true" name="item_name_in_SDC">"any_value"</dimen>` in the application values/dimens.xml file.
 
 ## Custom widgets
