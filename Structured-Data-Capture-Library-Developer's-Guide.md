@@ -178,7 +178,7 @@ TODO:
     * Show field level validations (displaying error messages)
     * Optionally running validation on submission (validation API WIP)
 
-# FHIR specification support
+# Appendix: FHIR specification support
 
 There are two specifications that serve as requirements for the library: 
 
