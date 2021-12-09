@@ -113,10 +113,21 @@ In the previous section we have seen how to use the `QuestionnaireFragment`, the
 
 ## Passing questionnaire
 
-We have seen how to pass a questionnaire to the `QuestionnaireFragment` using a `Bundle` object. However, this approach is only suitable for questionnaires of size up to a few KB[^1]. For large FHIR Questionnaire resources, you should stream a JSON encoded questionnaire using `EXTRA_QUESTIONNAIRE_JSON_URI`. You should either provide `EXTRA_QUESTIONNAIRE_JSON_URI` or `EXTRA_QUESTIONNAIRE_JSON_STRING`. If both extras are presented, `EXTRA_QUESTIONNAIRE_JSON_STRING` will be ignored.
+We have seen how to pass a questionnaire to the `QuestionnaireFragment` using a `Bundle` object. However, this approach is only suitable for questionnaires of size up to a few KB (read [more](https://developer.android.com/guide/components/activities/parcelables-and-bundles)). For large FHIR Questionnaire resources, you should stream a JSON encoded questionnaire using `EXTRA_QUESTIONNAIRE_JSON_URI`.
 
+```
+  private suspend fun createFileUri(filename: String) =
+    withContext(backgroundContext) {
+      val application = getApplication<Application>()
+      val outputFile = File(application.externalCacheDir, filename)
+      application.assets.open(filename).use { inputStream ->
+        outputFile.outputStream().use { outputStream -> IOUtils.copy(inputStream, outputStream) }
+      }
+      Uri.fromFile(outputFile)
+    }
+```
 
-[^1]: https://developer.android.com/guide/components/activities/parcelables-and-bundles.
+You should either provide `EXTRA_QUESTIONNAIRE_JSON_URI` or `EXTRA_QUESTIONNAIRE_JSON_STRING`. If both extras are presented, `EXTRA_QUESTIONNAIRE_JSON_STRING` will be ignored.
 
 ## Passing questionnaire response
 
