@@ -177,7 +177,6 @@ TODO:
 * **Collect a questionnaire response**
     * Show field level validations (displaying error messages)
     * Optionally running validation on submission (validation API WIP)
-    * Get QuestionnaireResponse from the library
 
 # FHIR specification support
 The Structured Data Capture Library supports the [FHIR Questionnaire resource](https://www.hl7.org/fhir/questionnaire.html) and the [Structured Data Capture Specification](http://build.fhir.org/ig/HL7/sdc/index.html). Details are listed in the following sections.
