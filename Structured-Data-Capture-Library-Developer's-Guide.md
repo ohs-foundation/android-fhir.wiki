@@ -184,12 +184,13 @@ The Structured Data Capture Library supports the [FHIR Questionnaire resource](h
 ## FHIR Questionnaire
 
 ### Questionnaire item support
-The following table summarizes the support for the key fields in the questionnaire item element (see [http://build.fhir.org/questionnaire.html](http://build.fhir.org/questionnaire.html) for details).
+
+The following table summarizes the library's support for the key fields in the [questionnaire item element](http://build.fhir.org/questionnaire-definitions.html#Questionnaire.item).
 
 |                   | Support | Notes                           |
 |:------------------|:--------|:--------------------------------|
 | linkId            | -       |                                 |
-| definition        | yes     | See also [Definition-based extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html#definition-based-extraction) |
+| definition        | yes     | See [Definition-based extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html#definition-based-extraction) |
 | code              | no      |                                 |
 | prefix            | yes     |                                 |
 | text              | yes     |                                 |
@@ -201,14 +202,15 @@ The following table summarizes the support for the key fields in the questionnai
 | readOnly          | yes     |                                 |
 | maxLength         | yes     |                                 |
 | answerConstraint  | no      |                                 |
-| answerValueSet    | WIP     |                                 |
+| answerValueSet    | yes     |                                 |
 | answerOption      | yes     |                                 |
 | initial           | yes     |                                 |
-| item              | no      | Nested items                    |
+| item              | no      | WIP                             |
 
 
 ### Questionnaire item type support
-The following table summarizes the library's support for questionnaire item types (see https://www.hl7.org/fhir/valueset-item-type.html for the value set expansion). To use these types, populate the type field within the questionnaire item.
+
+The following table summarizes the library's support for [questionnaire item types](https://www.hl7.org/fhir/codesystem-item-type.html).
 
 |Item type          | Support | Notes                           |
 |:------------------|:--------|:--------------------------------|
@@ -234,7 +236,7 @@ The following table summarizes the library's support for questionnaire item type
 ## Structured Data Capture Specification
 
 ### Questionnaire item control support
-Amongst SDC advanced rendering extensions (see http://build.fhir.org/ig/HL7/sdc/rendering.html), we provide limited support for `itemControl` extensions (see http://hl7.org/fhir/R4/valueset-questionnaire-item-control.html and https://build.fhir.org/codesystem-questionnaire-item-control.html for the value set expansion) which allows for the selection of a specific control widget for questionnaire items. See example usage: http://build.fhir.org/ig/HL7/sdc/examples.html#itemControl. Please note that item controls are only compatible with certain questionnaire item types (e.g. drop down item control cannot be applied to boolean type questions). This is listed in the `Compatible item type` column in the following table. Unsupported item controls are omitted in the table below.
+Amongst SDC [advanced rendering extensions](http://build.fhir.org/ig/HL7/sdc/rendering.html), we provide support for [`itemControl`](https://build.fhir.org/codesystem-questionnaire-item-control.html) which allows for the selection of a specific control widget for questionnaire items. See [example usage](http://build.fhir.org/ig/HL7/sdc/examples.html#itemControl). Please note that item controls are only compatible with certain questionnaire item types (e.g. drop down item control cannot be applied to boolean type questions). This is listed in the `Compatible item type` column in the following table. Unsupported item controls are omitted in the table below.
 
 |Item control   | Compatible item type | Notes                              |
 |:--------------|:---------------------|:-----------------------------------|
@@ -246,7 +248,8 @@ Amongst SDC advanced rendering extensions (see http://build.fhir.org/ig/HL7/sdc/
 | Slider        | Integer   | WIP                                           |
 
 ### Value constraint support
-The library supports the following value constraints which limit the allowed values for answers. See http://build.fhir.org/ig/HL7/sdc/behavior.html#value-constraints for more details and example usage.
+
+The library supports the following [value constraints](http://build.fhir.org/ig/HL7/sdc/behavior.html#value-constraints) which limit the allowed values for answers.
 
 |Value constraint    | Support | Notes                              |
 |:-------------------|:--------|:-----------------------------------|
