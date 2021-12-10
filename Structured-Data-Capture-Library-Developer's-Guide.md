@@ -168,11 +168,17 @@ The following table sums up the `extras` for passing data to `QuestionnaireFragm
 
 # Mapping questionnaire response to FHIR resource
 
-## Data extraction 
-## Questionnaire population
+One powerful feature of the Structured Data Capture Library is the ability to map FHIR QuestionnaireResponses to other FHIR resources. This allows the application to make use of the questionnaire responses meaningfully.
 
-# Localization
-The library will attempt to find translations in the questionnaire that match Android's system default locale. However, if you intend to use a custom locale for the questionnaire, you can use `Locale.setDefault` method to override the system default.
+For example, the application may generate FHIR Patients from responses to patient registration questionnaires. These FHIR Patients can then be used by subsequent clinical workflows. This process of mapping FHIR QuestionnaireResponses to other FHIR resources is [data extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html).
+
+Conversly, if the user wishes to edit a patient, the application may create a questionnaire response based on the FHIR Patient, and pre-fill the patient registration questionnaire with the questionnaire response. This process of mapping FHIR resources to FHIR QuestionnaireResponses is [questionnaire population](http://build.fhir.org/ig/HL7/sdc/populate.html).
+
+We will discuss these two topics in the rest of the section.
+
+## Data extraction
+
+## Questionnaire population
 
 # Customize the questionnaire
 
@@ -188,11 +194,12 @@ in order to use custom widgets for questionnaires, you can provide your own impl
 * Secondly, create a `QuestionnaireItemViewHolderFactoryMatcher` that matches a questionnaire item to the custom widget. This logic will be called to determine if the custom widget should be used during the rendering of a questionnaire. 
 * Finally, override `getCustomQuestionnaireItemViewHolderFactoryMatchers` and add your fragment to the UI as above.
 
+# Localization
+The library will attempt to find translations in the questionnaire that match Android's system default locale. However, if you intend to use a custom locale for the questionnaire, you can use `Locale.setDefault` method to override the system default.
+
 TODO:
-* **Create a Questionnaire UI**
     * Example controls
     * _Pagination_
-* **Collect a questionnaire response**
     * Show field level validations (displaying error messages)
     * Optionally running validation on submission (validation API WIP)
 
