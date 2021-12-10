@@ -115,10 +115,11 @@ In the previous section we have seen how to use the `QuestionnaireFragment`, the
 
 We have seen how to pass a questionnaire to the `QuestionnaireFragment` using a `Bundle` object. However, this approach is only suitable for questionnaires of size up to a few KB (read [more](https://developer.android.com/guide/components/activities/parcelables-and-bundles)). For large FHIR Questionnaire resources, you should provide a content URI instead of the actual questionnaire JSON to the `QuestionnaireFragment` to avoid crashing the application.
 
-The following code demonstrates how to create a content URI from an asset file containing the questionnaire JSON:
+You may acquire or construct the URI in a number of ways depending on the source of your data. However, if you are using an asset file, you may wish to look at the following example that creates a URI from an asset file path:
 
 ```
-  private suspend fun createFileUri(filename: String) =
+  /** Returns a [Uri] pointing to a temporary file containing the content of the asset file with [filename]. */
+  private suspend fun createUri(filename: String) =
     withContext(backgroundContext) {
       val application = getApplication<Application>()
       val outputFile = File(application.externalCacheDir, filename)
@@ -129,15 +130,32 @@ The following code demonstrates how to create a content URI from an asset file c
     }
 ```
 
-Next, use `EXTRA_QUESTIONNAIRE_JSON_URI` to pass the content URI to the `QuestionnaireFragment`:
+In order to use the URI, use `EXTRA_QUESTIONNAIRE_JSON_URI` instead of `EXTRA_QUESTIONNAIRE_JSON_STRING` while passing arguments to `QuestionnaireFragment`:
 
 ```
- encoded questionnaire using `EXTRA_QUESTIONNAIRE_JSON_URI`.
+  // Set the questionnaire for the fragment
+  fragment.arguments = bundleOf(
+    QuestionnaireFragment.EXTRA_QUESTIONNAIRE_JSON_URI to questionnaireJsonUri
+  )
 ```
 
-You should either provide `EXTRA_QUESTIONNAIRE_JSON_STRING` or `EXTRA_QUESTIONNAIRE_JSON_URI`. If both extras are presented, `EXTRA_QUESTIONNAIRE_JSON_STRING` will be ignored.
+You should provide one of `EXTRA_QUESTIONNAIRE_JSON_STRING` and `EXTRA_QUESTIONNAIRE_JSON_URI` in the arguments for `QuestionnaireFragment`. If neither is provided, an `IllegalStateException` will be thrown. If both are provided, `EXTRA_QUESTIONNAIRE_JSON_URI` will take precedence and `EXTRA_QUESTIONNAIRE_JSON_STRING` will be ignored.
 
 ## Passing questionnaire response
+
+We have already discussed how to collect the questionnaire response after the user fills out the questionnaire. If the user wishes to edit the response, however, we need to provide a way for the questionnaire to be displayed with previously provided answers. This can be done by passing the questionnaire response to the `QuestionnaireFragment`.
+
+```
+  // Set the questionnaire and the questionnaire response for the fragment
+  fragment.arguments = bundleOf(
+    QuestionnaireFragment.EXTRA_QUESTIONNAIRE_JSON_STRING to questionnaireJsonString
+    QuestionnaireFragment.EXTRA_QUESTIONNAIRE_RESPONSE_JSON_STRING to questionnaireResponseJsonString
+  )
+```
+
+Similar to large questionnaires, large questionnaire responses should not be passed directly to the `QuestionnaireFragment`. Instead, a URI should be provided using `EXTRA_QUESTIONNAIRE_RESPONSE_JSON_URI`.
+
+You should provide at most one of `EXTRA_QUESTIONNAIRE_RESPONSE_JSON_STRING` and `EXTRA_QUESTIONNAIRE_RESPONSE_JSON_URI` in the arguments for `QuestionnaireFragment`. If both are provided, `EXTRA_QUESTIONNAIRE_RESPONSE_JSON_URI` will take precedence and `EXTRA_QUESTIONNAIRE_RESPONSE_JSON_STRING` will be ignored.
 
 ## Summary
 
