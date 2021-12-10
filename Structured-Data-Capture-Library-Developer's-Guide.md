@@ -170,9 +170,9 @@ The following table sums up the `extras` for passing data to `QuestionnaireFragm
 
 One powerful feature of the Structured Data Capture Library is the ability to map FHIR QuestionnaireResponses to other FHIR resources. This allows the application to make use of the questionnaire responses meaningfully.
 
-For example, the application may generate FHIR Patients from responses to patient registration questionnaires. These FHIR Patients can then be used by subsequent clinical workflows. This process of mapping FHIR QuestionnaireResponses to other FHIR resources is [data extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html).
+For example, the application may generate a FHIR Patient from a questionnaire response to a patient registration questionnaire. The FHIR Patient can then be used meaningfully in subsequent clinical workflows. This process of mapping FHIR QuestionnaireResponses to other FHIR resources is [data extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html).
 
-Conversly, if the user wishes to edit a patient, the application may create a questionnaire response based on the FHIR Patient, and pre-fill the patient registration questionnaire with the questionnaire response. This process of mapping FHIR resources to FHIR QuestionnaireResponses is [questionnaire population](http://build.fhir.org/ig/HL7/sdc/populate.html).
+Conversely, in order to allow the user to edit an existing patient, the application may create a questionnaire response based on an existing FHIR Patient, and pre-fill the patient registration questionnaire with it. This process of mapping FHIR resources to FHIR QuestionnaireResponses is [questionnaire population](http://build.fhir.org/ig/HL7/sdc/populate.html).
 
 We will discuss these two topics in the rest of the section.
 
