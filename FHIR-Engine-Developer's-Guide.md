@@ -51,7 +51,8 @@ FhirEngineProvider.init(
 )
 ```
 
-### FHIREngine APIs
+### Using FHIR Engine
+
 - [Data Storage and Data Access APIs](#local-data-storage-and-data-access-apis)
 - [Search API](#search-api)
 - [Sync API](#sync-api)
