@@ -102,11 +102,12 @@ viewModelScope.launch {
 }
 ```
 
-#### Search API
+#### How to search
 
 Provides support for the FHIR search specification. Uses the Kotlin DSL syntax for constructing queries. The SDK supports all search parameters specified in https://www.hl7.org/fhir/searchparameter-registry.html.
 
 ##### Using the Search API
+
 The following are common examples for using the search API
 
 ***Example 1: Searching for patients from the city of Nairobi (Kotlin)***
@@ -136,7 +137,7 @@ In the above example, the query will return up to 100 patients whose name contai
 
 *[Todo: explain how to search by different data types? string, number etc and the search modifiers? Add additional examples for common search use cases]*
 
-#### Sync API
+#### How to sync data with the server
 
 There are two ways to synchronize with a FHIR server, you can use one-time sync to trigger a sync job on user demand, or schedule a periodic sync job that will synchronize automatically with the FHIR server.
 
