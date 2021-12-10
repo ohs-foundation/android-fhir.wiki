@@ -53,10 +53,6 @@ FhirEngineProvider.init(
 
 ### Using FHIR Engine
 
-- [Data Storage and Data Access APIs](#local-data-storage-and-data-access-apis)
-- [Search API](#search-api)
-- [Sync API](#sync-api)
-
 #### Local data storage and Data Access APIs
 We have implemented a SQLite database on Android for FHIR resources. Access to the data is via the Data Access APIs
 
