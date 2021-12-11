@@ -4,8 +4,8 @@
 
 # Developer's Guides
 
-* [FHIR Engine Developer's Guide](https://github.com/google/android-fhir/wiki/FHIR-Engine)
-* [Data Capture Library Developer's Guide](https://github.com/google/android-fhir/wiki/Structured-Data-Capture-Library)
+* [FHIR Engine](https://github.com/google/android-fhir/wiki/FHIR-Engine)
+* [Data Capture Library](https://github.com/google/android-fhir/wiki/Structured-Data-Capture-Library)
 
 # Guides and FAQs
 * [Contributing](https://github.com/google/android-fhir/wiki/Contributing)
