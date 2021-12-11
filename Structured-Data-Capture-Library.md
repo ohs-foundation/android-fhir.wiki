@@ -238,14 +238,19 @@ in order to use custom widgets for questionnaires, you can provide your own impl
 * Secondly, create a `QuestionnaireItemViewHolderFactoryMatcher` that matches a questionnaire item to the custom widget. This logic will be called to determine if the custom widget should be used during the rendering of a questionnaire. 
 * Finally, override `getCustomQuestionnaireItemViewHolderFactoryMatchers` and add your fragment to the UI as above.
 
+# Questionnaire validation
+
+## In-questionnaire validation
+
+## Validation upon submission
+
 # Localization
+
 The library will attempt to find translations in the questionnaire that match Android's system default locale. However, if you intend to use a custom locale for the questionnaire, you can use `Locale.setDefault` method to override the system default.
 
 TODO:
     * Example controls
     * _Pagination_
-    * Show field level validations (displaying error messages)
-    * Optionally running validation on submission (validation API WIP)
 
 # Appendix: FHIR specification support
 
@@ -311,6 +316,7 @@ The following table summarizes the library's support for [questionnaire item typ
 ## Structured Data Capture Specification
 
 ### Questionnaire item control support
+
 Amongst SDC [advanced rendering extensions](http://build.fhir.org/ig/HL7/sdc/rendering.html), we provide support for [`itemControl`](https://build.fhir.org/codesystem-questionnaire-item-control.html) which allows for the selection of a specific control widget for questionnaire items. See [example usage](http://build.fhir.org/ig/HL7/sdc/examples.html#itemControl). Please note that item controls are only compatible with certain questionnaire item types (e.g. drop down item control cannot be applied to boolean type questions). This is listed in the `Compatible item type` column in the following table. Unsupported item controls are omitted in the table below.
 
 |Item control   | Compatible item type | Notes                                         |
@@ -328,29 +334,30 @@ The library supports the following [value constraints](http://build.fhir.org/ig/
 
 |Value constraint    | Support | Notes                              |
 |:-------------------|:--------|:-----------------------------------|
-| maxLength          | yes     | Support for string inputs. This is a core element  in Questionnaire.    
+| maxLength          | yes     | See [Questionnaire item support](#questionnaire-item-support) |    
 | minLength	     | yes     | Support for string inputs          |
 | regex              | yes     |
 | minValue	     | yes     |
 | maxValue	     | yes     |
 | minQuantity        | no      |
 | maxQuantity        | no      |
-| maxDecimalPlaces.  | no      |
+| maxDecimalPlaces   | no      |
 | mimeType	     | no      |
 | maxSize            | no      |
 
 
 ### Choice Restriction support
-See http://build.fhir.org/ig/HL7/sdc/behavior.html#choice-restriction
+
+The library supports the following [choice restrictions](http://build.fhir.org/ig/HL7/sdc/behavior.html#choice-restriction). Note some of these are already covered in [Questionnaire item support](#questionnaire-item-support).
 
 |Choice restriction    | Support | Notes                           |
 |:---------------------|:--------|:--------------------------------|
 | answerOption         | yes     |                                 |
 | answerValueSet       | WIP     | Working on contains and reference to ValueSet resource (add issues)
 | answerExpression     | no      |             
-| required             | yes     | Core element in Questionnaire   |
-| repeats              | yes     | Core element in Questionnaire   |
-| readOnly             | WIP     | Core element in Questionnaire   |
+| required             | yes     | See [Questionnaire item support](#questionnaire-item-support)   |
+| repeats              | yes     | See [Questionnaire item support](#questionnaire-item-support)   |
+| readOnly             | yes     | See [Questionnaire item support](#questionnaire-item-support)   |
 | minOccurs            | no      |                                
 | maxOccurs            | no      |                               
 | optionExclusive      | no      |                                 
