@@ -111,7 +111,7 @@ The return value is a [FHIR QuestionnaireResponse](http://www.hl7.org/fhir/quest
 
 In the previous section we have seen how to use the `QuestionnaireFragment`, the main interface of the Structured Data Capture Library, to display a questionnaire in your Android app. In this section, we will discuss in more detail how to work with `QuestionnaireFragment`.
 
-## Passing questionnaire
+## Pass questionnaire
 
 We have seen how to pass a questionnaire to the `QuestionnaireFragment` using a `Bundle` object. However, this approach is only suitable for questionnaires of size up to a few KB (read [more](https://developer.android.com/guide/components/activities/parcelables-and-bundles)). For large FHIR Questionnaire resources, you should provide a content URI instead of the actual questionnaire JSON to the `QuestionnaireFragment` to avoid crashing the application.
 
@@ -141,7 +141,7 @@ In order to use the URI, use `EXTRA_QUESTIONNAIRE_JSON_URI` instead of `EXTRA_QU
 
 You should provide one of `EXTRA_QUESTIONNAIRE_JSON_STRING` and `EXTRA_QUESTIONNAIRE_JSON_URI` in the arguments for `QuestionnaireFragment`. If neither is provided, an `IllegalStateException` will be thrown. If both are provided, `EXTRA_QUESTIONNAIRE_JSON_URI` will take precedence and `EXTRA_QUESTIONNAIRE_JSON_STRING` will be ignored.
 
-## Passing questionnaire response
+## Pass questionnaire response
 
 We have already discussed how to collect the questionnaire response after the user fills out the questionnaire. If the user wishes to edit the response, however, we need to provide a way for the questionnaire to be displayed with previously provided answers. This can be done by passing the questionnaire response to the `QuestionnaireFragment`.
 
@@ -168,9 +168,9 @@ The following table sums up the `extras` for passing data to `QuestionnaireFragm
 
 # Validate questionnaire response
 
-## In-questionnaire validation
+## Validate answer
 
-## Validation upon submission
+## Validate whole questionnaire response
 
 # Map questionnaire response to FHIR resource
 
@@ -228,7 +228,7 @@ In order to generate a questionnaire response, use the following code example:
 val questionnaireResponse = ResourceMapper.populate(questionnaire, resource1, resource2, ...)
 ```
 
-The questionnaire response can then be passed to a `QuestionnaireFragment` to pre-fill the questionnaire (see [Passing questionnaire response](#passing-questionnaire-response)).
+The questionnaire response can then be passed to a `QuestionnaireFragment` to pre-fill the questionnaire (see [Passing questionnaire response](#pass-questionnaire-response)).
 
 # Customize the questionnaire
 
