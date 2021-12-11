@@ -174,9 +174,15 @@ For example, the application may generate a FHIR Patient from a questionnaire re
 
 Conversely, in order to allow the user to edit an existing patient, the application may create a questionnaire response based on an existing FHIR Patient, and pre-fill the patient registration questionnaire with it. This process of mapping FHIR resources to FHIR QuestionnaireResponses is [questionnaire population](http://build.fhir.org/ig/HL7/sdc/populate.html).
 
+The entire workflow of the Strcutured Data Capture Library is summarized in the following diagram:
+
+| [[sdc-lib-workflow.png]] | 
+|:--:| 
+| Figure 3: The Strcutured Data Capture Library workflow including data extraction and qustionnaire population |
+
 > NOTE: The [SDC IG](http://build.fhir.org/ig/HL7/sdc/) describes a comprehensive [workflow](http://build.fhir.org/ig/HL7/sdc/workflow.html) in a client-server architecture. The workflow supported by the Structured Data Capture Library in the Android FHIR SDK is analogous to that in the SDC IG. However, all operations in the library are offline operations that do not depend on any backend server. This allows us to make some simplifications. But meanwhile, the operations in the library might not be exactly the same as the corresponding operations in the SDC IG.
 
-We will discuss these two topics in the rest of the section.
+In the previouse sections, we discussed UI generation and response mapping (both handled by `QuestionnaireFragment`). In the rest of this section, We will discuss data extraction and questionnaire population.
 
 ## Data extraction
 
