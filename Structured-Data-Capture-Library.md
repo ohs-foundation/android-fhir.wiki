@@ -226,7 +226,14 @@ The questionnaire response can then be passed to a `QuestionnaireFragment` to pr
 
 # Customize the questionnaire
 
+The Structured Data Capture Library tries to follow the SDC IG wherever possible, and uses the FHIR Questionnaire resource to guide the rendering and the processing of the questionnaire. This is the foundation of the library and the major benefits of the library.
+
+However, the library is an Android library for app developers and need to accommodate the needs of app developers to customize the questionnaire. This may simply be the look-and-feel of the questionnaire in order to match the rest of the application, or additional widgets that are not already supported by the library.
+
+In the rest of the section we will discuss how to customize your questionnaire.
+
 ## Custom styles
+
 1. Dimensions defined in values/dimens.xml belonging to the SDC library can be overridden by defining `<dimen tools:override="true" name="item_name_in_SDC">"any_value"</dimen>` in the application values/dimens.xml file.
 
 ## Custom widgets
