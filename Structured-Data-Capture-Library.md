@@ -166,7 +166,13 @@ The following table sums up the `extras` for passing data to `QuestionnaireFragm
 | Raw JSON | EXTRA_QUESTIONNAIRE_JSON_STRING | EXTRA_QUESTIONNAIRE_RESPONSE_JSON_STRING |
 | URI      | EXTRA_QUESTIONNAIRE_JSON_URI    | EXTRA_QUESTIONNAIRE_RESPONSE_JSON_URI    |
 
-# Mapping questionnaire response to FHIR resource
+# Validate questionnaire response
+
+## In-questionnaire validation
+
+## Validation upon submission
+
+# Map questionnaire response to FHIR resource
 
 One powerful feature of the Structured Data Capture Library is the ability to map FHIR QuestionnaireResponses to other FHIR resources. This allows the application to make use of the questionnaire responses meaningfully.
 
@@ -232,11 +238,12 @@ However, the library is an Android library for app developers and need to accomm
 
 In the rest of the section we will discuss how to customize your questionnaire.
 
-## Custom styles
+## Customize styles
 
 1. Dimensions defined in values/dimens.xml belonging to the SDC library can be overridden by defining `<dimen tools:override="true" name="item_name_in_SDC">"any_value"</dimen>` in the application values/dimens.xml file.
 
-## Custom widgets
+## Customize widgets
+
 in order to use custom widgets for questionnaires, you can provide your own implementation of `QuestionnaireItemViewHolderFactory` by overriding `getCustomQuestionnaireItemViewHolderFactoryMatchers`. 
 
 [Todo: add code snippet]
@@ -244,12 +251,6 @@ in order to use custom widgets for questionnaires, you can provide your own impl
 * First, create a layout file and use a `QuestionnaireItemViewHolderFactory` that references the layout file. This is where the behavior of the widget is implemented. [See code sample](https://github.com/google/android-fhir/blob/master/datacapturegallery/src/main/java/com/google/android/fhir/datacapture/gallery/CustomNumberPickerFactory.kt)
 * Secondly, create a `QuestionnaireItemViewHolderFactoryMatcher` that matches a questionnaire item to the custom widget. This logic will be called to determine if the custom widget should be used during the rendering of a questionnaire. 
 * Finally, override `getCustomQuestionnaireItemViewHolderFactoryMatchers` and add your fragment to the UI as above.
-
-# Questionnaire validation
-
-## In-questionnaire validation
-
-## Validation upon submission
 
 # Localization
 
