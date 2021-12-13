@@ -216,11 +216,11 @@ The questionnaire response can then be passed to a `QuestionnaireFragment` to pr
 
 # Customize questionnaire
 
-The Structured Data Capture Library tries to follow the SDC IG wherever possible, and uses the FHIR Questionnaire resource to guide the rendering and the processing of the questionnaire. This is the foundation of the library and the major benefits of the library.
+The Structured Data Capture Library takes a standardized approach to the rendering and processing of questionnaires. It uses the FHIR Questionnaire and QuestionnaireResponse resources and implements the SDC IG as closely as possible.
 
-However, the library is an Android library for app developers and need to accommodate the needs of app developers to customize the questionnaire. This may simply be the look-and-feel of the questionnaire in order to match the rest of the application, or additional widgets that are not already supported by the library.
+In practice, however, app developers often need to customize the questionnaire beyond what is described in FHIR or the SDC IG. For example, the style of the questionnaire might need to match the rest of the application, or questions might need to be displayed in ways that are not described in the standard (e.g. taking input from conneced devices).
 
-In the rest of the section we will discuss how to customize your questionnaire.
+In the rest of the section, we will discuss how to customize the questionnaire to suit the needs of the application.
 
 ## Customize styles
 
@@ -246,9 +246,9 @@ TODO:
 
 # The Catalog app
 
-To demonstrates the capabilities of the Structured Data Capture Library, we have created a Catalog app in the `datacapturegallary` module. To run the Catalog app in Android Studio, [create a run/debug configuration](https://developer.android.com/studio/run/rundebugconfig) for the `datacapturegallary` module using the [Android App](https://developer.android.com/studio/run/rundebugconfig#android-application) template if it doesn't already exist.
+To demonstrates the capabilities of the Structured Data Capture Library, we have created a Catalog app in the `datacapturegallary` module. To run the Catalog app in Android Studio, [create a run/debug configuration](https://developer.android.com/studio/run/rundebugconfig) using the [Android App](https://developer.android.com/studio/run/rundebugconfig#android-application) template and run the app using the configuration.
 
-Alternatively, run the following commands to manually build and install the application on your device/emulator:
+Alternatively, run the following commands to manually build and install the APK on your device/emulator:
 
 ```
 $ ./gradlew build :datacapturegallary
