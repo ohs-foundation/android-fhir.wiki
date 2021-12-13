@@ -244,6 +244,17 @@ TODO:
     * Example controls
     * _Pagination_
 
+# Catalog
+
+To demonstrates the capabilities of the Structured Data Capture Library, we have created a Catalog app in the `datacapturegallary` module. To run the Catalog app in Android Studio, [create a run/debug configuration](https://developer.android.com/studio/run/rundebugconfig) for the `datacapturegallary` module using the [Android App](https://developer.android.com/studio/run/rundebugconfig#android-application) template if it doesn't already exist.
+
+Alternatively, run the following commands to manually build and install the application on your device/emulator:
+
+```
+$ ./gradlew build :datacapturegallary
+$ adb install datacapturegallary/build/outputs/apk/debug/datacapturegallery-debug.apk
+```
+
 # Appendix: FHIR specification support
 
 There are two specifications that serve as requirements for the library: 
@@ -303,7 +314,6 @@ The following table summarizes the library's support for [questionnaire item typ
 | Attachment        | no      |                                 |
 | Reference         | no      |                                 |  
 | Quantity          | yes     |                                 |
-
 
 ## Structured Data Capture Specification
 
