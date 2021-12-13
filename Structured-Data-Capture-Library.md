@@ -168,9 +168,9 @@ The following table sums up the `extras` for passing data to `QuestionnaireFragm
 
 # Validate questionnaire response
 
-## Validate answer
+## Validate answers in the questionnaire
 
-## Validate whole questionnaire response
+## Validate questionnaire response programatically
 
 # Map questionnaire response to FHIR resource
 
