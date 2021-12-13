@@ -37,7 +37,7 @@ Once you have set up your project in Android Studio, you can add the Structured 
 
 ```
 dependencies {
-    implementation("com.google.android.fhir:data-capture:0.1.0-alpha05")
+  implementation("com.google.android.fhir:data-capture:0.1.0-alpha05")
 }
 ```
 
@@ -56,41 +56,23 @@ Next, create a new folder `src/main/assets` in your app's module and place the J
 `QuestionnaireFragment` is the main interface of the Structured Data Capture Library for displaying FHIR Questionnaires. You need to place a `QuestionnaireFragment` in your activity or fragment whenever you want to display a questionnaire. To do so, use the following code to create and configure the `QuestionnaireFragment` first:
 
 ```
-  // Create the QuestionnaireFragment
-  val fragment = QuestionnaireFragment()
+// Create the QuestionnaireFragment
+val fragment = QuestionnaireFragment()
 
-  // Read the questionnaire
-  val questionnaireJsonString = application.assets.open("questionnaire-example-f201-lifelines.json").bufferedReader().use { it.readText() }
+// Read the questionnaire
+val questionnaireJsonString = application.assets.open("questionnaire-example-f201-lifelines.json").bufferedReader().use { it.readText() }
 
-  // Set the questionnaire for the fragment
-  fragment.arguments = bundleOf(
-    QuestionnaireFragment.EXTRA_QUESTIONNAIRE_JSON_STRING to questionnaireJsonString
-  )
+// Set the questionnaire for the fragment
+fragment.arguments = bundleOf(
+  QuestionnaireFragment.EXTRA_QUESTIONNAIRE_JSON_STRING to questionnaireJsonString
+)
 ```
 
 In the code above, the JSON of the FHIR Questionnaire is loaded from the asset file we created in the previous section. In a real application, the JSON can be loaded from a file, a database, the network, or even hardcoded, depending on your use case.
 
 > NOTE: reading from a file is disk I/O and should be handled asynchronously in a real application, e.g. by using [coroutines](https://developer.android.com/kotlin/coroutines).
 
-To add the QuestionnaireFragment to an activity:
-
-```
-  // Add the QuestionnaireFragment to the activity
-  // R.id.container is the ID of the view the QuestionnaireFragment will be nested under
-  supportFragmentManager.commit {
-    add(R.id.container, fragment, QUESTIONNAIRE_FRAGMENT_TAG)
-  }
-```
-
-To add the QuestionnaireFragment to a fragment:
-
-```
-  // Add the QuestionnaireFragment to the fragment
-  // R.id.container is the ID of the view the QuestionnaireFragment will be nested under
-  childFragmentManager.commit {
-    add(R.id.container, fragment, QUESTIONNAIRE_FRAGMENT_TAG)
-  }
-```
+Now that the `QuestionnaireFragment` is created and configured, you can [add it to your activity](https://developer.android.com/guide/fragments/create#add-programmatic), or [add it to a parent fragment](https://developer.android.com/guide/fragments/fragmentmanager#access).
 
 Now run your app, and you should see the example questionnaire displayed in your app.
 
@@ -99,10 +81,10 @@ Now run your app, and you should see the example questionnaire displayed in your
 Once the user has finished filling out the questionnaire, we need to collect the questionnaire response. This can be done using the code below (e.g., when the user clicks a button to submit the questionnaire):
 
 ```
-  val questionnaireFragment =
-    childFragmentManager.findFragmentByTag(QUESTIONNAIRE_FRAGMENT_TAG) as
-      QuestionnaireFragment
-  val questionnaireResponse = questionnaireFragment.getQuestionnaireResponse()
+val questionnaireFragment =
+  childFragmentManager.findFragmentByTag(QUESTIONNAIRE_FRAGMENT_TAG) as
+    QuestionnaireFragment
+val questionnaireResponse = questionnaireFragment.getQuestionnaireResponse()
 ```
 
 The return value is a [FHIR QuestionnaireResponse](http://www.hl7.org/fhir/questionnaireresponse.html), which is a structured set of answers to the questions in the corresponding FHIR Questionnaire. More specifically, it is an instance of `org.hl7.fhir.r4.model.QuestionnaireResponse`, a class in [HAPI FHIR Structures](https://hapifhir.io/hapi-fhir/apidocs/hapi-fhir-structures-r4/) library which is used as the in-memory data model for FHIR resources in the SDK. As with the other data model classes in HAPI FHIR Structures, the `QuestionnaireResponse` class reflects the structure of the FHIR resource and is easy to work with, but you can [learn more](https://hapifhir.io/hapi-fhir/docs/model/working_with_resources.html) about working with these resource classes in HAPI FHIR Structures.
@@ -118,25 +100,25 @@ We have seen how to pass a questionnaire to the `QuestionnaireFragment` using a 
 You may acquire or construct the URI in a number of ways depending on the source of your data. However, if you are using an asset file, you may wish to look at the following example that creates a URI from an asset file path:
 
 ```
-  /** Returns a [Uri] pointing to a temporary file containing the content of the asset file with [filename]. */
-  private suspend fun createUri(filename: String) =
-    withContext(backgroundContext) {
-      val application = getApplication<Application>()
-      val outputFile = File(application.externalCacheDir, filename)
-      application.assets.open(filename).use { inputStream ->
-        outputFile.outputStream().use { outputStream -> IOUtils.copy(inputStream, outputStream) }
-      }
-      Uri.fromFile(outputFile)
+/** Returns a [Uri] pointing to a temporary file containing the content of the asset file with [filename]. */
+private suspend fun createUri(filename: String) =
+  withContext(backgroundContext) {
+    val application = getApplication<Application>()
+    val outputFile = File(application.externalCacheDir, filename)
+    application.assets.open(filename).use { inputStream ->
+      outputFile.outputStream().use { outputStream -> IOUtils.copy(inputStream, outputStream) }
     }
+    Uri.fromFile(outputFile)
+  }
 ```
 
 In order to use the URI, use `EXTRA_QUESTIONNAIRE_JSON_URI` instead of `EXTRA_QUESTIONNAIRE_JSON_STRING` while passing arguments to `QuestionnaireFragment`:
 
 ```
-  // Set the questionnaire for the fragment
-  fragment.arguments = bundleOf(
-    QuestionnaireFragment.EXTRA_QUESTIONNAIRE_JSON_URI to questionnaireJsonUri
-  )
+// Set the questionnaire for the fragment
+fragment.arguments = bundleOf(
+  QuestionnaireFragment.EXTRA_QUESTIONNAIRE_JSON_URI to questionnaireJsonUri
+)
 ```
 
 You should provide one of `EXTRA_QUESTIONNAIRE_JSON_STRING` and `EXTRA_QUESTIONNAIRE_JSON_URI` in the arguments for `QuestionnaireFragment`. If neither is provided, an `IllegalStateException` will be thrown. If both are provided, `EXTRA_QUESTIONNAIRE_JSON_URI` will take precedence and `EXTRA_QUESTIONNAIRE_JSON_STRING` will be ignored.
@@ -146,11 +128,11 @@ You should provide one of `EXTRA_QUESTIONNAIRE_JSON_STRING` and `EXTRA_QUESTIONN
 We have already discussed how to collect the questionnaire response after the user fills out the questionnaire. If the user wishes to edit the response, however, we need to provide a way for the questionnaire to be displayed with previously provided answers. This can be done by passing the questionnaire response to the `QuestionnaireFragment`.
 
 ```
-  // Set the questionnaire and the questionnaire response for the fragment
-  fragment.arguments = bundleOf(
-    QuestionnaireFragment.EXTRA_QUESTIONNAIRE_JSON_STRING to questionnaireJsonString
-    QuestionnaireFragment.EXTRA_QUESTIONNAIRE_RESPONSE_JSON_STRING to questionnaireResponseJsonString
-  )
+// Set the questionnaire and the questionnaire response for the fragment
+fragment.arguments = bundleOf(
+  QuestionnaireFragment.EXTRA_QUESTIONNAIRE_JSON_STRING to questionnaireJsonString
+  QuestionnaireFragment.EXTRA_QUESTIONNAIRE_RESPONSE_JSON_STRING to questionnaireResponseJsonString
+)
 ```
 
 Similar to large questionnaires, large questionnaire responses should not be passed directly to the `QuestionnaireFragment`. Instead, a URI should be provided using `EXTRA_QUESTIONNAIRE_RESPONSE_JSON_URI`.
