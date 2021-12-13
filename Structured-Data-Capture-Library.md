@@ -244,7 +244,7 @@ TODO:
     * Example controls
     * _Pagination_
 
-# Catalog
+# The Catalog app
 
 To demonstrates the capabilities of the Structured Data Capture Library, we have created a Catalog app in the `datacapturegallary` module. To run the Catalog app in Android Studio, [create a run/debug configuration](https://developer.android.com/studio/run/rundebugconfig) for the `datacapturegallary` module using the [Android App](https://developer.android.com/studio/run/rundebugconfig#android-application) template if it doesn't already exist.
 
