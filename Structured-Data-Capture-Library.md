@@ -168,7 +168,7 @@ The following table sums up the `extras` for passing data to `QuestionnaireFragm
 
 # Validate questionnaire response
 
-The Structured Data Capture Library provides an API to validate a FHIR QuestionnaireResponse resource against the FHIR Questionnaire resource it is answering. See below:
+The Structured Data Capture Library provides an API (WIP) to validate a FHIR QuestionnaireResponse resource against the FHIR Questionnaire resource it is answering. See below:
 
 ```
 val validationResult = QuestionnaireResponseValidator.validate(questionnaire, questionnaireResponse, context)
