@@ -158,13 +158,13 @@ val validationResult = QuestionnaireResponseValidator.validate(questionnaire, qu
 
 # Map questionnaire response to FHIR resource
 
-One powerful feature of the Structured Data Capture Library is the ability to map FHIR QuestionnaireResponses to other FHIR resources. This allows the application to make use of the questionnaire responses meaningfully.
+The ability to map FHIR QuestionnaireResponses to other FHIR resources (and back) allows the strcutured data capture process to be more tightly integrated with clinical workflows.
 
-For example, the application may generate a FHIR Patient from a questionnaire response to a patient registration questionnaire. The FHIR Patient can then be used meaningfully in subsequent clinical workflows. This process of mapping FHIR QuestionnaireResponses to other FHIR resources is [data extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html).
+For example, the application may generate a FHIR Patient from a FHIR QuestionnaireResponse to a patient registration questionnaire. The FHIR Patient can then be used by the rest of the application as an actual patient, instead of a set of answers. This process of mapping FHIR QuestionnaireResponses to other FHIR resources is called [data extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html).
 
-Conversely, in order to allow the user to edit an existing patient, the application may create a questionnaire response based on an existing FHIR Patient, and pre-fill the patient registration questionnaire with it. This process of mapping FHIR resources to FHIR QuestionnaireResponses is [questionnaire population](http://build.fhir.org/ig/HL7/sdc/populate.html).
+Conversely, in order to allow the user to edit an existing patient, the application may create a FHIR QuestionnaireResponse from an existing FHIR Patient, and pre-fill the patient registration questionnaire with it. This process of mapping FHIR resources to FHIR QuestionnaireResponses is called [questionnaire population](http://build.fhir.org/ig/HL7/sdc/populate.html).
 
-The entire workflow of the Strcutured Data Capture Library is summarized in the following diagram:
+The following table illustrates how these two processes allows the Strcutured Data Capture Library to be integrated with the application.
 
 | [[sdc-lib-workflow.png]] | 
 |:--:| 
@@ -218,9 +218,9 @@ The questionnaire response can then be passed to a `QuestionnaireFragment` to pr
 
 The Structured Data Capture Library takes a standardized approach to the rendering and processing of questionnaires. It uses the FHIR Questionnaire and QuestionnaireResponse resources and implements the SDC IG as closely as possible.
 
-In practice, however, app developers often need to customize the questionnaire beyond what is described in FHIR or the SDC IG. For example, the style of the questionnaire might need to match the rest of the application, or questions might need to be displayed in ways that are not described in the standard (e.g. taking input from conneced devices).
+In practice, however, app developers often need to customize the questionnaire beyond what is described in the FHIR standard or the SDC IG. For example, the style of the questionnaire might need to match the rest of the application, or questions might need to be displayed in ways that are not described in the standard (e.g. taking input from conneced devices).
 
-In the rest of the section, we will discuss how to customize the questionnaire to suit the needs of the application.
+In the rest of the section, we will discuss how to customize the questionnaire for such needs.
 
 ## Customize styles
 
@@ -228,13 +228,41 @@ In the rest of the section, we will discuss how to customize the questionnaire t
 
 ## Customize widgets
 
-in order to use custom widgets for questionnaires, you can provide your own implementation of `QuestionnaireItemViewHolderFactory` by overriding `getCustomQuestionnaireItemViewHolderFactoryMatchers`. 
+The Structured Data Capture Gallary uses [widgets](https://github.com/google/android-fhir/tree/master/datacapture/src/main/java/com/google/android/fhir/datacapture/views) to render each question in the questionnaire. There are pre-defined widgets for most [question item types](#questionnaire-item-type) and [question item control types](#questionnaire-item-control) so app developers do not need to do anything special for most questions. However, if the app developer wants a particular question to behave in a specific way not described in the FHIR standard or SDC IG, custom widgets will need to be used. 
+
+###Create custom widget
+
+In order to create a custom widget, follow the following steps:
+
+1. First, in your application, create a layout file for the custom widget
+1. Create a new class that implements `QuestionnaireItemViewHolderFactory` 
+    - that references the layout file
+    - provide a delegate
+    - define the delegate
+
+This is where the behavior of the widget is implemented. [See code sample](https://github.com/google/android-fhir/blob/master/datacapturegallery/src/main/java/com/google/android/fhir/datacapture/gallery/CustomNumberPickerFactory.kt)
+
+###Apply custom widget to questions
+
+* Secondly, create a `QuestionnaireItemViewHolderFactoryMatcher` that matches a questionnaire item to the custom widget. This logic will be called to determine if the custom widget should be used during the rendering of a questionnaire. 
+* Finally, override `getCustomQuestionnaireItemViewHolderFactoryMatchers` and add your fragment to the UI as above.
+
+In order to use custom widgets for questionnaires, you can provide your own implementation of `QuestionnaireItemViewHolderFactory` by overriding `getCustomQuestionnaireItemViewHolderFactoryMatchers`. 
 
 [Todo: add code snippet]
 
-* First, create a layout file and use a `QuestionnaireItemViewHolderFactory` that references the layout file. This is where the behavior of the widget is implemented. [See code sample](https://github.com/google/android-fhir/blob/master/datacapturegallery/src/main/java/com/google/android/fhir/datacapture/gallery/CustomNumberPickerFactory.kt)
-* Secondly, create a `QuestionnaireItemViewHolderFactoryMatcher` that matches a questionnaire item to the custom widget. This logic will be called to determine if the custom widget should be used during the rendering of a questionnaire. 
-* Finally, override `getCustomQuestionnaireItemViewHolderFactoryMatchers` and add your fragment to the UI as above.
+```
+override fun getCustomQuestionnaireItemViewHolderFactoryMatchers():
+    List<QuestionnaireItemViewHolderFactoryMatcher> {
+    return listOf(
+      QuestionnaireItemViewHolderFactoryMatcher(CustomNumberPickerFactory) { questionnaireItem ->
+        questionnaireItem.getExtensionByUrl("http://dummy-widget-type-extension").let {
+          if (it == null) false else it.value.toString() == "number-picker"
+        }
+      }
+    )
+  }
+```
 
 # Localize questionnaire
 
@@ -266,7 +294,7 @@ In this section, we will provide details on how each requirement in these two sp
 
 ## FHIR Questionnaire
 
-### Questionnaire item support
+### Questionnaire item
 
 The following table summarizes the library's support for the key fields in the [questionnaire item element](http://build.fhir.org/questionnaire-definitions.html#Questionnaire.item).
 
@@ -277,7 +305,7 @@ The following table summarizes the library's support for the key fields in the [
 | code              | no      |                                 |
 | prefix            | yes     |                                 |
 | text              | yes     |                                 |
-| type              | yes     | See [Questionnaire item type support](#questionnaire-item-type-support)  |
+| type              | yes     | See [Questionnaire item type](#questionnaire-item-type)  |
 | enableWhen        | yes     |                                 |
 | enableBehavior    | yes     |                                 |
 | required          | yes     |                                 |
@@ -291,7 +319,7 @@ The following table summarizes the library's support for the key fields in the [
 | item              | no      | WIP                             |
 
 
-### Questionnaire item type support
+### Questionnaire item type
 
 The following table summarizes the library's support for [questionnaire item types](https://www.hl7.org/fhir/codesystem-item-type.html).
 
@@ -317,7 +345,7 @@ The following table summarizes the library's support for [questionnaire item typ
 
 ## Structured Data Capture Specification
 
-### Questionnaire item control support
+### Questionnaire item control
 
 Amongst SDC [advanced rendering extensions](http://build.fhir.org/ig/HL7/sdc/rendering.html), we provide support for [`itemControl`](https://build.fhir.org/codesystem-questionnaire-item-control.html) which allows for the selection of a specific control widget for questionnaire items. See [example usage](http://build.fhir.org/ig/HL7/sdc/examples.html#itemControl). Please note that item controls are only compatible with certain questionnaire item types (e.g. drop down item control cannot be applied to boolean type questions). This is listed in the `Compatible item type` column in the following table. Unsupported item controls are omitted in the table below.
 
@@ -330,13 +358,13 @@ Amongst SDC [advanced rendering extensions](http://build.fhir.org/ig/HL7/sdc/ren
 | Radio Button	| Choice               | Default for less than 4 answer options        |
 | Slider        | Integer              | WIP                                           |
 
-### Value constraint support
+### Value constraint
 
 The library supports the following [value constraints](http://build.fhir.org/ig/HL7/sdc/behavior.html#value-constraints) which limit the allowed values for answers.
 
 |Value constraint    | Support | Notes                              |
 |:-------------------|:--------|:-----------------------------------|
-| maxLength          | yes     | See [Questionnaire item support](#questionnaire-item-support) |    
+| maxLength          | yes     | See [Questionnaire item support](#questionnaire-item) |    
 | minLength	     | yes     | Support for string inputs          |
 | regex              | yes     |
 | minValue	     | yes     |
@@ -348,7 +376,7 @@ The library supports the following [value constraints](http://build.fhir.org/ig/
 | maxSize            | no      |
 
 
-### Choice Restriction support
+### Choice Restriction
 
 The library supports the following [choice restrictions](http://build.fhir.org/ig/HL7/sdc/behavior.html#choice-restriction). Note some of these are already covered in [Questionnaire item support](#questionnaire-item-support).
 
