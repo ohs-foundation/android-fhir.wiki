@@ -216,9 +216,9 @@ The questionnaire response can then be passed to a `QuestionnaireFragment` to pr
 
 # Customize questionnaire
 
-The Structured Data Capture Library takes a standardized approach to the rendering and processing of questionnaires. It uses the FHIR Questionnaire and QuestionnaireResponse resources and implements the SDC IG as closely as possible.
+The Structured Data Capture Library takes a standardized approach to the rendering and processing of questionnaires. It uses the FHIR Questionnaire and QuestionnaireResponse resources and follows the SDC IG as closely as possible.
 
-In practice, however, app developers often need to customize the questionnaire beyond what is described in the FHIR standard or the SDC IG. For example, the style of the questionnaire might need to match the rest of the application, or questions might need to be displayed in ways that are not described in the standard (e.g. taking input from conneced devices).
+In practice, however, app developers often need to customize the questionnaire beyond what is described in the FHIR standard and the SDC IG. For example, the style of the questionnaire might need to match the rest of the application, or questions might need to be displayed in ways that are not described in the standard (e.g. taking input from conneced devices).
 
 In the rest of the section, we will discuss how to customize the questionnaire for such needs.
 
@@ -228,41 +228,34 @@ In the rest of the section, we will discuss how to customize the questionnaire f
 
 ## Customize widgets
 
-The Structured Data Capture Gallary uses [widgets](https://github.com/google/android-fhir/tree/master/datacapture/src/main/java/com/google/android/fhir/datacapture/views) to render each question in the questionnaire. There are pre-defined widgets for most [question item types](#questionnaire-item-type) and [question item control types](#questionnaire-item-control) so app developers do not need to do anything special for most questions. However, if the app developer wants a particular question to behave in a specific way not described in the FHIR standard or SDC IG, custom widgets will need to be used. 
+The Structured Data Capture Gallary uses [widgets](https://github.com/google/android-fhir/tree/master/datacapture/src/main/java/com/google/android/fhir/datacapture/views) to render each question in the questionnaire. There are pre-defined widgets for most [question item types](#questionnaire-item-type) and [question item control types](#questionnaire-item-control) so app developers do not need to do anything special for most questions. However, if the app developer wants to render particular questions in specific ways not described in the FHIR standard or SDC IG, they need to use custom widgets. 
 
 ###Create custom widget
 
 In order to create a custom widget, follow the following steps:
 
 1. First, in your application, create a layout file for the custom widget
-1. Create a new class that implements `QuestionnaireItemViewHolderFactory` 
-    - that references the layout file
-    - provide a delegate
-    - define the delegate
+1. Create a new class that implements `QuestionnaireItemViewHolderFactory`
+    1. Pass the layout in the constructor of the factory
+    1. Implements the `getQuestionnaireItemViewHolderDelegate` function which should return a `QuestionnaireItemViewHolderDelegate` which implements the following functions:
+        - `init`: a delegate function for the `init` function of `RecyclerView.ViewHolder`
+        - `bind`: a delegate function for the `bind` function of `RecyclerView.ViewHolder`
+        - `displayValidationResult`: displays the validation result for the answer(s) provided by the user
+        - `setReadOnly`: configures the UI based on the read-only status of the questionnaire item
 
-This is where the behavior of the widget is implemented. [See code sample](https://github.com/google/android-fhir/blob/master/datacapturegallery/src/main/java/com/google/android/fhir/datacapture/gallery/CustomNumberPickerFactory.kt)
+See [example](https://github.com/google/android-fhir/blob/master/datacapturegallery/src/main/java/com/google/android/fhir/datacapture/gallery/CustomNumberPickerFactory.kt).
+
+Now that you have defined the custom widget and its behavior, it is time to configure the Structured Data Capture Library in order for the custom widget to be applied to the appropriate questions.
 
 ###Apply custom widget to questions
 
-* Secondly, create a `QuestionnaireItemViewHolderFactoryMatcher` that matches a questionnaire item to the custom widget. This logic will be called to determine if the custom widget should be used during the rendering of a questionnaire. 
-* Finally, override `getCustomQuestionnaireItemViewHolderFactoryMatchers` and add your fragment to the UI as above.
+1. Create a `QuestionnaireItemViewHolderFactoryMatcher` that contains:
+    - `factory`: this should be the custom widget factory you created earlier
+    - `matches`: a predicate that determines if the custom widget should be applied to a `Questionnaire.QuestionnaireItemComponent`
+1. Provide a custom implementation of the `QuestionnaireFragment` that overrides `getCustomQuestionnaireItemViewHolderFactoryMatchers`. It should return the a list that contains your `QuestionnaireItemViewHolderFactoryMatcher`.
+1. Use your custom implementation of the `QuestionnaireFragment` to render the questionnaire
 
-In order to use custom widgets for questionnaires, you can provide your own implementation of `QuestionnaireItemViewHolderFactory` by overriding `getCustomQuestionnaireItemViewHolderFactoryMatchers`. 
-
-[Todo: add code snippet]
-
-```
-override fun getCustomQuestionnaireItemViewHolderFactoryMatchers():
-    List<QuestionnaireItemViewHolderFactoryMatcher> {
-    return listOf(
-      QuestionnaireItemViewHolderFactoryMatcher(CustomNumberPickerFactory) { questionnaireItem ->
-        questionnaireItem.getExtensionByUrl("http://dummy-widget-type-extension").let {
-          if (it == null) false else it.value.toString() == "number-picker"
-        }
-      }
-    )
-  }
-```
+See [sample](https://github.com/google/android-fhir/blob/master/datacapturegallery/src/main/java/com/google/android/fhir/datacapture/gallery/CustomQuestionnaireFragment.kt).
 
 # Localize questionnaire
 
