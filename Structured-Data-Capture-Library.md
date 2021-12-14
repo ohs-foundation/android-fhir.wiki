@@ -224,7 +224,7 @@ In the rest of the section, we will discuss how to customize the questionnaire f
 
 ## Customize style
 
-The Structured Data Capture Library defines a number of custom attributes to style the questionnaires. For example, `groupHeaderTextAppearance` is used to style the text in any group header. The library also defines a default theme `Theme.Questionnaire` that provides default values for these custom attributes.
+The Structured Data Capture Library [defines](https://github.com/google/android-fhir/blob/master/datacapture/src/main/res/values/styles.xml) a number of custom attributes to style the questionnaires. For example, `groupHeaderTextAppearance` is used to style the text in any group header. The library also defines a default theme `Theme.Questionnaire` that provides default values for these custom attributes.
 
 The following table details the custom attributes and their default values in `Theme.Questionnaire`:
 
@@ -235,8 +235,6 @@ The following table details the custom attributes and their default values in `T
 | `questionnaireExposedMenuLayoutStyle` | `@style/Questionnaire.Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu` |
 | `chipStyle`                           | `@style/Questionnaire.Widget.MaterialComponents.Chip.Action`                                     |
 | `questionnaireTextColor`              | `@color/text_color`                                                                              |
-
-See (see [source code](https://github.com/google/android-fhir/blob/master/datacapture/src/main/res/values/styles.xml))
 
 In order to customize the style of the questionnaire, you need to provide a different theme that provides different values for the custom attributes. The simplest way of doing so is to extend the default theme `Theme.Questionnaire` and provide the the custom attribute values you wish to override. For example, in order to change the text appearance of group headers, define a theme:
 
