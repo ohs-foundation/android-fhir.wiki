@@ -4,15 +4,19 @@ The _FHIR Engine Library_ is an Android Kotlin library that makes it easy to per
 
 Today, there are a growing number of tools and utilities supporting the use of [FHIR](https://www.hl7.org/fhir/) on a number of different platforms. However, there is still a lack of infrastructure to support native FHIR development on Android. This has resulted in healthcare applications on Android to have adopted proprietary data model, damaging interoperability. The FHIR Engine Library aims to improve the developer experience to write healthcare applications on Android by provding a set of APIs to store FHIR resources on Android and communicate with a FHIR backend. 
 
+<p align="center">
 [[fhir-engine-components.png|width=600px]]
+</p>
 
+<p align="center">
 *Figure 1: Fhir Engine Library components*
+</p>
 
 The FHIR Engine Library has a resource database. There are three major APIs in the FHIR Engine Libary.
 
-- Data Access API
-- Search API
-- Sync API
+- Data Access API: access to local FHIR resources and CRUD operations create, read, update, delete
+- Search API:
+- Sync API:
 
 # Getting started
 
