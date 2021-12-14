@@ -3,14 +3,24 @@
 The FHIR Engine 🚒 Library is the main library for leveraging FHIR as a clinical data repository and building offline capable mobile first applications against the FHIR specification (e.g. for search). The goal is to greatly accelerate the adoption of FHIR by mobile application developers.
 
 # Getting started
-To use the FHIR Engine Library in your project add the following dependency to your build script. 
-_Note: this is based on the latest version at time of writing. See [releases here](https://github.com/google/android-fhir/releases)_
+
+To get started, you need an Android Studio project first. If you are new to Android, start with the [Build Your First App](https://developer.android.com/training/basics/firstapp) tutorial. The rest of this document assumes familiarity with the fundamentals of Android development.
+
+TODO: Add Android Studio and Android API level requirements.
+
+## Add the FHIR Engine Library
+
+Once you have set up your project in Android Studio, you can add the FHIR Engine Library to your app by adding the following dependency in your app's `build.gradle` file. 
 
 ```
 dependencies {
-  implementation("com.google.android.fhir:engine:0.1.0-alpha03")
+  implementation("com.google.android.fhir:engine:0.1.0-alpha05")
 }
 ```
+
+Once this is done and you have synchronized your Gradle project, the next step is to create some FHIR resources.
+
+## Set up package options
 
 Next, add the following block to the app-level build script:
 
@@ -23,6 +33,8 @@ android {
 }
 ```
 
+## Create a FHIR Engine
+
 to create a fhir engine instance as a property:
 
 ```
@@ -32,6 +44,7 @@ val fhirEngine: FhirEngine by lazy { FhirEngineBuilder(this).build() }
 You will then have access to the set of [supported APIs](#fhirengine-apis).
 
 # Database encryption
+
 In FHIREngine, by default, we utilize Android [encryption](https://source.android.com/security/encryption) and support Android 5.0 and above. This ensures data is always encrypted at rest.
 
 On Android 6.0 or above, FHIREngine offers **additional** application level database encryption via SQLChiper. 
