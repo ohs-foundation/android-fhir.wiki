@@ -226,9 +226,7 @@ In the rest of the section, we will discuss how to customize the questionnaire f
 
 The Structured Data Capture Library [defines](https://github.com/google/android-fhir/blob/master/datacapture/src/main/res/values/styles.xml) a number of custom attributes for providing consistent styling for questionnaires. For example, `groupHeaderTextAppearance` provides a single style for all the group headers and changing it affects the entire questionnaire or questionnaires referencing this custom attribute.
 
-The library also defines a default theme `Theme.Questionnaire` that provides default values for these custom attributes.
-
-The following table details the custom attributes and their default values in `Theme.Questionnaire`:
+To make use of these custom attributes, the library also defines a default theme `Theme.Questionnaire` which provides default values for them. The following table summarizes the custom attributes and their default values in `Theme.Questionnaire`:
 
 | Attribute name                        | Default value                                                                                    |
 |---------------------------------------|------------------------------------------------------------------------------------------------- |
@@ -238,7 +236,9 @@ The following table details the custom attributes and their default values in `T
 | `chipStyle`                           | `@style/Questionnaire.Widget.MaterialComponents.Chip.Action`                                     |
 | `questionnaireTextColor`              | `@color/text_color`                                                                              |
 
-In order to customize the style of the questionnaire, you need to provide a different theme that provides different values for the custom attributes. The simplest way of doing so is to extend the default theme `Theme.Questionnaire` and provide the the custom attribute values you wish to override. For example, in order to change the text appearance of group headers, define a theme:
+In order to customize the style of the questionnaire, you need to provide a different theme that provides different values for the custom attributes. The simplest way of doing so is to extend the default theme `Theme.Questionnaire` and define the the custom attribute values you wish to override.
+
+For example, in order to change the text appearance of group headers, first, define a theme:
 
 ```
 <style name="Theme.MyQuestionnaire" parent="Theme.Questionnaire">
@@ -246,7 +246,7 @@ In order to customize the style of the questionnaire, you need to provide a diff
 </style>
 ```
 
-To apply the custom theme to your application, set the value of `questionnaire_theme` to your custom theme in the theme of your appliation:
+To apply the custom theme, set the value of `questionnaire_theme` to your custom theme in the theme of your appliation:
 
 ```
 <style name="Theme.MyApplication" parent="Theme.MaterialComponents.DayNight">
