@@ -4,7 +4,7 @@ The _Structured Data Capture Library_ implements the HL7 [Structured Data Captur
 To build an Android application collecting healthcare data, developers need to spend time and effort in building the questionnaire UI. In the MVVM (Model—View—View Model) pattern (see [recommended app architecture](https://developer.android.com/jetpack/guide#recommended-app-arch)), the three UI componenets — the view, the view model, and the model — need to be built for each questionnaire to be developed. This process can be extremely time-consuming and error-prone, impacting development velocity and product quality.
 
 <p align="center">
-[[sdc-lib-intro-1.png|width=600px]]
+[[sdc-lib-intro-1.png|width=640px]]
 </p>
 
 <p align="center">
@@ -14,7 +14,7 @@ Figure 1: The view, the view mode, and the model need to be built for each quest
 The emergence of FHIR Questionnaires provides an opportunity to streamline the development process. With the Structured Data Capture Library, there is no longer any need to write UI code to build questionnaire UI. Developers can use the library to dynamically generate questionnaire UI for FHIR questionnaires at runtime.
 
 <p align="center">
-[[sdc-lib-intro-2.png|width=600px]]
+[[sdc-lib-intro-2.png|width=640px]]
 </p>
 
 <p align="center">
@@ -175,7 +175,7 @@ Conversely, in order to allow the user to edit an existing patient, the applicat
 The following table illustrates how these two processes allows the Strcutured Data Capture Library to be integrated with the application.
 
 <p align="center">
-[[sdc-lib-workflow.png|width=600px]]
+[[sdc-lib-workflow.png|width=640px]]
 </p>
 
 <p align="center">
