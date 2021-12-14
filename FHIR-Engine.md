@@ -2,6 +2,8 @@
 
 The FHIR Engine 🚒 Library is the main library for leveraging FHIR as a clinical data repository and building offline capable mobile first applications against the FHIR specification (e.g. for search). The goal is to greatly accelerate the adoption of FHIR by mobile application developers.
 
+[[fhir-engine-components.png|width=600px]]
+
 # Getting started
 
 To get started, you need an Android Studio project first. If you are new to Android, start with the [Build Your First App](https://developer.android.com/training/basics/firstapp) tutorial. The rest of this document assumes familiarity with the fundamentals of Android development.
