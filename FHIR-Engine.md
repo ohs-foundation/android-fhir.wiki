@@ -1,8 +1,8 @@
-### Introduction
+# Introduction
 
 The FHIR Engine 🚒 Library is the main library for leveraging FHIR as a clinical data repository and building offline capable mobile first applications against the FHIR specification (e.g. for search). The goal is to greatly accelerate the adoption of FHIR by mobile application developers.
 
-### Using the FHIREngine Library
+# Getting started
 To use the FHIR Engine Library in your project add the following dependency to your build script. 
 _Note: this is based on the latest version at time of writing. See [releases here](https://github.com/google/android-fhir/releases)_
 
@@ -31,7 +31,7 @@ val fhirEngine: FhirEngine by lazy { FhirEngineBuilder(this).build() }
 
 You will then have access to the set of [supported APIs](#fhirengine-apis).
 
-### Database encryption
+# Database encryption
 In FHIREngine, by default, we utilize Android [encryption](https://source.android.com/security/encryption) and support Android 5.0 and above. This ensures data is always encrypted at rest.
 
 On Android 6.0 or above, FHIREngine offers **additional** application level database encryption via SQLChiper. 
@@ -51,9 +51,9 @@ FhirEngineProvider.init(
 )
 ```
 
-### Using FHIR Engine
+# Using FHIR Engine
 
-#### Local data storage and Data Access APIs
+## Local data storage and Data Access APIs
 We have implemented a SQLite database on Android for FHIR resources. Access to the data is via the Data Access APIs
 
 **Creating and saving a patient** (in Kotlin)
@@ -99,11 +99,11 @@ viewModelScope.launch {
 }
 ```
 
-#### How to search
+## How to search
 
 Provides support for the FHIR search specification. Uses the Kotlin DSL syntax for constructing queries. The SDK supports all search parameters specified in https://www.hl7.org/fhir/searchparameter-registry.html.
 
-##### Using the Search API
+### Using the Search API
 
 The following are common examples for using the search API
 
