@@ -3,7 +3,7 @@
 * [FHIR Engine](https://github.com/google/android-fhir/wiki/FHIR-Engine)
 * [Data Capture Library](https://github.com/google/android-fhir/wiki/Structured-Data-Capture-Library)
 * [Contributing](https://github.com/google/android-fhir/wiki/Contributing)
-* [FAQ](https://github.com/google/android-fhir/wiki/FAQ)
+* [FAQs](https://github.com/google/android-fhir/wiki/FAQs)
 
 # Project Information
 
