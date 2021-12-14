@@ -167,6 +167,7 @@ Conversely, in order to allow the user to edit an existing patient, the applicat
 The following table illustrates how these two processes allows the Strcutured Data Capture Library to be integrated with the application.
 
 [[sdc-lib-workflow.png|width=600px]]
+
 *Figure 3: The Strcutured Data Capture Library workflow including data extraction and qustionnaire population*
 
 > NOTE: The [SDC IG](http://build.fhir.org/ig/HL7/sdc/) describes a comprehensive [workflow](http://build.fhir.org/ig/HL7/sdc/workflow.html) in a client-server architecture. The workflow supported by the Structured Data Capture Library in the Android FHIR SDK is analogous to that in the SDC IG. However, all operations in the library are offline operations that do not depend on any backend server. This allows us to make some simplifications. But meanwhile, the operations in the library might not be exactly the same as the corresponding operations in the SDC IG.
