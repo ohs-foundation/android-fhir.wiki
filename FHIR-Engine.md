@@ -9,7 +9,7 @@ Today, there are a growing number of tools and utilities supporting the use of [
 </p>
 
 <p align="center">
-*Figure 1: Fhir Engine Library components*
+Figure 1: Fhir Engine Library components
 </p>
 
 The FHIR Engine Library has a resource database. There are three major APIs in the FHIR Engine Libary.
