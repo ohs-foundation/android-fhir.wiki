@@ -230,7 +230,7 @@ In the rest of the section, we will discuss how to customize the questionnaire f
 
 The Structured Data Capture Gallary uses [widgets](https://github.com/google/android-fhir/tree/master/datacapture/src/main/java/com/google/android/fhir/datacapture/views) to render each question in the questionnaire. There are pre-defined widgets for most [question item types](#questionnaire-item-type) and [question item control types](#questionnaire-item-control) so app developers do not need to do anything special for most questions. However, if the app developer wants to render particular questions in specific ways not described in the FHIR standard or SDC IG, they need to use custom widgets. 
 
-###Create custom widget
+### Create custom widget
 
 In order to create a custom widget, follow the following steps:
 
@@ -247,7 +247,7 @@ See [example](https://github.com/google/android-fhir/blob/master/datacapturegall
 
 Now that you have defined the custom widget and its behavior, it is time to configure the Structured Data Capture Library in order for the custom widget to be applied to the appropriate questions.
 
-###Apply custom widget to questions
+### Apply custom widget to questions
 
 1. Create a `QuestionnaireItemViewHolderFactoryMatcher` that contains:
     - `factory`: this should be the custom widget factory you created earlier
