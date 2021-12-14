@@ -3,15 +3,23 @@ The _Structured Data Capture Library_ implements the HL7 [Structured Data Captur
 
 To build an Android application collecting healthcare data, developers need to spend time and effort in building the questionnaire UI. In the MVVM (Model—View—View Model) pattern (see [recommended app architecture](https://developer.android.com/jetpack/guide#recommended-app-arch)), the three UI componenets — the view, the view model, and the model — need to be built for each questionnaire to be developed. This process can be extremely time-consuming and error-prone, impacting development velocity and product quality.
 
+<p align="center">
 [[sdc-lib-intro-1.png|width=600px]]
+</p>
 
-*Figure 1: The view, the view mode, and the model need to be built for each questionnaire*
+<p align="center">
+Figure 1: The view, the view mode, and the model need to be built for each questionnaire
+</p>
 
 The emergence of FHIR Questionnaires provides an opportunity to streamline the development process. With the Structured Data Capture Library, there is no longer any need to write UI code to build questionnaire UI. Developers can use the library to dynamically generate questionnaire UI for FHIR questionnaires at runtime.
 
+<p align="center">
 [[sdc-lib-intro-2.png|width=600px]]
+</p>
 
-*Figure 2: The Structured Data Capture Library generates the UI components at run time (in dashed boxes), reducing the development effort required*
+<p align="center">
+Figure 2: The Structured Data Capture Library generates the UI components at run time (in dashed boxes), reducing the development effort required
+</p>
 
 This approach offers a number of benefits:
 
@@ -166,9 +174,13 @@ Conversely, in order to allow the user to edit an existing patient, the applicat
 
 The following table illustrates how these two processes allows the Strcutured Data Capture Library to be integrated with the application.
 
+<p align="center">
 [[sdc-lib-workflow.png|width=600px]]
+</p>
 
-*Figure 3: The Strcutured Data Capture Library workflow including data extraction and qustionnaire population*
+<p align="center">
+Figure 3: The Strcutured Data Capture Library workflow including data extraction and qustionnaire population
+</p>
 
 > NOTE: The [SDC IG](http://build.fhir.org/ig/HL7/sdc/) describes a comprehensive [workflow](http://build.fhir.org/ig/HL7/sdc/workflow.html) in a client-server architecture. The workflow supported by the Structured Data Capture Library in the Android FHIR SDK is analogous to that in the SDC IG. However, all operations in the library are offline operations that do not depend on any backend server. This allows us to make some simplifications. But meanwhile, the operations in the library might not be exactly the same as the corresponding operations in the SDC IG.
 
