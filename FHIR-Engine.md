@@ -55,18 +55,11 @@ val fhirEngine: FhirEngine by lazy { FhirEngineBuilder(this).build() }
 
 You will then have access to the set of [supported APIs](#fhirengine-apis).
 
-## Create patient
+# Manage FHIR resources locally
 
-## Save patient
-
-## Sync patient
-
-# Using FHIR Engine
-
-## Local data storage and Data Access APIs
 We have implemented a SQLite database on Android for FHIR resources. Access to the data is via the Data Access APIs
 
-**Creating and saving a patient** (in Kotlin)
+## Creating and saving a patient**
 
 To create a patient (we use hapi structures lib)
 
@@ -109,11 +102,9 @@ viewModelScope.launch {
 }
 ```
 
-## How to search
+# Search FHIR resources
 
 Provides support for the FHIR search specification. Uses the Kotlin DSL syntax for constructing queries. The SDK supports all search parameters specified in https://www.hl7.org/fhir/searchparameter-registry.html.
-
-### Using the Search API
 
 The following are common examples for using the search API
 
@@ -144,7 +135,7 @@ In the above example, the query will return up to 100 patients whose name contai
 
 *[Todo: explain how to search by different data types? string, number etc and the search modifiers? Add additional examples for common search use cases]*
 
-#### How to sync data with the server
+# Sync data with FHIR server
 
 There are two ways to synchronize with a FHIR server, you can use one-time sync to trigger a sync job on user demand, or schedule a periodic sync job that will synchronize automatically with the FHIR server.
 
@@ -160,8 +151,6 @@ class FhirPeriodicSyncWorker(context: Context) : FhirSyncWorker(context) {
 in which getFhirEngine() returns the fhir engine instance you created earlier, getDataSource() implements the DataSource interface that specifies how the server returns data. 
 
 For detailed implementation see https://github.com/google/android-fhir/blob/master/reference/src/main/java/com/google/android/fhir/reference/data/FhirPeriodicSyncWorker.kt
-
-# Work with a FHIR server
 
 # Privacy & Security 
 
