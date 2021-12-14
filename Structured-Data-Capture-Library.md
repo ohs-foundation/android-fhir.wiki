@@ -224,7 +224,9 @@ In the rest of the section, we will discuss how to customize the questionnaire f
 
 ## Customize style
 
-The Structured Data Capture Library [defines](https://github.com/google/android-fhir/blob/master/datacapture/src/main/res/values/styles.xml) a number of custom attributes to style the questionnaires. For example, `groupHeaderTextAppearance` is used to style the text in any group header. The library also defines a default theme `Theme.Questionnaire` that provides default values for these custom attributes.
+The Structured Data Capture Library [defines](https://github.com/google/android-fhir/blob/master/datacapture/src/main/res/values/styles.xml) a number of custom attributes for providing consistent styling for questionnaires. For example, `groupHeaderTextAppearance` provides a single style for all the group headers and changing it affects the entire questionnaire or questionnaires referencing this custom attribute.
+
+The library also defines a default theme `Theme.Questionnaire` that provides default values for these custom attributes.
 
 The following table details the custom attributes and their default values in `Theme.Questionnaire`:
 
