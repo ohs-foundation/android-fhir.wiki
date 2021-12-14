@@ -43,26 +43,11 @@ val fhirEngine: FhirEngine by lazy { FhirEngineBuilder(this).build() }
 
 You will then have access to the set of [supported APIs](#fhirengine-apis).
 
-# Database encryption
+## Create patient
 
-In FHIREngine, by default, we utilize Android [encryption](https://source.android.com/security/encryption) and support Android 5.0 and above. This ensures data is always encrypted at rest.
+## Save patient
 
-On Android 6.0 or above, FHIREngine offers **additional** application level database encryption via SQLChiper. 
-
-To enable database encryption, you should invoke the `FhirEngineProvider#init(FhirEngineConfiguration)` in your `Application#onCreate` before creating any instance of `FhirEngine`. You can select one of the two database error handlings:
-
-* `UNSPECIFIED`: All database errors will be propagated to the call site. The caller shall handle the database error on a case-by-case basis.
-* `RECREATE_AT_OPEN`: If a database error occurs at open, automatically recreate the database. This strategy is **NOT** respected when opening a previously unencrypted database with an encrypted configuration or vice versa. An `IllegalStateException` is thrown instead.
-
-Here is a code snippet of enabling database encryption with `RECREATE_AT_OPEN` error handling strategy:
-```
-FhirEngineProvider.init(
-  FhirEngineConfiguration(
-    enableEncryptionIfSupported = true, 
-    databaseErrorStrategy = RECREATE_AT_OPEN
-  )
-)
-```
+## Sync patient
 
 # Using FHIR Engine
 
@@ -165,3 +150,27 @@ in which getFhirEngine() returns the fhir engine instance you created earlier, g
 For detailed implementation see https://github.com/google/android-fhir/blob/master/reference/src/main/java/com/google/android/fhir/reference/data/FhirPeriodicSyncWorker.kt
 
 # Work with a FHIR server
+
+# Privacy & Security 
+
+## Database encryption
+
+In FHIREngine, by default, we utilize Android [encryption](https://source.android.com/security/encryption) and support Android 5.0 and above. This ensures data is always encrypted at rest.
+
+On Android 6.0 or above, FHIREngine offers **additional** application level database encryption via SQLChiper. 
+
+To enable database encryption, you should invoke the `FhirEngineProvider#init(FhirEngineConfiguration)` in your `Application#onCreate` before creating any instance of `FhirEngine`. You can select one of the two database error handlings:
+
+* `UNSPECIFIED`: All database errors will be propagated to the call site. The caller shall handle the database error on a case-by-case basis.
+* `RECREATE_AT_OPEN`: If a database error occurs at open, automatically recreate the database. This strategy is **NOT** respected when opening a previously unencrypted database with an encrypted configuration or vice versa. An `IllegalStateException` is thrown instead.
+
+Here is a code snippet of enabling database encryption with `RECREATE_AT_OPEN` error handling strategy:
+
+```
+FhirEngineProvider.init(
+  FhirEngineConfiguration(
+    enableEncryptionIfSupported = true, 
+    databaseErrorStrategy = RECREATE_AT_OPEN
+  )
+)
+```
