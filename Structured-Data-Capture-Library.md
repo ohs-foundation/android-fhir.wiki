@@ -422,12 +422,3 @@ The library supports the following [choice restrictions](http://build.fhir.org/i
 * choice orientation (for itemLayout) / WIP
 * entryFormat / No
 * optionPrefix / No
-
-# Other relevant features
-
-| Feature/Extensions     | Notes                                             |
-|:-----------------------|:--------------------------------------------------|
-| Prefill questionnaire  | Provide an optional questionnaire response to the library in order to pre-fill the questionnaire in the UI. This is normally used together with questionnaire population.                     
-| Language extension support	| Provide translations for questionnaires      
-| Custom widgets	       | Implement custom widgets for specific questionnaire items (e.g. bar code widget) that are not supported by the library, or to override the default widget provided by the library           
-| Validator API (WIP)	   | Validate a QuestionnaireResponse conforms to the Questionnaire it is linked to                                            
