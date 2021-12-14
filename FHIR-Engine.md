@@ -163,3 +163,5 @@ class FhirPeriodicSyncWorker(context: Context) : FhirSyncWorker(context) {
 in which getFhirEngine() returns the fhir engine instance you created earlier, getDataSource() implements the DataSource interface that specifies how the server returns data. 
 
 For detailed implementation see https://github.com/google/android-fhir/blob/master/reference/src/main/java/com/google/android/fhir/reference/data/FhirPeriodicSyncWorker.kt
+
+# Work with a FHIR server
