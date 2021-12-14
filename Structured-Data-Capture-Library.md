@@ -222,9 +222,38 @@ In practice, however, app developers often need to customize the questionnaire b
 
 In the rest of the section, we will discuss how to customize the questionnaire for such needs.
 
-## Customize styles
+## Customize style
 
-1. Dimensions defined in values/dimens.xml belonging to the SDC library can be overridden by defining `<dimen tools:override="true" name="item_name_in_SDC">"any_value"</dimen>` in the application values/dimens.xml file.
+The Structured Data Capture Library defines a number of custom attributes to style the questionnaires. For example, `groupHeaderTextAppearance` is used to style the text in any group header. The library also defines a default theme `Theme.Questionnaire` that provides default values for these custom attributes.
+
+The following table details the custom attributes and their default values in `Theme.Questionnaire`:
+
+| Attribute name                        | Default value                                                                                    |
+|---------------------------------------|------------------------------------------------------------------------------------------------- |
+| `groupHeaderTextAppearance`           | `@style/TextAppearance.MaterialComponents.Headline6`                                             |
+| `questionnaireTextInputLayoutStyle`   | `@style/Questionnaire.Widget.MaterialComponents.TextInputLayout.OutlinedBox`                     |
+| `questionnaireExposedMenuLayoutStyle` | `@style/Questionnaire.Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu` |
+| `chipStyle`                           | `@style/Questionnaire.Widget.MaterialComponents.Chip.Action`                                     |
+| `questionnaireTextColor`              | `@color/text_color`                                                                              |
+
+See (see [source code](https://github.com/google/android-fhir/blob/master/datacapture/src/main/res/values/styles.xml))
+
+In order to customize the style of the questionnaire, you need to provide a different theme that provides different values for the custom attributes. The simplest way of doing so is to extend the default theme `Theme.Questionnaire` and provide the the custom attribute values you wish to override. For example, in order to change the text appearance of group headers, define a theme:
+
+```
+<style name="Theme.MyQuestionnaire" parent="Theme.Questionnaire">
+    <item name="groupHeaderTextAppearance">@style/TextAppearance.MaterialComponents.Subtitle2</item>
+</style>
+```
+
+To apply the custom theme to your application, set the value of `questionnaire_theme` to your custom theme in the theme of your appliation:
+
+```
+<style name="Theme.MyApplication" parent="Theme.MaterialComponents.DayNight">
+    ...
+    <item name="questionnaire_theme">@style/Theme.MyQuestionnaire</item>
+</style>
+``` 
 
 ## Customize widgets
 
@@ -255,15 +284,11 @@ Now that you have defined the custom widget and its behavior, it is time to conf
 1. Provide a custom implementation of the `QuestionnaireFragment` that overrides `getCustomQuestionnaireItemViewHolderFactoryMatchers`. It should return the a list that contains your `QuestionnaireItemViewHolderFactoryMatcher`.
 1. Use your custom implementation of the `QuestionnaireFragment` to render the questionnaire
 
-See [sample](https://github.com/google/android-fhir/blob/master/datacapturegallery/src/main/java/com/google/android/fhir/datacapture/gallery/CustomQuestionnaireFragment.kt).
+See [example](https://github.com/google/android-fhir/blob/master/datacapturegallery/src/main/java/com/google/android/fhir/datacapture/gallery/CustomQuestionnaireFragment.kt).
 
 # Localize questionnaire
 
 The library will attempt to find translations in the questionnaire that match Android's system default locale. However, if you intend to use a custom locale for the questionnaire, you can use `Locale.setDefault` method to override the system default.
-
-TODO:
-    * Example controls
-    * _Pagination_
 
 # The Catalog app
 
