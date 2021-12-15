@@ -1,22 +1,22 @@
 # Introduction
 
-The _FHIR Engine Library_ is an Android Kotlin library that makes it easy to persist and manage FHIR resources on Android, as well as synchronizing such resources with FHIR servers.
+The _FHIR Engine Library_ is a Kotlin library that makes it easy to manage FHIR resources on Android and synchronize them with FHIR servers.
 
-Today, there are a growing number of tools and utilities supporting the use of [FHIR](https://www.hl7.org/fhir/) on a number of different platforms. However, there is still a lack of infrastructure to support native FHIR development on Android. This has resulted in healthcare applications on Android to have adopted proprietary data model, damaging interoperability. The FHIR Engine Library aims to improve the developer experience to write healthcare applications on Android by provding a set of APIs to store FHIR resources on Android and communicate with a FHIR backend. 
+Today, there are a growing number of tools and software libraries supporting the use of [FHIR](https://www.hl7.org/fhir/) on various platforms. However, developer support for FHIR on Android is still lacking. Typically, Android healthcare applications still use proprietary data models, and as a result, suffer from a lack of interoperability. The FHIR Engine Library addresses this problem by provding a set of APIs to help manage FHIR resources on Android, allowing easier integration with other software systems using FHIR. 
 
 <p align="center">
-[[fhir-engine-components.png|width=600px]]
+[[fhir-engine-components.png|width=640px]]
 </p>
 
 <p align="center">
 Figure 1: Fhir Engine Library components
 </p>
 
-The FHIR Engine Library has a resource database. There are three major APIs in the FHIR Engine Libary.
+The backbone of the FHIR Engine Library is the SQLite database storing FHIR resources in serialized JSON format. Built on top of the database, there are three major API components in the FHIR Engine Libary:
 
-- Data Access API: access to local FHIR resources and CRUD operations create, read, update, delete
-- Search API:
-- Sync API:
+- **Data Access API**: basic access to local FHIR resources, namely, the CRUD operations: create, read, update, and delete
+- **Search API**: a Kotlin DSL (domain-specific language) for searching local FHIR resources
+- **Sync API**: synchronizes local FHIR resources with FHIR backends
 
 # Getting started
 
@@ -34,8 +34,6 @@ dependencies {
 }
 ```
 
-Once this is done and you have synchronized your Gradle project, the next step is to create some FHIR resources.
-
 ## Set up package options
 
 Next, add the following block to the app-level build script:
@@ -49,23 +47,25 @@ android {
 }
 ```
 
+Once this is done and you have synchronized your Gradle project, you are ready to create a FHIR Engine object.
+
 ## Create a FHIR Engine
 
-to create a fhir engine instance as a property:
+To create a fhir engine instance as a property:
 
 ```
 val fhirEngine: FhirEngine by lazy { FhirEngineBuilder(this).build() }
 ```
 
-You will then have access to the set of [supported APIs](#fhirengine-apis).
-
 # Manage FHIR resources locally
 
-We have implemented a SQLite database on Android for FHIR resources. Access to the data is via the Data Access APIs
+## Use HAPI FHIR Structures
 
-## Creating and saving a patient**
+https://hapifhir.io/hapi-fhir/apidocs/hapi-fhir-structures-r4/
 
-To create a patient (we use hapi structures lib)
+https://hapifhir.io/hapi-fhir/docs/model/working_with_resources.html
+
+To create a patient
 
 ```
 val patient = Patient().apply{
@@ -79,13 +79,17 @@ val patient = Patient().apply{
 }
 ```
 
+## Create FHIR resources
+
 To save a patient using coroutine:
+
+## Read FHIR resources
 
 viewModelScope.launch {
   fhirEngine.save(resource)
 }
 
-**Updating a patient**
+## Update FHIR resources
 
 To update an existing patient:
 
@@ -95,9 +99,7 @@ viewModelScope.launch {
 }
 ```
 
-**Loading or removing a resource**
-
-To load or remove a resource, you only need to specify the type and the id
+## Delete FHIR resources
 
 ```
 viewModelScope.launch {
