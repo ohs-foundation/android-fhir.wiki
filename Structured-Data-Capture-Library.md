@@ -233,11 +233,15 @@ val questionnaireResponse = ResourceMapper.populate(questionnaire, resource1, re
 
 The questionnaire response can then be passed to a `QuestionnaireFragment` to pre-fill the questionnaire (see [Passing questionnaire response](#pass-questionnaire-response)).
 
+# Provide Configuration
+
+There might be instances where an answer in the rendered `Questionnaire` depends on an external answer `ValueSets` or the `StructureMap` based data extraction depends on `ValueSets` or `Profile Definitions` define in `NpmPackage`. In such cases, the app developers may provide `DataCaptureConfig` to the library by implementing `DataCaptureConfig.Provider` interface in the app's `Application` class. To avoid any issues with the library configuration, developers should provide the same configuration throughout the application's lifecycle. 
+
 # Customize questionnaire
 
 The Structured Data Capture Library takes a standardized approach to the rendering and processing of questionnaires. It uses the FHIR Questionnaire and QuestionnaireResponse resources and follows the SDC IG as closely as possible.
 
-In practice, however, app developers often need to customize the questionnaire beyond what is described in the FHIR standard and the SDC IG. For example, the style of the questionnaire might need to match the rest of the application, or questions might need to be displayed in ways that are not described in the standard (e.g. taking input from conneced devices).
+In practice, however, app developers often need to customize the questionnaire beyond what is described in the FHIR standard and the SDC IG. For example, the style of the questionnaire might need to match the rest of the application, or questions might need to be displayed in ways that are not described in the standard (e.g. taking input from connected devices).
 
 In the rest of the section, we will discuss how to customize the questionnaire for such needs.
 
