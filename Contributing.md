@@ -133,3 +133,5 @@ These artifacts are versioned as a combination of the current version + buildid 
 ===
 
 naming convention for view snake_case
+
+how to run tests
