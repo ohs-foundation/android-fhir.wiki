@@ -237,6 +237,24 @@ The questionnaire response can then be passed to a `QuestionnaireFragment` to pr
 
 There might be instances where an answer in the rendered `Questionnaire` depends on an external answer `ValueSets` or the `StructureMap` based data extraction depends on `ValueSets` or `Profile Definitions` define in `NpmPackage`. In such cases, the app developers may provide `DataCaptureConfig` to the library by implementing `DataCaptureConfig.Provider` interface in the app's `Application` class. To avoid any issues with the library configuration, developers should provide the same configuration throughout the application's lifecycle. 
 
+```
+class FhirApplication : Application(), DataCaptureConfig.Provider {
+
+  private val dataCaptureConfiguration by lazy {
+    DataCaptureConfig(
+      valueSetResolverExternal =
+        object : ExternalAnswerValueSetResolver {
+          override suspend fun resolve(uri: String): List<Coding> = lookupCodesFromDb(uri)
+        }
+    )
+  }
+
+  override fun getDataCaptureConfig(): DataCaptureConfig {
+    return dataCaptureConfiguration
+  }
+}
+```
+
 # Customize questionnaire
 
 The Structured Data Capture Library takes a standardized approach to the rendering and processing of questionnaires. It uses the FHIR Questionnaire and QuestionnaireResponse resources and follows the SDC IG as closely as possible.
