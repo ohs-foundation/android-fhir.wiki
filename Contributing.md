@@ -126,3 +126,10 @@ These artifacts are versioned as a combination of the current version + buildid 
     `packagingOptions {
             exclude 'mozilla/public-suffix-list.txt'
         }`
+
+
+
+
+===
+
+naming convention for view snake_case
