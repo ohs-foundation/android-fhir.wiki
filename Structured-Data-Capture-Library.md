@@ -1,7 +1,10 @@
 # Introduction
+
 The _Structured Data Capture Library_ implements the HL7 [Structured Data Capture](http://build.fhir.org/ig/HL7/sdc/) Implementation Guide on Android. It makes it easy to build Android applications that capture and process healthcare data using [FHIR Questionnaires](https://www.hl7.org/fhir/questionnaire.html).
 
-To build an Android application collecting healthcare data, developers need to spend time and effort in building the questionnaire UI. In the MVVM (Model—View—View Model) pattern (see [recommended app architecture](https://developer.android.com/jetpack/guide#recommended-app-arch)), the three UI componenets — the view, the view model, and the model — need to be built for each questionnaire to be developed. This process can be extremely time-consuming and error-prone, impacting development velocity and product quality.
+To build an Android application collecting healthcare data, developers need to spend time and effort in building the questionnaire UI. The Structured Data Capture Library streamlines the development process, removing the need to write UI code to build questionnaires, ultimately improving developer productivity and product quality.
+
+In the MVVM (Model—View—View Model) pattern (see [recommended app architecture](https://developer.android.com/jetpack/guide#recommended-app-arch)), the three UI components — the view, the view model, and the model — need to be built for each questionnaire to be developed. This process can be extremely time-consuming and error-prone, impacting development velocity and product quality.
 
 <p align="center">
 [[sdc-lib-intro-1.png|width=640px]]
@@ -11,15 +14,17 @@ To build an Android application collecting healthcare data, developers need to s
 Figure 1: The view, the view mode, and the model need to be built for each questionnaire
 </p>
 
-The emergence of FHIR Questionnaires provides an opportunity to streamline the development process. With the Structured Data Capture Library, there is no longer any need to write UI code to build questionnaire UI. Developers can use the library to dynamically generate questionnaire UI for FHIR questionnaires at runtime.
+The Structured Data Capture Library generates the UI components at runtime (in dashed boxes below), reducing the development effort required.
 
 <p align="center">
 [[sdc-lib-intro-2.png|width=640px]]
 </p>
 
 <p align="center">
-Figure 2: The Structured Data Capture Library generates the UI components at run time (in dashed boxes), reducing the development effort required
+Figure 2: The Structured Data Capture Library's runtime UI generation
 </p>
+
+# Benefits
 
 This approach offers a number of benefits:
 
