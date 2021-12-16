@@ -68,7 +68,7 @@ Next, create a new folder `src/main/assets` in your app's module and place the J
 
 ## Display the questionnaire
 
-`QuestionnaireFragment` is the main interface of the Structured Data Capture Library for displaying FHIR Questionnaires. You need to place a `QuestionnaireFragment` in your activity or fragment whenever you want to display a questionnaire. To do so, use the following code to create and configure the `QuestionnaireFragment` first:
+`QuestionnaireFragment` is the main interface of the Structured Data Capture Library for displaying FHIR Questionnaires. You need to place a `QuestionnaireFragment` in your activity or fragment whenever you want to display a questionnaire. To do so, use the following code to create and configure a `QuestionnaireFragment`:
 
 ```
 // Create the QuestionnaireFragment
@@ -83,7 +83,7 @@ fragment.arguments = bundleOf(
 )
 ```
 
-In the code above, the JSON of the FHIR Questionnaire is loaded from the asset file we created in the previous section. In a real application, the JSON can be loaded from a file, a database, the network, or even hardcoded, depending on your use case.
+In the code above, the FHIR Questionnaire JSON is loaded from the asset file we created in the previous section. In a real application, the JSON can be loaded from a file, a database, the network, or even hardcoded, depending on your use case.
 
 > NOTE: reading from a file is disk I/O and should be handled asynchronously in a real application, e.g. by using [coroutines](https://developer.android.com/kotlin/coroutines).
 
