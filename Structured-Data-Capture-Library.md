@@ -50,7 +50,7 @@ Once you have set up your project in Android Studio, you can add the Structured 
 
 ```
 dependencies {
-  implementation("com.google.android.fhir:data-capture:0.1.0-alpha05")
+  implementation("com.google.android.fhir:data-capture:0.1.0-beta01")
 }
 ```
 
