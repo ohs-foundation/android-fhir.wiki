@@ -58,7 +58,7 @@ Once this is done and you have synchronized your Gradle project, the next step i
 
 ## Prepare the questionnaire
 
-A [FHIR Questionnaire](https://www.hl7.org/fhir/questionnaire.html) is a structured set of questions for collecting data from the end users.  It is the fundamental data structure used by the Structured Data Capture Library. Before we create a questionnaire screen, you need to decide what questions to ask, what answers are permitted for these questions, and how the questions are rendered. These decisions can be recorded in a FHIR Questionnaire.
+A [FHIR Questionnaire](https://www.hl7.org/fhir/questionnaire.html) is a structured set of questions for collecting data from the end users.  It is the fundamental data structure used by the Structured Data Capture Library. Before creating a questionnaire screen, you need to decide what questions to ask, what answers are permitted for these questions, and how the questions are rendered. These decisions can be recorded in a FHIR Questionnaire.
 
 There are a number of web-based tools for building FHIR Questionnaires, such as the [LHC Form Builder](https://lhcformbuilder.nlm.nih.gov/). However, for demo purposes, we will be using the [Real-world lifelines questionnaire (fictively taken from the patient)](https://www.hl7.org/fhir/questionnaire-example-f201-lifelines.html) from HL7's [examples](https://www.hl7.org/fhir/questionnaire-examples.html).
 
