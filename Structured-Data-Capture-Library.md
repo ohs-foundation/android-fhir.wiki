@@ -197,11 +197,11 @@ In the previous sections, we discussed UI generation and response mapping (both 
 
 There are three mechanism of data extraction:
 
-| Mechanism                                                                                                     | Support |
-| :------------------------------------------------------------------------------------------------------------ | :------ |
-| [Observation-based extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html#observation-based-extraction) | no      |
-| [Definition-based extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html#definition-based-extraction)   | yes     |
-| [StructureMap-based extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html#definition-based-extraction) | yes     |
+| Mechanism                                                                                                     | Support in this library |
+| :------------------------------------------------------------------------------------------------------------ | :---------------------- |
+| [Observation-based extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html#observation-based-extraction) | no                      |
+| [Definition-based extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html#definition-based-extraction)   | yes                     |
+| [StructureMap-based extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html#definition-based-extraction) | yes                     |
 
 The key API for both data extraction and questionnaire population is the [`ResourceMapper`](https://github.com/google/android-fhir/blob/master/datacapture/src/main/java/com/google/android/fhir/datacapture/mapping/ResourceMapper.kt) class. Use the following code to extract FHIR resources from a questionnaire response:
 
@@ -219,11 +219,11 @@ The `extract` API will select the extraction mechanism based on the questionnair
 
 There are three mechanism of questionnaire population:
 
-| Mechanism                                                                                                     | Support    |
-| :------------------------------------------------------------------------------------------------------------ |:-----------|
-| [Observation-based population](http://build.fhir.org/ig/HL7/sdc/populate.html#observation-based-population)   | no         |
-| [Expression-based population](http://build.fhir.org/ig/HL7/sdc/populate.html#expression-based-population)     | yes        |
-| [StructureMap-based population](http://build.fhir.org/ig/HL7/sdc/populate.html#structuremap-based-population) | no         |   
+| Mechanism                                                                                                     | Support in this library |
+| :------------------------------------------------------------------------------------------------------------ | :---------------------- |
+| [Observation-based population](http://build.fhir.org/ig/HL7/sdc/populate.html#observation-based-population)   | no                      |
+| [Expression-based population](http://build.fhir.org/ig/HL7/sdc/populate.html#expression-based-population)     | yes                     |
+| [StructureMap-based population](http://build.fhir.org/ig/HL7/sdc/populate.html#structuremap-based-population) | no                      |   
 
 In order to generate a questionnaire response, use the following code example:
 
