@@ -36,6 +36,14 @@ This approach offers a number of benefits:
 6. **More advanced features**: The library implements advanced rendering and form behaviors such as skip-logic, pagination, runtime validation and multi-language support as outlined in the [SDC IG](http://build.fhir.org/ig/HL7/sdc/).
 7. **Better FHIR integration**: [Data extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html) is the process that converts data collected using FHIR Questionnaires to other FHIR resources (e.g. Patient); [questionnaire population](http://build.fhir.org/ig/HL7/sdc/populate.html) is the process that uses existing FHIR resources to prefill questionnaires. These two processes make the data collected using FHIR Questionnaires meaningful and useful in clinical workflows, giving rise to more advanced use cases.
 
+## Library APIs
+
+There are three main public APIs in the Strucutred Data Capture Library:
+
+* `QuestionnaireFragment`: the main class for rendering questionnaires
+* `ResourceMapper`: handles data extraction and questionaire population
+* `QuestionnaireResponseValidator`: validates questionnaire responses against the questionnaires 
+
 Continue to the next section to start using the Structured Data Capture Library.
 
 # Getting started
