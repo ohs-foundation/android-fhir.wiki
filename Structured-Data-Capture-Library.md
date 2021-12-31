@@ -243,7 +243,7 @@ The questionnaire response can then be passed to a `QuestionnaireFragment` to pr
 
 # Provide Configuration
 
-There might be instances where an answer in the rendered `Questionnaire` depends on an external answer `ValueSets` or the `StructureMap` based data extraction depends on `ValueSets` or `Profile Definitions` define in `NpmPackage`. In such cases, the app developers may provide `DataCaptureConfig` to the library by implementing `DataCaptureConfig.Provider` interface in the app's `Application` class. To avoid any issues with the library configuration, developers should provide the same configuration throughout the application's lifecycle. 
+There might be instances where an answer in the rendered `Questionnaire` depends on an external answer `ValueSets` or the `StructureMap` based data extraction depends on `ValueSets` or `Profile Definitions` define in `NpmPackage`. In such cases, you may provide `DataCaptureConfig` to the library by implementing `DataCaptureConfig.Provider` interface in the app's `Application` class. To avoid any issues with the library configuration, you should provide the same configuration throughout the application's lifecycle. 
 
 ```
 class FhirApplication : Application(), DataCaptureConfig.Provider {
@@ -306,7 +306,7 @@ To apply the custom theme, set the value of `questionnaire_theme` to your custom
 
 ## Customize widgets
 
-The Structured Data Capture Gallary uses [widgets](https://github.com/google/android-fhir/tree/master/datacapture/src/main/java/com/google/android/fhir/datacapture/views) to render each question in the questionnaire. There are pre-defined widgets for most [question item types](#questionnaire-item-type) and [question item control types](#questionnaire-item-control) so app developers do not need to do anything special for most questions. However, if the app developer wants to render particular questions in specific ways not described in the FHIR standard or SDC IG, they need to use custom widgets. 
+The Structured Data Capture Gallary uses [widgets](https://github.com/google/android-fhir/tree/master/datacapture/src/main/java/com/google/android/fhir/datacapture/views) to render each question in the questionnaire. There are pre-defined widgets for most [question item types](#questionnaire-item-type) and [question item control types](#questionnaire-item-control) so you do not need to do anything special for most questions. However, if you want to render particular questions in specific ways not described in the FHIR standard or SDC IG, you need to use custom widgets. 
 
 ### Create custom widget
 
