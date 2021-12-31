@@ -339,15 +339,16 @@ See [example](https://github.com/google/android-fhir/blob/master/datacapturegall
 
 The library will attempt to find translations in the questionnaire that match Android's system default locale. However, if you intend to use a custom locale for the questionnaire, you can use `Locale.setDefault` method to override the system default.
 
-# The Catalog app
+# Catalog app
 
-To demonstrates the capabilities of the Structured Data Capture Library, we have created a Catalog app in the `datacapturegallary` module. To run the Catalog app in Android Studio, [create a run/debug configuration](https://developer.android.com/studio/run/rundebugconfig) using the [Android App](https://developer.android.com/studio/run/rundebugconfig#android-application) template and run the app using the configuration.
+To demonstrate the capabilities of the Structured Data Capture Library, we have created the *Structured Data Capture Catalog* app.
 
-Alternatively, run the following commands to manually build and install the APK on your device/emulator:
+To run this app in Android Studio, [create a run/debug configuration](https://developer.android.com/studio/run/rundebugconfig) for the `catalog` module using the [Android App](https://developer.android.com/studio/run/rundebugconfig#android-application) template and run the app using the configuration.
+
+Alternatively, run the following command to build and install the debug APK on your device/emulator:
 
 ```
-$ ./gradlew build :datacapturegallary
-$ adb install datacapturegallary/build/outputs/apk/debug/datacapturegallery-debug.apk
+$ ./gradlew :catalog:installDebug
 ```
 
 # Appendix: FHIR specification support
