@@ -280,9 +280,19 @@ To make use of these custom attributes, the library also defines a default theme
 | Attribute name                        | Default value                                                                                    |
 |---------------------------------------|------------------------------------------------------------------------------------------------- |
 | `groupHeaderTextAppearance`           | `@style/TextAppearance.MaterialComponents.Headline6`                                             |
+| `headerTextAppearanceQuestionnaire`   | `@style/TextAppearance.MaterialComponents.Body2`                                                 |
+| `checkBoxStyleQuestionnaire`          | `@style/Widget.AppCompat.CompoundButton.CheckBox`                                                |
+| `radioButtonStyleQuestionnaire`       | `@style/Widget.AppCompat.CompoundButton.RadioButton`                                             |
+| `dropDownTextAppearanceQuestionnaire` | `@style/TextAppearance.MaterialComponents.Subtitle1`                                             |
+| `dropDownSelectedTextAppearanceQuestionnaire` | `@style/TextAppearance.MaterialComponents.Subtitle1`                                     |
+| `dropDownStyleQuestionnaire`          | `@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu`              |
+| `editTextInputTextAppearanceQuestionnaire ` |  `@style/TextAppearance.MaterialComponents.Subtitle1`                        |
+| `editTextLayoutStyleQuestionnaire`    |  `@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox`                                  |
+| `inputErrorTextAppearanceQuestionnaire` | `@style/Questionnaire.TextAppearance.Error`                                 |
+| `buttonStyleQuestionnaire`          | `@style/Widget.AppCompat.Button`                                            |
 | `questionnaireTextInputLayoutStyle`   | `@style/Questionnaire.Widget.MaterialComponents.TextInputLayout.OutlinedBox`                     |
 | `questionnaireExposedMenuLayoutStyle` | `@style/Questionnaire.Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu` |
-| `chipStyle`                           | `@style/Questionnaire.Widget.MaterialComponents.Chip.Action`                                     |
+| `chipStyleQuestionnaire`              | `@style/Questionnaire.Widget.MaterialComponents.Chip.Entry`                                      |
 | `questionnaireTextColor`              | `@color/text_color`                                                                              |
 
 In order to customize the style of the questionnaire, you need to provide a different theme that provides different values for the custom attributes. The simplest way of doing so is to extend the default theme `Theme.Questionnaire` and define the the custom attribute values you wish to override.
