@@ -2,6 +2,13 @@
 
 The `Workflow` Library uses digital guidelines to provide decision support and analytics in clinical workflows.
 
+| Operation                  | Status         | Notes                                                                |
+| -------------------------- | -------------- | -------------------------------------------------------------------- |
+| Measure/$evaluate-measure  | Alpha          | See https://www.hl7.org/fhir/measure-operation-evaluate-measure.html |
+| PlanDefinition/$apply      | In development | See https://www.hl7.org/fhir/plandefinition-operation-apply.html     |
+
+Future features of the library will provide support for Tasking and other Workflow related requirements
+
 # Getting started
 
 To get started, you need an Android Studio project first. If you are new to Android, start with the [Build Your First App](https://developer.android.com/training/basics/firstapp) tutorial. The rest of this document assumes familiarity with the fundamentals of Android development.
@@ -22,10 +29,3 @@ Once this is done and you have synchronized your Gradle project, proceed to the 
 
 ## Use `FhirOperator`
 
-
-| Operation                  | Status         | Notes                                                                |
-| -------------------------- | -------------- | -------------------------------------------------------------------- |
-| Measure/$evaluate-measure  | Alpha          | See https://www.hl7.org/fhir/measure-operation-evaluate-measure.html |
-| PlanDefinition/$apply      | In development | See https://www.hl7.org/fhir/plandefinition-operation-apply.html     |
-
-Future features of the library will provide support for Tasking and other Workflow related requirements
