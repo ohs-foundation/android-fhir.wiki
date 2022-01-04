@@ -21,3 +21,11 @@ dependencies {
 Once this is done and you have synchronized your Gradle project, proceed to the next section to start using the library's APIs.
 
 ## Use `FhirOperator`
+
+
+| Operation                  | Status         | Notes                                                                |
+| -------------------------- | -------------- | -------------------------------------------------------------------- |
+| Measure/$evaluate-measure  | Alpha          | See https://www.hl7.org/fhir/measure-operation-evaluate-measure.html |
+| PlanDefinition/$apply      | In development | See https://www.hl7.org/fhir/plandefinition-operation-apply.html     |
+
+Future features of the library will provide support for Tasking and other Workflow related requirements
