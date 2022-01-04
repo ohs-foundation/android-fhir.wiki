@@ -42,7 +42,7 @@ There are three main public APIs in the Strucutred Data Capture Library:
 
 * `QuestionnaireFragment`: the main class for rendering questionnaires
 * `ResourceMapper`: handles data extraction and questionaire population
-* `QuestionnaireResponseValidator`: validates questionnaire responses against the questionnaires 
+* `QuestionnaireResponseValidator`: validates questionnaire responses against questionnaires 
 
 Continue to the next section to start using the Structured Data Capture Library.
 
