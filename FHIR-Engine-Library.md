@@ -181,3 +181,15 @@ FhirEngineProvider.init(
   )
 )
 ```
+
+# Demo app
+
+To demonstrate the capabilities of the FHIR Engine Library, we have created the *FHIR Engine Demo* app.
+
+To run this app in Android Studio, [create a run/debug configuration](https://developer.android.com/studio/run/rundebugconfig) for the `demo` module using the [Android App](https://developer.android.com/studio/run/rundebugconfig#android-application) template and run the app using the configuration.
+
+Alternatively, run the following command to build and install the debug APK on your device/emulator:
+
+```
+$ ./gradlew :demo:installDebug
+```
