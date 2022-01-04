@@ -1,1 +1,23 @@
-_This page is under construction_
+# Overview
+
+The `Workflow` Library uses digital guidelines to provide decision support and analytics in clinical workflows.
+
+# Getting started
+
+To get started, you need an Android Studio project first. If you are new to Android, start with the [Build Your First App](https://developer.android.com/training/basics/firstapp) tutorial. The rest of this document assumes familiarity with the fundamentals of Android development.
+
+TODO: Add Android Studio and Android API level requirements.
+
+## Add the Workflow Library
+
+Once you have set up your project in Android Studio, you can add the Workflow Library to your app by adding the following dependency in your app's `build.gradle` file. 
+
+```
+dependencies {
+  implementation("com.google.android.fhir:workflow:0.1.0-alpha01")
+}
+```
+
+Once this is done and you have synchronized your Gradle project, proceed to the next section to start using the library's APIs.
+
+## Use `FhirOperator`
