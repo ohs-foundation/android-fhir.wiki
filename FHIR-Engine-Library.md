@@ -1,4 +1,4 @@
-WIP
+This document is _work-in-progress_.
 
 # Introduction
 
