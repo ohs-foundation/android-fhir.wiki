@@ -61,6 +61,9 @@ isNumberEven_one_shouldReturnFalse
 isNumberEven_two_shouldReturnTrue
 ```
 
+## Instrumentation Tests
+Instrumentation tests will need to be run from the top-level directory.
+
 ## Spotless
 We use Spotless to maintain the Java/Kotlin coding style in the codebase. Run the following command to check the codebase:
 
