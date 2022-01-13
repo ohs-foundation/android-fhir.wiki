@@ -18,15 +18,6 @@ The backbone of the FHIR Engine Library is the SQLite database storing FHIR reso
 - **Search API**: a Kotlin DSL (domain-specific language) for searching local FHIR resources
 - **Sync API**: synchronizes local FHIR resources with FHIR backends
 
-This is the main library for building a mobile based clinical data repository
-using FHIR. It provides:
-
-- SQLite database for FHIR resources
-- APIs for accessing (create, read, update, and delete) FHIR resources in the
-  database
-- APIs for searching FHIR resources in the database
-- Sync API for synchronization of resources with a FHIR server
-
 # Getting started
 
 To get started, you need an Android Studio project first. If you are new to Android, start with the [Build Your First App](https://developer.android.com/training/basics/firstapp) tutorial. The rest of this document assumes familiarity with the fundamentals of Android development.
