@@ -30,6 +30,13 @@ We use [prettier](https://prettier.io/)'s [XML plugin](https://github.com/pretti
 
 # Development
 
+## Common library
+The _common_ library module contains code that is shared across other modules e.g. _engine, datacapture_ . During development you might want to make updates to the _common_ module and test them on the dependant library. 
+
+To make developing/testing these type of updates more efficient, it is recommended to replace the `implementation(Dependencies.androidFhirCommon)` dependency configuration with `implementation(project(":common"))` in the `build.gradle.kts` file. Then once the PR with the changes to _common_ is merged in and the artifact published, you can revert. 
+
+Remember to update the `Versions.androidFhirCommon` variable with the correct/new version of the published artifact in the `Dependencies.kt` file
+
 ## Branch Naming
 
 Create a new branch using the following naming convention:
