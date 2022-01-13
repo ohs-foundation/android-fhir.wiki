@@ -41,7 +41,7 @@ Once you have set up your project in Android Studio, you can add the FHIR Engine
 
 ```
 dependencies {
-  implementation("com.google.android.fhir:engine:0.1.0-alpha05")
+  implementation("com.google.android.fhir:engine:0.1.0-alpha06")
 }
 ```
 
