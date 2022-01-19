@@ -349,6 +349,11 @@ See [example](https://github.com/google/android-fhir/blob/master/datacapturegall
 
 The library will attempt to find translations in the questionnaire that match Android's system default locale. However, if you intend to use a custom locale for the questionnaire, you can use `Locale.setDefault` method to override the system default.
 
+# Privacy & Security
+## Data safety
+This library does not collect or share any personal or sensitive [user data](https://developer.android.com/guide/topics/data/collect-share) with any third party libraries or SDKs.
+
+
 # Catalog app
 
 To demonstrate the capabilities of the Structured Data Capture Library, we have created the *Structured Data Capture Catalog* app.
