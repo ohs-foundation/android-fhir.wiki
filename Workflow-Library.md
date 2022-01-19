@@ -29,3 +29,8 @@ Once this is done and you have synchronized your Gradle project, proceed to the 
 
 ## Use `FhirOperator`
 
+# Data & Security
+## Data safety
+This library does not collect or share any personal or sensitive [user data](https://developer.android.com/guide/topics/data/collect-share) with any third party libraries or SDKs.
+
+
