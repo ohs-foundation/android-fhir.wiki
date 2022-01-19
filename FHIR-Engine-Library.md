@@ -182,6 +182,9 @@ FhirEngineProvider.init(
 )
 ```
 
+## Data safety
+This library does not collect or share any personal or sensitive [user data](https://developer.android.com/guide/topics/data/collect-share) with any third party libraries or SDKs.
+
 # Demo app
 
 To demonstrate the capabilities of the FHIR Engine Library, we have created the *FHIR Engine Demo* app.
