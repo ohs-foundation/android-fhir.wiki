@@ -95,10 +95,16 @@ addlicense -c "Google LLC" -l apache .
 
 ### Run locally
 
-```
-To run the task locally: $./gradlew jacocoTestReport
+To run the task locally:
 
-To run the task locally for a specific module: $./gradlew :<module>:jacocoTestReport
+```
+$./gradlew jacocoTestReport
+```
+
+To run the task locally for a specific module:
+
+```
+$./gradlew :<module>:jacocoTestReport
 ```
 
 The Jacoco test coverage report will be in the folder `<module>/build/reports/jacoco/jacocoTestReport`.
