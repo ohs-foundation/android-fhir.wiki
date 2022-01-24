@@ -3,3 +3,5 @@
 |                |              |            |                 |                 |                    |             |
 |                |              |            |                 |                 |                    |             |
 |                |              |            |                 |                 |                    |             |
+
+Please contact android-fhir-sdk-feedback@google.com to be added to the list above.
