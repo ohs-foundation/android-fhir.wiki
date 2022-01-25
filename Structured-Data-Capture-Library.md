@@ -345,6 +345,8 @@ Now that you have defined the custom widget and its behavior, it is time to conf
 
 See [example](https://github.com/google/android-fhir/blob/master/datacapturegallery/src/main/java/com/google/android/fhir/datacapture/gallery/CustomQuestionnaireFragment.kt).
 
+### Predefined custom widgets
+
 # Localize questionnaire
 
 The library will attempt to find translations in the questionnaire that match Android's system default locale. However, if you intend to use a custom locale for the questionnaire, you can use `Locale.setDefault` method to override the system default.
