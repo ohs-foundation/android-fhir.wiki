@@ -1,3 +1,8 @@
+# Project information
+
+* [Project Roadmap](https://github.com/google/android-fhir/wiki/Roadmap)
+* [Known implementations](https://github.com/google/android-fhir/wiki/Known-Implementations)
+
 # Developer's guides
 
 * [FHIR Engine Library](https://github.com/google/android-fhir/wiki/FHIR-Engine-Library)
@@ -5,11 +10,6 @@
 * [Workflow Library](https://github.com/google/android-fhir/wiki/Workflow-Library)
 * [Contributing](https://github.com/google/android-fhir/wiki/Contributing)
 * [FAQs](https://github.com/google/android-fhir/wiki/FAQs)
-
-# Project information
-
-* [Project Roadmap](https://github.com/google/android-fhir/wiki/Roadmap)
-* [Known implementations](https://github.com/google/android-fhir/wiki/Known-Implementations)
 
 # Resources
 
