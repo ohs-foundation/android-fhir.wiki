@@ -43,7 +43,7 @@ Not in the SDK:
 * Authorization: rules around what resources a specific user should have access to are applied server side.
 
 ### Do I have control of the data collected using the SDK?
-The Android FHIR SDK stores data on device in a SQLite database and can be configured to sync the data with a FHIR server specified by the application. The choice of storage (on-prem or cloud based) is up to the individual implementation. Currently the sync has been tested with HAPI FHIR server and we are working on GCP FHIR Server support.
+The Android FHIR SDK stores data on device in a SQLite database and can be configured to sync the data with a FHIR server specified by the application. The choice of storage (on-prem or cloud based) is up to the individual implementation.
 
 ### How is data encrypted?
 
