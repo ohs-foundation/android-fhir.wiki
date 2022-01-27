@@ -69,7 +69,71 @@ isNumberEven_two_shouldReturnTrue
 ```
 
 ## Instrumentation Tests
-Instrumentation tests will need to be run from the top-level directory.
+
+### For UI automation, “Page object framework” is used, Below is the structure of framework:
+**Structure**
+
+**Pages:** 
+Here all screens objects ,identifiers and functions are defined
+
+**Tests:** 
+All tests for all screens are written here
+
+**Testdata:** 
+Data which is used for testing mentioned here
+
+**Setup QA tests:**
+
+Precondition:
+1. To launch App and its activity create file under tests folder(Right click pages->New -> Kotlin class/File(BaseTest):
+ ```
+open class BaseTest {
+  @get:Rule
+  val activityRule: ActivityScenarioRule<MainActivity> =
+    ActivityScenarioRule(MainActivity::class.java)
+}
+```
+Write testcase:
+
+1. Right click pages->New -> Kotlin class/File(AddPatientPage.kt)
+2. On newly created file, objects ,identifiers and functions can be defined 
+3. Define object and identifiers as below:
+
+```
+private val pageName = "Add Patient"
+private val addPatientButton = R.id.add_patient
+```
+4. To write functions:
+
+```
+fun validate_page() {
+
+}
+```
+5. To write verification of text
+```
+onView(allOf(withText(R.string.add_patient), withText(pageName))).check(matches(isDisplayed()))
+```
+6. To create Tests page for writing tests same as mentioned in step 1 (AddPatientTest.kt)
+7. To access function from (AddPatientPage.kt), create its object:
+```
+lass AddPatientTest() : BaseTest() {
+private val addPatientPage: AddPatientPage = AddPatientPage()
+}
+```
+8. Access function through object:
+```
+fun shouldBeAbleToValidatePage() {
+addPatientPage.validate_page()
+}
+```
+9. To run tests:
+
+precondition: 
+device or emulator should be connected 
+
+Right click on test file created in step 6 -> Run 'AddPatientTest'
+
 
 ## Spotless
 We use Spotless to maintain the Java/Kotlin coding style in the codebase. Run the following command to check the codebase:
