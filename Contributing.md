@@ -117,7 +117,7 @@ onView(allOf(withText(R.string.add_patient), withText(pageName))).check(matches(
 6. To create Tests page for writing tests same as mentioned in step 1 (AddPatientTest.kt)
 7. To access function from (AddPatientPage.kt), create its object:
 ```
-lass AddPatientTest() : BaseTest() {
+class AddPatientTest() : BaseTest() {
 private val addPatientPage: AddPatientPage = AddPatientPage()
 }
 ```
@@ -133,6 +133,78 @@ precondition:
 device or emulator should be connected 
 
 Right click on test file created in step 6 -> Run 'AddPatientTest'
+
+### Screenshot Testing:
+
+**To write Screenshot Tests**:
+1. To Launch Activity:
+
+```
+@get:Rule var activityTestRule = ActivityTestRule(MainActivity::class.java, false, false)
+
+  val grantPermissionRule: GrantPermissionRule =
+    GrantPermissionRule.grant(
+      android.Manifest.permission.READ_EXTERNAL_STORAGE,
+      android.Manifest.permission.WRITE_EXTERNAL_STORAGE
+    )
+```
+2. To write functions:
+
+```
+fun testScreenshotEntireActivity() {
+
+}
+```
+3. Launch activity through "activityrule":
+
+`    val activity = activityTestRule.launchActivity(null)
+` 
+
+4. get view of element:
+
+`
+val view = activityTestRule.activity.findViewById<TextView>(R.id.search_src_text)
+`
+
+5. Record view through snapactivity:
+
+`
+snapActivity(activity).setName("Registered Patient List").record()
+`
+
+6. You can set name to the view and record that view:
+
+`
+snap(view).setName("sample_view_test").record()
+`
+
+
+**To Run Screenshot Tasks below:**
+
+`clean<App Variant>Screenshots` - Clean last generated screenshot report
+
+`pull<App Variant>Screenshots` - Pull screenshots from your device
+
+`record<App Variant>ScreenshotTest` - Installs and runs screenshot tests, then records their output for later verification
+
+`run<App Variant>ScreenshotTest` - Installs and runs screenshot tests, then generates a report
+
+`verify<App Variant>ScreenshotTest` - Installs and runs screenshot tests, then verifies their output against previously recorded screenshots
+
+**To run through ./gradlew below is the command:**
+
+`$ ./gradlew runDebugAndroidTestScreenshotTest`
+
+To run screenshot test for specific application:
+
+`$ ./gradlew Demo:runDebugAndroidTestScreenshotTest`
+
+**To directory run screenshot test using android studio:**
+
+ Right click either the test folder or the test file in Android Studio and click 'Run Tests in ...':
+
+
+
 
 
 ## Spotless
