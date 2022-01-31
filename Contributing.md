@@ -70,8 +70,10 @@ isNumberEven_two_shouldReturnTrue
 
 ## Instrumentation Tests
 
-### For UI automation, “Page object framework” is used, Below is the structure of framework:
-**Structure**
+### UI Automation Testing:
+**For UI automation, “Page object framework” is used, Below is the structure of framework:**
+
+**Structure:**
 
 **Pages:** 
 Here all screens objects ,identifiers and functions are defined
