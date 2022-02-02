@@ -9,6 +9,7 @@
 1. [How is data encrypted?](#how-is-data-encrypted)
 1. [How can I build cross-platform applications?](#how-can-i-build-cross-platform-applications)
 1. [What applications currently use the SDK?](#what-applications-currently-use-the-sdk)
+1. [How to do database inspect in the FHIR demo app?]
 
 ### What is the Android FHIR SDK?
 It is an open source library for Android developers who want to build [FHIR](http://hl7.org/fhir/)-enabled offline-capable, mobile-first healthcare applications.
@@ -56,3 +57,22 @@ The Android FHIR SDK is designed for the Android OS. There are currently no plan
 
 ### What applications currently use the SDK?
 We have an active community of developers that are in the process of building applications using the FHIR SDK.
+
+### How to do database inspect in the FHIR demo app?
+The data inside FHIR database are encrypted for safety reason. This is controlled by the flag `enableEncryptionIfSupported` flag in the `FhirEngineConfiguration`. To debug/inspect the database content(for example, in the demo app), developer can temporarily disable the encryption as following:
+In [FhirApplication](https://github.com/google/android-fhir/blob/master/demo/src/main/java/com/google/android/fhir/demo/FhirApplication.kt), when initiate the `FhirEngineProvider`, set `enableEncryptionIfSupported` to false. Code example:
+```
+class FhirApplication : Application() {
+  // Only initiate the FhirEngine when used for the first time, not when the app is created.
+  private val fhirEngine: FhirEngine by lazy { constructFhirEngine() }
+
+  override fun onCreate() {
+    super.onCreate()
+    FhirEngineProvider.init(
+      FhirEngineConfiguration(enableEncryptionIfSupported = **false**, RECREATE_AT_OPEN)
+    )
+    Sync.oneTimeSync<FhirPeriodicSyncWorker>(this)
+  }
+```
+
+In AndroidStudio, run the `demo` app on a connected android device. Then go to View -> Tool Windows -> App Inspection, click on the Database Inspector tab to inspect the database `resources.db`.  
