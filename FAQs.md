@@ -9,7 +9,7 @@
 1. [How is data encrypted?](#how-is-data-encrypted)
 1. [How can I build cross-platform applications?](#how-can-i-build-cross-platform-applications)
 1. [What applications currently use the SDK?](#what-applications-currently-use-the-sdk)
-1. [How to do database inspect in the FHIR demo app?]
+1. [How to do database inspect in the FHIR demo app?](#how-to-do-database-inspect-in-the-fhir-demo-app)
 
 ### What is the Android FHIR SDK?
 It is an open source library for Android developers who want to build [FHIR](http://hl7.org/fhir/)-enabled offline-capable, mobile-first healthcare applications.
