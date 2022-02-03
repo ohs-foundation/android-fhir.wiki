@@ -2,7 +2,7 @@ This section defines the process one goes through when making changes to any of 
 
 
 **Step 1** <br/>
-Make changes, updates, edits on the library's codebase
+Make changes, updates, edits on the library's codebase. Make sure to update the configuration file with a new version/artifact id
 
 **Step 2** <br/> 
 Make a PR (pull request) with the above changes
