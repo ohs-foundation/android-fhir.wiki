@@ -77,4 +77,4 @@ class FhirApplication : Application() {
 
 In AndroidStudio, run the `demo` app on a connected android device. Then go to View -> Tool Windows -> App Inspection, click on the Database Inspector tab to inspect the database `resources.db`.  
 
-One thing to note: If there is any database exception after disabling encryption, developers can wipe the demo app data either in Settings or via `adb shell pm clear <demo app package name>`, and rerun the demo app.
+One thing to note: If there is any database exception after disabling encryption, developers can wipe the demo app data either in Settings or via `adb shell pm clear com.google.android.fhir.demo`, and rerun the demo app.
