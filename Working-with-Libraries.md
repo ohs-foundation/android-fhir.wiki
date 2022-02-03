@@ -1,4 +1,4 @@
-This section defines the process one goes through when making changes to any of the dependent libraries on fhircore
+This section defines the process one goes through when making changes to any of the dependent libraries on the FHIR SDK
 
 
 **Step 1:** <br/>
