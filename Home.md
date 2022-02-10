@@ -1,7 +1,7 @@
 # Project information
 
-* [Project Roadmap](https://github.com/google/android-fhir/wiki/Roadmap)
-* [Known implementations](https://github.com/google/android-fhir/wiki/List-of-known-integrations)
+* [Project roadmap](https://github.com/google/android-fhir/wiki/Roadmap)
+* [List of known integrations](https://github.com/google/android-fhir/wiki/List-of-known-integrations)
 
 # Developer's guides
 
