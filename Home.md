@@ -6,8 +6,8 @@
 # Developer's guides
 
 * [FHIR Engine Library](https://github.com/google/android-fhir/wiki/FHIR-Engine-Library)
-  * [Use FHIR Engine with HAPI FHIR]()
-  * [Use FHIR Engine with Google Cloud Healthcare API](https://github.com/google/android-fhir/wiki/Using-FHIR-Engine-with-Google-Cloud-Healthcare-API)
+  * [Using FHIR Engine with HAPI FHIR]()
+  * [Using FHIR Engine with Google Cloud Healthcare API](https://github.com/google/android-fhir/wiki/Using-FHIR-Engine-with-Google-Cloud-Healthcare-API)
 * [Structured Data Capture Library](https://github.com/google/android-fhir/wiki/Structured-Data-Capture-Library)
 * [Workflow Library](https://github.com/google/android-fhir/wiki/Workflow-Library)
 * [Contributing](https://github.com/google/android-fhir/wiki/Contributing)
