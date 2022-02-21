@@ -430,11 +430,25 @@ The following table summarizes the library's support for [questionnaire item typ
 
 ## Structured Data Capture Specification
 
-### Questionnaire item control
+### Advanced form rendering
 
-Amongst SDC [advanced rendering extensions](http://build.fhir.org/ig/HL7/sdc/rendering.html), we provide support for [`itemControl`](https://build.fhir.org/codesystem-questionnaire-item-control.html) which allows for the selection of a specific control widget for questionnaire items. See [example usage](http://build.fhir.org/ig/HL7/sdc/examples.html#itemControl). Please note that item controls are only compatible with certain questionnaire item types (e.g. drop down item control cannot be applied to boolean type questions). This is listed in the `Compatible item type` column in the following table. Unsupported item controls are omitted in the table below.
+The library supports the following [advanced form rendering](http://build.fhir.org/ig/HL7/sdc/rendering.html) options.
 
-|Item control   | Compatible item type | Notes                                         |
+#### Text appearance
+
+#### Control appearance
+
+| Control appearance | Support | Notes             |
+|:-------------------|:--------|:------------------|
+| itemControl        | Yes     | See below         |
+| choiceOrientation  | Yes     |                   |
+| sliderStepValue    | No      |                   |
+| width              | No      |                   |
+| collapsible        | No      |                   |
+
+The [`itemControl`](https://build.fhir.org/codesystem-questionnaire-item-control.html) extension allows for the selection of a specific control widget for questionnaire items. See [example usage](http://build.fhir.org/ig/HL7/sdc/examples.html#itemControl). Please note that item controls are only compatible with certain questionnaire item types (e.g. drop down item control cannot be applied to boolean type questions). This is listed in the `Compatible item type` column in the following table. Unsupported item controls are omitted in the table below.
+
+| Item control  | Compatible item type | Notes                                         |
 |:--------------|:---------------------|:----------------------------------------------|
 | Page          | Group                |                                               |
 | Auto-complete	| Choice               | Filter-forward based on inlined answerOptions |
@@ -443,11 +457,17 @@ Amongst SDC [advanced rendering extensions](http://build.fhir.org/ig/HL7/sdc/ren
 | Radio Button	| Choice               | Default for less than 4 answer options        |
 | Slider        | Integer              | WIP                                           |
 
-### Value constraint
+#### Additional display content
+
+#### Other
+
+### Enhanced behavior
+
+#### Value constraints
 
 The library supports the following [value constraints](http://build.fhir.org/ig/HL7/sdc/behavior.html#value-constraints) which limit the allowed values for answers.
 
-|Value constraint    | Support | Notes                              |
+| Value constraint   | Support | Notes                              |
 |:-------------------|:--------|:-----------------------------------|
 | maxLength          | yes     | See [Questionnaire item support](#questionnaire-item) |    
 | minLength	     | yes     | Support for string inputs          |
@@ -460,12 +480,11 @@ The library supports the following [value constraints](http://build.fhir.org/ig/
 | mimeType	     | no      |
 | maxSize            | no      |
 
-
-### Choice Restriction
+#### Choice restriction
 
 The library supports the following [choice restrictions](http://build.fhir.org/ig/HL7/sdc/behavior.html#choice-restriction). Note some of these are already covered in [Questionnaire item support](#questionnaire-item-support).
 
-|Choice restriction    | Support | Notes                           |
+| Choice restriction   | Support | Notes                           |
 |:---------------------|:--------|:--------------------------------|
 | answerOption         | yes     |                                 |
 | answerValueSet       | WIP     | Working on contains and reference to ValueSet resource (add issues)
@@ -481,9 +500,14 @@ The library supports the following [choice restrictions](http://build.fhir.org/i
 | referenceResource    | no      |     
 | referenceProfile     | no      |         
 | candidateExpression  | no      |
-| lookupQuestionnaire  | no      |                    
+| lookupQuestionnaire  | no      |
 
-## Expression extensions for Questionnaires
+#### Calculations
+
+#### Other control
+
+## Expression extensions
+
 This is the current set of identified expressions that we aim to support via **FHIRPath**. If there are additional extensions, [please create an issue](https://github.com/google/android-fhir/issues) describing the use case.
 
 For examples, see http://build.fhir.org/ig/HL7/sdc/examples.html#using-calculatedexpression-and-variable
@@ -502,6 +526,5 @@ library | http://hl7.org/fhir/R4/extension-cqf-library.html | no | [#1060](https
 
 ## Other extensions
 * Hidden / Yes
-* choice orientation (for itemLayout) / WIP
 * entryFormat / No
 * optionPrefix / No
