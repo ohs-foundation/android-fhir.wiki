@@ -81,22 +81,16 @@ val patient = Patient().apply{
 
 ## Create FHIR resources
 
-To save a patient using coroutine:
-
 ```
-viewModelScope.launch {
-  fhirEngine.save(resource)
-}
+fhirEngine.create(patient)
 ```
 
-## Read FHIR resources
+## Get FHIR resources
 
-To read a patient using coroutine:
+To get a FHIR resource from FHIR engine:
 
 ```
-viewModelScope.launch {
-  fhirEngine.load(Patient::class.java, "19682646")
-}
+val patient = fhirEngine.get<Patient>("patient1")
 ```
 
 ## Update FHIR resources
@@ -104,9 +98,7 @@ viewModelScope.launch {
 To update an existing patient:
 
 ```
-viewModelScope.launch {
-  fhirEngine.update(patient)
-}
+fhirEngine.update(patient)
 ```
 
 ## Delete FHIR resources
@@ -114,9 +106,7 @@ viewModelScope.launch {
 To remove an existing patient:
 
 ```
-viewModelScope.launch {
-  fhirEngine.remove(Patient::class.java, "19682646")
-}
+fhirEngine.delete<Patient>("patient1")
 ```
 
 # Search FHIR resources
