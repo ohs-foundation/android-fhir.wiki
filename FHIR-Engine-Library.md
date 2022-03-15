@@ -83,11 +83,21 @@ val patient = Patient().apply{
 
 To save a patient using coroutine:
 
-## Read FHIR resources
-
+```
 viewModelScope.launch {
   fhirEngine.save(resource)
 }
+```
+
+## Read FHIR resources
+
+To read a patient using coroutine:
+
+```
+viewModelScope.launch {
+  fhirEngine.load(Patient::class.java, "19682646")
+}
+```
 
 ## Update FHIR resources
 
