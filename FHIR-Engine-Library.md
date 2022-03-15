@@ -111,9 +111,10 @@ viewModelScope.launch {
 
 ## Delete FHIR resources
 
+To remove an existing patient:
+
 ```
 viewModelScope.launch {
-  fhirEngine.load(Patient::class.java, "19682646")
   fhirEngine.remove(Patient::class.java, "19682646")
 }
 ```
