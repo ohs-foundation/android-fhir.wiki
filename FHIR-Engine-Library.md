@@ -12,11 +12,25 @@ Today, there are a growing number of tools and software libraries supporting the
 Figure 1: Fhir Engine Library components
 </p>
 
-The backbone of the FHIR Engine Library is the SQLite database storing FHIR resources in serialized JSON format. Built on top of the database, there are three major API components in the FHIR Engine Libary:
+**Offline storage of FHIR resources**
+* The backbone of the FHIR Engine Library is the **SQLite database** storing FHIR resources in serialized JSON format.
+* Data stored in the on device storage is **stored securely** - see [encryption section](#database-encryption)
+* The database has **indexes for enabling fast retrieval** of resources based on <index keys>
 
-- **Data Access API**: basic access to local FHIR resources, namely, the CRUD operations: create, read, update, and delete
+Built on top of the database, there are three major API components in the FHIR Engine Library:
+
+- **Data Access API**: basic access to local FHIR resources, namely, the CRUD operations: create, read, update, and delete. This relies on the HAPI FHIR Structures libraries ([api docs](https://hapifhir.io/hapi-fhir/apidocs/hapi-fhir-structures-r4/) | [documentation](https://hapifhir.io/hapi-fhir/docs/model/working_with_resources.html))
+
 - **Search API**: a Kotlin DSL (domain-specific language) for searching local FHIR resources
-- **Sync API**: synchronizes local FHIR resources with FHIR backends
+- **Sync API**: synchronizes local FHIR resources with a remote FHIR server/store (such as HAPI FHIR or Google Cloud Healthcare API)
+
+# Things to know before starting
+
+* **Generation of UUIDs:** When creating new FHIR Resources, the FHIREngine will generate a UUID and return this
+
+* **Use of http PUT/PATCH for Sync:** The sync operation is designed to use http PUT so that UUIDs created are not overridden by the POST http operation on the FHIR server 
+
+* **Configure FHIR Server:** Please ensure that the FHIR server is configured to support PUT - see section on common FHIR server set-up for working with the Android FHIR SDK (todo: add section)
 
 # Getting started
 
@@ -26,7 +40,7 @@ TODO: Add Android Studio and Android API level requirements.
 
 ## Add the FHIR Engine Library
 
-Once you have set up your project in Android Studio, you can add the FHIR Engine Library to your app by adding the following dependency in your app's `build.gradle` file. 
+Once you have set up your project in Android Studio, you can add the FHIR Engine Library to your app by adding the following dependency in your app's `build.gradle` file.
 
 ```
 dependencies {
@@ -59,11 +73,7 @@ val fhirEngine: FhirEngine by lazy { FhirEngineBuilder(this).build() }
 
 # Manage FHIR resources locally
 
-## Use HAPI FHIR Structures
-
-https://hapifhir.io/hapi-fhir/apidocs/hapi-fhir-structures-r4/
-
-https://hapifhir.io/hapi-fhir/docs/model/working_with_resources.html
+NOTE: With the FHIREngine beta release, the creating resources will return a generated UUID that 
 
 To create a patient
 
@@ -155,17 +165,17 @@ class FhirPeriodicSyncWorker(context: Context) : FhirSyncWorker(context) {
   override fun getSyncData() = ...
 }
 ```
-in which getFhirEngine() returns the fhir engine instance you created earlier, getDataSource() implements the DataSource interface that specifies how the server returns data. 
+in which getFhirEngine() returns the fhir engine instance you created earlier, getDataSource() implements the DataSource interface that specifies how the server returns data.
 
 For detailed implementation see https://github.com/google/android-fhir/blob/master/reference/src/main/java/com/google/android/fhir/reference/data/FhirPeriodicSyncWorker.kt
 
-# Privacy & Security 
+# Privacy & Security
 
 ## Database encryption
 
 In FHIREngine, by default, we utilize Android [encryption](https://source.android.com/security/encryption) and support Android 5.0 and above. This ensures data is always encrypted at rest.
 
-On Android 6.0 or above, FHIREngine offers **additional** application level database encryption via SQLChiper. 
+On Android 6.0 or above, FHIREngine offers **additional** application level database encryption via SQLChiper.
 
 To enable database encryption, you should invoke the `FhirEngineProvider#init(FhirEngineConfiguration)` in your `Application#onCreate` before creating any instance of `FhirEngine`. You can select one of the two database error handlings:
 
@@ -177,7 +187,7 @@ Here is a code snippet of enabling database encryption with `RECREATE_AT_OPEN` e
 ```
 FhirEngineProvider.init(
   FhirEngineConfiguration(
-    enableEncryptionIfSupported = true, 
+    enableEncryptionIfSupported = true,
     databaseErrorStrategy = RECREATE_AT_OPEN
   )
 )
