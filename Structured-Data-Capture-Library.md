@@ -13,7 +13,7 @@ In the MVVM (Model—View—View Model) pattern (see [recommended app architectu
 </p>
 
 <p align="center">
-Figure 1: The view, the view mode, and the model need to be built for each questionnaire
+Figure 1: The view, the view model, and the model need to be built for each questionnaire
 </p>
 
 The Structured Data Capture Library generates the UI components at runtime (in dashed boxes below), reducing the development effort required.
@@ -38,7 +38,7 @@ This approach offers a number of benefits:
 
 ## Library APIs
 
-There are three main public APIs in the Strucutred Data Capture Library:
+There are three main public APIs in the Structured Data Capture Library:
 
 * `QuestionnaireFragment`: the main class for rendering questionnaires
 * `ResourceMapper`: handles data extraction and questionaire population
@@ -114,7 +114,7 @@ The return value is a [FHIR QuestionnaireResponse](http://www.hl7.org/fhir/quest
 
 # QuestionnaireFragment
 
-In the previous section we have seen how to use the `QuestionnaireFragment`, the main interface of the Structured Data Capture Library, to display a questionnaire in your Android app. In this section, we will discuss in more detail how to work with `QuestionnaireFragment`.
+In the previous section, we have seen how to use the `QuestionnaireFragment`, the main interface of the Structured Data Capture Library, to display a questionnaire in your Android app. In this section, we will discuss in more detail how to work with `QuestionnaireFragment`.
 
 ## Pass questionnaire
 
@@ -194,7 +194,7 @@ The following table illustrates how these two processes allow the Structured Dat
 </p>
 
 <p align="center">
-Figure 3: The Strcutured Data Capture Library workflow including data extraction and qustionnaire population
+Figure 3: The Structured Data Capture Library workflow including data extraction and questionnaire population
 </p>
 
 > NOTE: The [SDC IG](http://build.fhir.org/ig/HL7/sdc/) describes a comprehensive [workflow](http://build.fhir.org/ig/HL7/sdc/workflow.html) in a client-server architecture. The workflow supported by the Structured Data Capture Library in the Android FHIR SDK is analogous to that in the SDC IG. However, all operations in the library are offline operations that do not depend on any backend server. This allows us to make some simplifications. But meanwhile, the operations in the library might not be exactly the same as the corresponding operations in the SDC IG.
@@ -203,7 +203,7 @@ In the previous sections, we discussed UI generation and response mapping (both 
 
 ## Data extraction
 
-There are three mechanism of data extraction:
+There are three mechanisms of data extraction:
 
 | Mechanism                                                                                                     | Support in this library |
 | :------------------------------------------------------------------------------------------------------------ | :---------------------- |
@@ -225,7 +225,7 @@ The `extract` API will select the extraction mechanism based on the questionnair
 
 ## Questionnaire population
 
-There are three mechanism of questionnaire population:
+There are three mechanisms of questionnaire population:
 
 | Mechanism                                                                                                     | Support in this library |
 | :------------------------------------------------------------------------------------------------------------ | :---------------------- |
@@ -305,7 +305,7 @@ For example, in order to change the text appearance of group headers, first, def
 </style>
 ```
 
-To apply the custom theme, set the value of `questionnaire_theme` to your custom theme in the theme of your appliation:
+To apply the custom theme, set the value of `questionnaire_theme` to your custom theme in the theme of your application:
 
 ```
 <style name="Theme.MyApplication" parent="Theme.MaterialComponents.DayNight">
