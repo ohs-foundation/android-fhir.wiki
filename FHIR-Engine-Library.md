@@ -229,6 +229,46 @@ val patients = fhirEngine
   }
 ```
 
+### Search Patient compartment for Encounters and Observations
+
+Get me all the Encounters and Observations for a given patient with id : 77ec878f-7626-4574-8fa6-a46ac315b1af
+```
+GlobalScope.launch {
+ val observations =
+   fhirEngine.search<Observation> {
+     filter(Observation.SUBJECT, { value = "Patient/77ec878f-7626-4574-8fa6-a46ac315b1af" })
+   }
+
+ val conditions =
+   fhirEngine.search<Condition> {
+     filter(Condition.SUBJECT, { value = "Patient/77ec878f-7626-4574-8fa6-a46ac315b1af" })
+   }
+}
+```
+
+### Find all Patients with Observation using Code
+
+Find me all Patients with Observation for Fever using codes: **SNOMED-CT: 386661006** OR **LOINC: 45701-0**
+
+```
+GlobalScope.launch {
+ val patients =
+   fhirEngine.search<Patient> {
+     // All patients who are subjects in the Observations matching the filter criteria
+     has<Observation>(Observation.SUBJECT) {
+       filter(
+         Observation.CODE,
+         {
+           of(Coding("http://snomed.info/sct", "386661006", "Fever" ))
+         }, {
+           of(Coding("http://loinc.org", "45701-0", "Fever"))
+         }, operation = Operation.OR
+       )
+     }
+   }
+}
+```
+
 # Sync data with FHIR server
 
 There are two ways to synchronize with a FHIR server, you can use **one-time sync** to trigger a sync job on user demand, or **schedule a periodic sync job** that will synchronize automatically with the FHIR server.
@@ -256,9 +296,53 @@ class FhirPeriodicSyncWorker(appContext: Context, workerParams: WorkerParameters
 }
 ```
 
-To sync with the server one time, call: 
+## To sync with the server one time:
+
+1. Using FhirSyncWorker:
 ```
 Sync.oneTimeSync<FhirPeriodicSyncWorker>(applicationContext)
+```
+
+2. Using a suspend function with shared flow:
+```
+CoroutineScope.launch {
+
+ val  subscribeTo = MutableSharedFlow<State>()
+ val job = launch { subscribeTo.collect { /**Handle State Here*/ } }
+ val syncResult = Sync.basicSyncJob(getApplication()).run(fhirEngine, downloadManager, subscribeTo )
+ job.cancel()
+}
+```
+
+3. Using a suspend function:
+```
+CoroutineScope.launch {
+ val result = Sync.oneTimeSync(applicationContext,fhirEngine,  downloadManager )
+}
+```
+
+## Sync changes with Server periodically: 
+
+1. Using FhirSyncWorker 
+```
+Sync.periodicSync<FhirPeriodicSyncWorker>(applicationContext, PeriodicSyncConfiguration(
+ syncConstraints = Constraints.Builder().build(),
+ repeat = RepeatInterval(interval = 15, timeUnit = TimeUnit.MINUTES)
+)
+```
+
+2. Using FhirSyncWorker and collecting state as well
+```
+CoroutineScope.launch {
+Sync.basicSyncJob(applicationContext).poll(
+   PeriodicSyncConfiguration(
+     syncConstraints = Constraints.Builder().build(),
+     repeat = RepeatInterval(interval = 15, timeUnit = TimeUnit.MINUTES)
+   ),
+   FhirPeriodicSyncWorker::class.java
+ )
+ .collect { /**Handle State Here*/ }
+}
 ```
 
 # Privacy & Security
