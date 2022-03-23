@@ -9,35 +9,35 @@ Today, there are a growing number of tools and software libraries supporting the
 </p>
 
 <p align="center">
-Figure 1: Fhir Engine Library components
+Figure 1: FHIR Engine Library components
 </p>
 
-**Offline storage of FHIR resources**
+## FHIR Engine Library components
+The FHIR Engine library comprises an SQLLite database for offline storage of FHIR Resources and a suite of APIs (sync, search, data-access) for managing FHIR resources on the device.
+
+**Local db for offline storage of FHIR resources**
 * The backbone of the FHIR Engine Library is the **SQLite database** storing FHIR resources in serialized JSON format.
 * Data stored in the on device storage is **stored securely** - see [encryption section](#database-encryption)
 * The database has **indexes for enabling fast retrieval** of resources based on <index keys>
 
-Built on top of the database, there are three major API components in the FHIR Engine Library:
-
+**FHIR Engine APIs**
 - **Data Access API**: basic access to local FHIR resources, namely, the CRUD operations: create, read, update, and delete. This relies on the HAPI FHIR Structures libraries ([api docs](https://hapifhir.io/hapi-fhir/apidocs/hapi-fhir-structures-r4/) | [documentation](https://hapifhir.io/hapi-fhir/docs/model/working_with_resources.html))
-
 - **Search API**: a Kotlin DSL (domain-specific language) for searching local FHIR resources
-- **Sync API**: synchronizes local FHIR resources with a remote FHIR server/store (such as HAPI FHIR or Google Cloud Healthcare API)
+- **Sync API**: synchronizes local FHIR resources with a remote FHIR server/store (such as [HAPI FHIR](https://hapifhir.io/hapi-fhir//) or [Google Cloud Healthcare API](https://cloud.google.com/healthcare-api/docs/how-tos/fhir))
 
 # Things to know before starting
 
-* **Generation of UUIDs:** When creating new FHIR Resources, the FHIREngine will generate a UUID and return this
+* **Generation of UUIDs:** As of the beta release, when creating new FHIR Resources, if you do not specify an id for the Resource, the FHIREngine will generate a UUID and return this
 
-* **Use of http PUT/PATCH for Sync:** The sync operation is designed to use http PUT so that UUIDs created are not overridden by the POST http operation on the FHIR server 
+* **Use of http PUT/PATCH for Sync:** The sync operation is designed to use http PUT for creation of Resources and http PATCH for updates
 
-* **Configure FHIR Server:** Please ensure that the FHIR server is configured to support PUT - see section on common FHIR server set-up for working with the Android FHIR SDK (todo: add section)
+* **Configure FHIR Server:** Please ensure that the FHIR server is configured to support PUT - see [https://www.hl7.org/fhir/http.html#upsert](https://www.hl7.org/fhir/http.html#upsert)
 
 # Getting started
 
 To get started, you need an Android Studio project first. If you are new to Android, start with the [Build Your First App](https://developer.android.com/training/basics/firstapp) tutorial. The rest of this document assumes familiarity with the fundamentals of Android development.
 
-TODO: Add Android Studio and Android API level requirements.
-
+The SDK supports Android 21 (lollipop) and above. Android Studio 4.0 or above is required for [Java 8 library desugaring](https://developer.android.com/studio/preview/features#j8-desugar).
 ## Add the FHIR Engine Library
 
 Once you have set up your project in Android Studio, you can add the FHIR Engine Library to your app by adding the following dependency in your app's `build.gradle` file.
@@ -65,17 +65,29 @@ Once this is done and you have synchronized your Gradle project, you are ready t
 
 ## Create a FHIR Engine
 
-To create a fhir engine instance as a property:
+To obtain a reference to the FhirEngine we suggest to do the initialization of the Engine once in the Application class’s onCreate()
 
 ```
-val fhirEngine: FhirEngine by lazy { FhirEngineBuilder(this).build() }
+FhirEngineProvider.init(
+ FhirEngineConfiguration(
+   enableEncryptionIfSupported = true,
+   RECREATE_AT_OPEN
+ )
+)
+
+val fhirEngine = FhirEngineProvider.getInstance(this)
 ```
+See  [FhirApplication.kt](https://github.com/google/android-fhir/blob/master/demo/src/main/java/com/google/android/fhir/demo/FhirApplication.kt) in the demo app for more details.
 
 # Manage FHIR resources locally
 
-NOTE: With the FHIREngine beta release, the creating resources will return a generated UUID that 
+## Create FHIR resources
 
-To create a patient
+When creating FHIR Resources, the SDK expects you to provide an Id. With the **FHIREngine beta release**, when creating a new Resource, if an Id is not provided, the SDK will return a generated UUID for that Resource 
+
+### To create a patient
+
+In this example, a new Patient for a Male with name of "Lance Thomas East" is created with unique identifier of '19682646'
 
 ```
 val patient = Patient().apply{
@@ -87,53 +99,123 @@ val patient = Patient().apply{
     family = "East"
   }
 }
-```
 
-## Create FHIR resources
-
-```
 fhirEngine.create(patient)
 ```
 
-## Get FHIR resources
-
-To get a FHIR resource from FHIR engine:
+Note: If using the alpha06 version use:
 
 ```
-val patient = fhirEngine.get<Patient>("patient1")
+fhirEngine.save(patient)
+```
+
+## Read a FHIR Resource
+
+To read the Patient resource with Id of "19682646"
+
+```
+try{
+ val patient = fhirEngine.get<Patient>("19682646")
+} catch (e : ResourceNotFoundException) {
+ e.printStackTrace()
+}
 ```
 
 ## Update FHIR resources
-
-To update an existing patient:
+To update a resource on the device and store it in the engine
 
 ```
-fhirEngine.update(patient)
+val updatedPatient = patient.copy().setActive(false)
+
+fhirEngine.update(updatedPatient)
+
 ```
 
 ## Delete FHIR resources
 
-To remove an existing patient:
-
 ```
-fhirEngine.delete<Patient>("patient1")
+fhirEngine.delete<Patient>("19682646")
+
+Or 
+
+fhirEngine.delete<Patient>(patient.logicalId)
+
 ```
 
 # Search FHIR resources
 
 Provides support for the FHIR search specification. Uses the Kotlin DSL syntax for constructing queries. The SDK supports all search parameters specified in https://www.hl7.org/fhir/searchparameter-registry.html.
 
+For a list of the FHIR API support see here
+
+## Search examples using FHIR Engine
+
 The following are common examples for using the search API
 
-***Example 1: Searching for patients from the city of Nairobi (Kotlin)***
+### Simple search
+
+Searching for patients from the city of Nairobi
+
 ```
-     val patients: List<Patient> = fhirEngine.search()
-        .of(Patient::class.java)
-        .filter(string(Patient.ADDRESS_CITY, ParamPrefixEnum.EQUAL, value: "NAIROBI"))
-        .run()
+val patients: List<Patient> = fhirEngine.search()
+  .of(Patient::class.java)
+  .filter(string(Patient.ADDRESS_CITY, ParamPrefixEnum.EQUAL, value: "NAIROBI"))
+  .run()
 ```
 
-***Example 2: Search for a resource by search parameters:***
+### Search with AND Operator
+
+This example shows how to search for a Patient with the full name of "Rocky Balboa" using the AND operator to join the Patient.Given name and Patient.Family name
+
+```
+fhirEngine.search<Patient> {
+ filter(Patient.GIVEN, {
+   value = "Rocky"
+   modifier = StringFilterModifier.MATCHES_EXACTLY
+ })
+
+ filter(Patient.FAMILY, {
+   value = "Balboa"
+   modifier = StringFilterModifier.MATCHES_EXACTLY
+ })
+
+ operation = Operation.AND
+}
+```
+
+### Complex search queries
+
+In this search, we are returning all Patients who have completed their Influenza vaccination in India uses different coded concepts.
+
+```
+fhirEngine.search<Patient> {
+   has<Immunization>(Immunization.PATIENT) {
+     filter(
+       Immunization.VACCINE_CODE, {
+         value = of(Coding("http://hl7.org/fhir/sid/cvx", "140", "Influenza, seasonal, injectable, preservative free"))
+       }
+     )
+
+     // Follow Immunization.ImmunizationStatus
+     filter(Immunization.STATUS, {
+         value = of(Coding("http://hl7.org/fhir/event-status", "completed", ""))
+       }
+     )
+   }
+ 
+   filter(
+     Patient.ADDRESS_COUNTRY, {
+       modifier = StringFilterModifier.MATCHES_EXACTLY
+       value = "IN"
+     }
+   )
+ }
+```
+
+### Search for a resource by search parameters
+
+In this example, the query will return up to 100 patients whose name contains the string "Lance" (case insensitive) and the list will be ordered by family name in ascending order.
+
 ```
 val patients = fhirEngine
   .search<Patient> {
@@ -146,28 +228,38 @@ val patients = fhirEngine
     from = 0
   }
 ```
-In the above example, the query will return up to 100 patients whose name contains the string "Lance" (case insensitive) and the list will be ordered by family name in ascending order.
-
-***Example 3: TBD:***
-
-*[Todo: explain how to search by different data types? string, number etc and the search modifiers? Add additional examples for common search use cases]*
 
 # Sync data with FHIR server
 
-There are two ways to synchronize with a FHIR server, you can use one-time sync to trigger a sync job on user demand, or schedule a periodic sync job that will synchronize automatically with the FHIR server.
+There are two ways to synchronize with a FHIR server, you can use **one-time sync** to trigger a sync job on user demand, or **schedule a periodic sync job** that will synchronize automatically with the FHIR server.
 
-In both cases, you need to provide an implementation of FhirSyncWorker :
+In both cases, you need to provide an implementation of FhirSyncWorker:
 
-```
-class FhirPeriodicSyncWorker(context: Context) : FhirSyncWorker(context) {
-  override fun getFhirEngine() = ...
-  override fun getDataSource() = ...
-  override fun getSyncData() = ...
-}
-```
-in which getFhirEngine() returns the fhir engine instance you created earlier, getDataSource() implements the DataSource interface that specifies how the server returns data.
+* Define a Workmanager Worker by extending FhirSyncWorker and providing this worker to one of the many Sync.kt apis. 
+* Application can do a one time sync by calling Sync.oneTimeSync
+Or ask the engine to regularly sync at given intervals by calling Sync.periodicSync.
+* getFhirEngine() returns the fhir engine instance you created earlier
+* getDataSource() implements the DataSource interface that specifies how the server returns data.
 
 For detailed implementation see https://github.com/google/android-fhir/blob/master/reference/src/main/java/com/google/android/fhir/reference/data/FhirPeriodicSyncWorker.kt
+
+```
+class FhirPeriodicSyncWorker(appContext: Context, workerParams: WorkerParameters) :
+ FhirSyncWorker(appContext, workerParams) {
+
+ override fun getDownloadManager(): DownloadManager {
+   return DownloadManagerImpl()
+ }
+
+ override fun getFhirEngine() = FhirApplication.fhirEngine(applicationContext)
+
+}
+```
+
+To sync with the server one time, call: 
+```
+Sync.oneTimeSync<FhirPeriodicSyncWorker>(applicationContext)
+```
 
 # Privacy & Security
 
