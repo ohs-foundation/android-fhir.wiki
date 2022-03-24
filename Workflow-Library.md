@@ -27,10 +27,55 @@ dependencies {
 
 Once this is done and you have synchronized your Gradle project, proceed to the next section to start using the library's APIs.
 
-## Use `FhirOperator`
+## Obtain a reference to the FhirOperator:
+```
+private val fhirOperator = FhirOperator(
+fhirContext = FhirContext.forCached(FhirVersionEnum.R4),
+ fhirEngine = FhirEngineProvider.getInstance(ApplicationProvider.getApplicationContext())
+)
+```
 
-# Data & Security
-## Data safety
+## Use FhirOperator APIs
+
+**1. Evaluate Individual Subject Matters:**
+```
+fhirOperator.evaluateMeasure(
+ url = "http://fhir.org/guides/who/anc-cds/Measure/ANCIND01",
+ start = "2020-01-01",
+ end = "2020-01-31",
+ reportType = "subject",
+ subject = "charity-otala-1",
+ practitioner = "jane",
+ lastReceivedOn = null
+)
+```
+
+**2. Evaluate Population Matters:**
+```
+val measureReport : MeasureReport =
+ fhirOperator.evaluateMeasure(
+   url = "http://fhir.org/guides/who/anc-cds/Measure/ANCIND01",
+   start = "2019-01-01",
+   end = "2021-12-31",
+   reportType = "population",
+   subject = null,
+   practitioner = "jane",
+   lastReceivedOn = null
+ )
+```
+**3. Generate Care Plan for a Patient:**
+
+```
+val plan: CarePlan = fhirOperator.generateCarePlan(
+ planDefinitionId = "plandefinition-RuleFilters-1.0.0",
+ patientId = "Reportable",
+ encounterId = "reportable-encounter"
+)
+```
+
+See [FhirOperatorTest.kt](https://github.com/google/android-fhir/blob/master/workflow/src/test/java/com/google/android/fhir/workflow/FhirOperatorTest.kt) for more details on how to set up data.
+
+# Data safety
 This library does not collect or share any personal or sensitive [user data](https://developer.android.com/guide/topics/data/collect-share) with any third party libraries or SDKs.
 
 
