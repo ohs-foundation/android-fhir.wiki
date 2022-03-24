@@ -1,8 +1,8 @@
 # Project information
 
 * [Project roadmap](https://github.com/google/android-fhir/wiki/Roadmap)
-* [List of known integrations](https://github.com/google/android-fhir/wiki/List-of-known-integrations)
 * [Extensions](https://github.com/google/android-fhir/wiki/Extensions)
+* [FAQs](https://github.com/google/android-fhir/wiki/FAQs)
 
 # Developer's guides
 
@@ -11,22 +11,21 @@
 * [Workflow Library](https://github.com/google/android-fhir/wiki/Workflow-Library)
 * [Contributing](https://github.com/google/android-fhir/wiki/Contributing)
 * [Working with Libraries](https://github.com/google/android-fhir/wiki/Working-with-Libraries)
-* [FAQs](https://github.com/google/android-fhir/wiki/FAQs)
 
 # Resources
 
-FHIR and implementation guides 
+**FHIR and implementation guides **
 
 * [HL7 FHIR](https://www.hl7.org/fhir/)
 * [Structured Data Capture](http://hl7.org/fhir/us/sdc/)
 * [Clinical Quality Lanugage (CQL)](https://cql.hl7.org/)
 
-More on mobile health landscape
+**More on mobile health landscape**
 
 * [Digital Health Atlas](https://digitalhealthatlas.org/)
 * [Global Goods Guidebook](https://digitalsquare.org/global-goods-guidebook)
 
-Communities
+**Communities**
 
 * [Zulip FHIR chat](https://chat.fhir.org/) has the following streams that are relevant to this codebase:
    * [#android](https://chat.fhir.org/#narrow/stream/276344-android)
