@@ -50,7 +50,7 @@ Continue to the next section to start using the Structured Data Capture Library.
 
 To get started, you need an Android Studio project first. If you are new to Android, start with the [Build Your First App](https://developer.android.com/training/basics/firstapp) tutorial. The rest of this document assumes familiarity with the fundamentals of Android development.
 
-TODO: Add Android Studio and Android API level requirements.
+The SDK supports Android 21 (lollipop) and above. Android Studio 4.0 or above is required for [Java 8 library desugaring](https://developer.android.com/studio/preview/features#j8-desugar).
 
 ## Add the Structured Data Capture Library
 
