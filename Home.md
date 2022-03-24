@@ -14,7 +14,7 @@
 
 # Resources
 
-**FHIR and implementation guides **
+**FHIR and implementation guides**
 
 * [HL7 FHIR](https://www.hl7.org/fhir/)
 * [Structured Data Capture](http://hl7.org/fhir/us/sdc/)
