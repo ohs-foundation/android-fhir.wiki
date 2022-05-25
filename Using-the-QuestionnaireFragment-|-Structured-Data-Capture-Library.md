@@ -5,9 +5,7 @@
 
 ## Display a Questionnaire in your application
 
-Place a `QuestionnaireFragment` in your activity or fragment whenever you want to display a questionnaire. This section shows the minimal code to [add a fragment programmatically](https://developer.android.com/guide/fragments/create#add-programmatic), but Android strongly recommends using the [Navigation library](https://developer.android.com/guide/navigation) to manage navigation in a real app.
-
-First, add a FragmentContainerView to your activity's layout to contain the rendered Questionnaire, as shown in the following example:
+Place a `QuestionnaireFragment` in your activity or fragment whenever you want to display a questionnaire. First, add a FragmentContainerView to your activity's layout to contain the rendered Questionnaire, as shown in the following example:
 
 
 ```xml
@@ -75,7 +73,6 @@ In a real application, the FHIR Questionnaire JSON can be loaded from a file (li
 
 Finally, use <code>[FragmentManager](https://developer.android.com/guide/fragments/fragmentmanager)</code> to programmatically set the fragment to the FragmentContainerView.
 
-
 ```kotlin
 if (savedInstanceState == null) {
     supportFragmentManager.commit {
@@ -85,7 +82,7 @@ if (savedInstanceState == null) {
 }
 ```
 
-
+This example shows the minimal code to [add a fragment programmatically](https://developer.android.com/guide/fragments/create#add-programmatic), but Android strongly recommends using the [Navigation library](https://developer.android.com/guide/navigation) to manage navigation in a real app.
 
 ## Collect a Questionnaire response
 
