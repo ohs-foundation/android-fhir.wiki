@@ -247,6 +247,18 @@ $./gradlew :<module>:jacocoTestReport
 
 The Jacoco test coverage report will be in the folder `<module>/build/reports/jacoco/jacocoTestReport`.
 
+## Ruler
+
+We use [Ruler](https://github.com/spotify/ruler) to generate reports on the APK size of our demo/catalog app. This allows us to track increases in our SDK's library size.
+
+To generate these reports, run the `analyzeReleaseBundle` task on the project you are interested in. For example:
+
+```
+./gradlew :demo:analyzeReleaseBundle
+```
+
+The task will print a path to an HTML report, which is human-readable, and a JSON report, which can be used for automation.
+
 # Code Reviews
 
 PRs can only be merged if all of the following requirements are met:
