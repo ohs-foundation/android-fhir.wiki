@@ -1,5 +1,3 @@
-# Using the ResourceMapper
-
 Mapping FHIR Questionnaire Responses to other FHIR resources (and back) allows
 the structured data capture process to be more tightly integrated with clinical
 workflows.
