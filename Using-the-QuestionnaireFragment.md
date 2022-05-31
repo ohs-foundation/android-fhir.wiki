@@ -1,5 +1,3 @@
-# Using the QuestionnaireFragment
-
 `QuestionnaireFragment` is the main interface for displaying FHIR Questionnaires
 and getting user responses as FHIR QuestionnareResponses. In this section, we
 will discuss how to use `QuestionnaireFragment` in more detail. To use
