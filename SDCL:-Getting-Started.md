@@ -1,5 +1,3 @@
-# Getting Started
-
 This page describes how to configure an Android Studio project to use the
 Structured Data Capture Library, and simple examples of how to use the library.
 
