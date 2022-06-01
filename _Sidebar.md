@@ -2,10 +2,11 @@
 * [FHIR Engine Library](https://github.com/google/android-fhir/wiki/FHIR-Engine-Library)
 * [Structured Data Capture Library](https://github.com/google/android-fhir/wiki/Structured-Data-Capture-Library)
   * [Getting Started](https://github.com/google/android-fhir/wiki/SDCL%3A-Getting-Started)
-  * [Use QuestionnaireFragment](https://github.com/google/android-fhir/wiki/SDCL%3A-Use-QuestionnaireFragment)
-  * [Use ResourceMapper](https://github.com/google/android-fhir/wiki/SDCL%3A-Use-ResourceMapper)
-  * [Customize how a Questionnaire is displayed](https://github.com/google/android-fhir/wiki/SDCL%3A-Customize-how-a-Questionnaire-is-displayed)
-  * [Reference external data](https://github.com/google/android-fhir/wiki/SDCL%3A-Reference-external-data)
+  * **Guides**
+      * [Use QuestionnaireFragment](https://github.com/google/android-fhir/wiki/SDCL%3A-Use-QuestionnaireFragment)
+      * [Use ResourceMapper](https://github.com/google/android-fhir/wiki/SDCL%3A-Use-ResourceMapper)
+      * [Customize how a Questionnaire is displayed](https://github.com/google/android-fhir/wiki/SDCL%3A-Customize-how-a-Questionnaire-is-displayed)
+    * [Reference external data](https://github.com/google/android-fhir/wiki/SDCL%3A-Reference-external-data)
   *  **Reference**
       * [FHIR specification support](https://github.com/google/android-fhir/wiki/SDCL%3A-FHIR-specification-support)
       * [Structured Data Capture Catalog](https://github.com/google/android-fhir/wiki/SDCL%3A-Structured-Data-Capture-Catalog)
