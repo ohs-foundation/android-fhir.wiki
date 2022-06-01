@@ -180,3 +180,7 @@ QuestionnaireFragment. If both are provided,
 Similar to questionnaires, do not pass questionnaire responses over a few KBs in
 size as a `String`, but instead provide a `URI` using
 `EXTRA_QUESTIONNAIRE_RESPONSE_JSON_URI`.
+
+## Further reading
+
+* [Customize how a questionnaire is displayed](https://github.com/google/android-fhir/wiki/SDCL%3A-Customize-how-a-Questionnaire-is-displayed)
