@@ -58,7 +58,7 @@ questionnaire:
 val myQuestionnaireResponse = fragment.getQuestionnaireResponse()
 ```
 
-[Learn more about QuestionnaireFragment](https://github.com/google/android-fhir/wiki/SDCL%3A-Using-the-QuestionnaireFragment)
+[Learn more about QuestionnaireFragment](https://github.com/google/android-fhir/wiki/SDCL%3A-Use-QuestionnaireFragment)
 and how to collect responses from a questionnaire.
 
 Next, call `ResourceMapper.extract()` to extract the FHIR resources. It returns
@@ -152,4 +152,4 @@ population extensions used in the questionnaire, most often the
 
 `ResourceMapper.populate()` returns a `QuestionnaireResponse` which can be used
 to
-[pre-fill a questionnaire with existing answers](https://github.com/google/android-fhir/wiki/SDCL%3A-Using-the-QuestionnaireFragment#pre-fill-a-questionnaire-with-existing-answers).
+[pre-fill a questionnaire with existing answers](https://github.com/google/android-fhir/wiki/SDCL%3A-Use-QuestionnaireFragment#pre-fill-a-questionnaire-with-existing-answers).
