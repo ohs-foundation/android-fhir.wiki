@@ -28,3 +28,5 @@ There are three main public APIs in the Structured Data Capture Library:
 *   [QuestionnaireFragment](https://github.com/google/android-fhir/wiki/SDCL%3A-Use-QuestionnaireFragment): the main class for rendering questionnaires
 *   [ResourceMapper](https://github.com/google/android-fhir/wiki/SDCL%3A-Use-ResourceMapper): handles data extraction and questionnaire population
 *   [QuestionnaireResponseValidator](https://github.com/google/android-fhir/wiki/SDCL%3A-Use-QuestionnaireResponseValidator): validates questionnaire responses against questionnaires
+
+You can also browse the pages in the navigation sidebar for more information.
