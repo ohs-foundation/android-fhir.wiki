@@ -16,6 +16,7 @@
     * [Reference external data](https://github.com/google/android-fhir/wiki/SDCL%3A-Reference-external-data)
   *  **Reference**
       * [FHIR specification support](https://github.com/google/android-fhir/wiki/SDCL%3A-FHIR-specification-support)
+      * [FHIR extensions](https://github.com/google/android-fhir/wiki/SDCL%3A-FHIR-extensions)
       * [Structured Data Capture Catalog](https://github.com/google/android-fhir/wiki/SDCL%3A-Structured-Data-Capture-Catalog)
 * [Workflow Library](https://github.com/google/android-fhir/wiki/Workflow-Library)
 * SDK Development
