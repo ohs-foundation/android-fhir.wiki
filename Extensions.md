@@ -1,1 +1,0 @@
-* [UUID](https://github.com/google/android-fhir/wiki/Extension-uuid)
