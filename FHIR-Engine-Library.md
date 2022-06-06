@@ -281,7 +281,7 @@ Or ask the engine to regularly sync at given intervals by calling Sync.periodicS
 * getFhirEngine() returns the fhir engine instance you created earlier
 * getDataSource() implements the DataSource interface that specifies how the server returns data.
 
-For detailed implementation see https://github.com/google/android-fhir/blob/master/reference/src/main/java/com/google/android/fhir/reference/data/FhirPeriodicSyncWorker.kt
+For detailed implementation see https://github.com/google/android-fhir/blob/master/demo/src/main/java/com/google/android/fhir/demo/data/FhirPeriodicSyncWorker.kt
 
 ```
 class FhirPeriodicSyncWorker(appContext: Context, workerParams: WorkerParameters) :
