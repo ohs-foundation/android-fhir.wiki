@@ -21,5 +21,4 @@
 * SDK Development
   * [Contributing](https://github.com/google/android-fhir/wiki/Contributing)
   * [Roadmap](https://github.com/google/android-fhir/wiki/Roadmap)
-  * [Working with Libraries](https://github.com/google/android-fhir/wiki/Working-with-Libraries)
 * [FAQs](https://github.com/google/android-fhir/wiki/FAQs)
