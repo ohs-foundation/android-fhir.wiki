@@ -139,12 +139,12 @@ The library supports the following [choice restrictions](http://build.fhir.org/i
 | readOnly             | Yes     | See [Questionnaire item support](#questionnaire-item-support)   |
 | minOccurs            | No      |                                 |                                
 | maxOccurs            | No      |                                 |                               
-| optionExclusive      | No      |                                 |                                 
+| optionExclusive      | Yes     |                                 |                                 
 | unitOption           | No      |                                 |
 | unitValueSet         | No      |                                 |
 | referenceResource    | No      |                                 |     
 | referenceProfile     | No      |                                 |         
-| candidateExpression  | No      |                                 |
+| candidateExpression  | WIP     | [#1038](https://github.com/google/android-fhir/issues/1038) |
 | lookupQuestionnaire  | No      |                                 |
 
 #### Calculations
