@@ -31,7 +31,6 @@ The following table summarizes the library's support for the key fields in the [
 | initial           | Yes     |                                 |
 | item              | No      | [#910](https://github.com/google/android-fhir/issues/910) |
 
-
 ### Questionnaire item type
 
 The following table summarizes the library's support for [questionnaire item types](https://www.hl7.org/fhir/codesystem-item-type.html).
@@ -60,7 +59,7 @@ The following table summarizes the library's support for [questionnaire item typ
 
 ### Advanced form rendering
 
-The library supports the following [advanced form rendering](http://build.fhir.org/ig/HL7/sdc/rendering.html) options.
+This section summarizes the library's support for [advanced form rendering](http://build.fhir.org/ig/HL7/sdc/rendering.html).
 
 #### Text appearance
 
@@ -118,11 +117,11 @@ The [`itemControl`](https://build.fhir.org/codesystem-questionnaire-item-control
 
 ### Enhanced behavior
 
-Not currently supported.
+This section summarizes the library's support for [form behavior and calculation](http://hl7.org/fhir/uv/sdc/behavior.html).
 
 #### Value constraints
 
-The library supports the following [value constraints](http://build.fhir.org/ig/HL7/sdc/behavior.html#value-constraints) which limit the allowed values for answers.
+The library supports the following [value constraints](http://hl7.org/fhir/uv/sdc/behavior.html#value-constraints) which limit the allowed values for answers.
 
 | Value constraint   | Support | Notes                              |
 |:-------------------|:--------|:-----------------------------------|
@@ -139,7 +138,7 @@ The library supports the following [value constraints](http://build.fhir.org/ig/
 
 #### Choice restriction
 
-The library supports the following [choice restrictions](http://build.fhir.org/ig/HL7/sdc/behavior.html#choice-restriction). Note some of these are already covered in [Questionnaire item support](#questionnaire-item-support).
+The library supports the following [choice restrictions](http://hl7.org/fhir/uv/sdc/behavior.html#choice-restriction). Note some of these are already covered in [Questionnaire item support](#questionnaire-item-support).
 
 | Choice restriction   | Support | Notes                           |
 |:---------------------|:--------|:--------------------------------|
