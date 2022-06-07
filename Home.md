@@ -1,3 +1,5 @@
+The Android FHIR SDK is a set of Kotlin libraries for building offline-capable, mobile-first healthcare applications using the HL7® FHIR® standard on Android.
+
 # Project information
 
 * [Project roadmap](https://github.com/google/android-fhir/wiki/Roadmap)
