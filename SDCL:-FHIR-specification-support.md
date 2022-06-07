@@ -160,7 +160,31 @@ The library supports the following [choice restrictions](http://hl7.org/fhir/uv/
 
 #### Calculations
 
+| Code                 | Support | Notes                              |
+|:---------------------|:--------|:-----------------------------------|
+| cqf-library          | No      |                                    |   
+| launchContext	       | No      |                                    |
+| variable             | No      |                                    | 
+| initialExpression    | No      |                                    | 
+| calculatedExpression | No      |                                    | 
+| cqf-calculatedValue  | No      |                                    | 
+| cqf-expression       | No      |                                    | 
+
 #### Other control
+
+| Code                 | Support | Notes                              |
+|:---------------------|:--------|:-----------------------------------|
+| entryMode            | No      |                                    |   
+| intial               | Yes     |                                    |
+| enableWhen           | Yes     |                                    |
+| enableWhenBehavior   | Yes     |                                    |
+| enableWhenExpression | No      |                                    |
+| usageMode            | No      |                                    |
+| constraint           | No      |                                    |
+| endpoint             | No      |                                    |
+| signatureRequired    | No      |                                    |
+| ordinalValue         | No      |                                    |
+| text                 | No      |                                    |
 
 ## Expression extensions
 
@@ -179,6 +203,3 @@ For examples, see http://build.fhir.org/ig/HL7/sdc/examples.html#using-calculate
 | cqf-expression | http://hl7.org/fhir/StructureDefinition/cqf-expression | No | |
 | launchContext | http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext | No | [#1061](https://github.com/google/android-fhir/issues/1061) |
 | library | http://hl7.org/fhir/R4/extension-cqf-library.html | No | [#1060](https://github.com/google/android-fhir/issues/1060) |
-
-## Other extensions
-* optionPrefix / No
