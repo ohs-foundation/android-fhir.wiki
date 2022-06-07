@@ -133,7 +133,7 @@ The library supports the following [choice restrictions](http://build.fhir.org/i
 |:---------------------|:--------|:--------------------------------|
 | answerOption         | Yes     |                                 |
 | answerValueSet       | Yes     |                                 |
-| answerExpression     | No      |                                 |
+| answerExpression     | WIP     | [#1039](https://github.com/google/android-fhir/issues/1039) |
 | required             | Yes     | See [Questionnaire item support](#questionnaire-item-support)   |
 | repeats              | Yes     | See [Questionnaire item support](#questionnaire-item-support)   |
 | readOnly             | Yes     | See [Questionnaire item support](#questionnaire-item-support)   |
