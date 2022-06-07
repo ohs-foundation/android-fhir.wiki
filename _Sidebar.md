@@ -1,5 +1,5 @@
 * [Home](https://github.com/google/android-fhir/wiki)
-* [FHIR Engine Library](https://github.com/google/android-fhir/wiki/FHIR-Engine-Library)
+* [**FHIR Engine Library**](https://github.com/google/android-fhir/wiki/FHIR-Engine-Library)
   * [Overview](https://github.com/google/android-fhir/wiki/FHIR-Engine-Library#overview)
   * [Getting Started](https://github.com/google/android-fhir/wiki/FHIR-Engine-Library#getting-started)
   * **Guides**
@@ -10,7 +10,7 @@
   * **Reference**
       * [FHIR search specification support](https://github.com/google/android-fhir/wiki/FHIR-search-specification-support)
       * [Demo App](https://github.com/google/android-fhir/wiki/FHIR-Engine-Library#demo-app)
-* [Structured Data Capture Library](https://github.com/google/android-fhir/wiki/Structured-Data-Capture-Library)
+* [**Structured Data Capture Library**](https://github.com/google/android-fhir/wiki/Structured-Data-Capture-Library)
   * [Getting Started](https://github.com/google/android-fhir/wiki/SDCL%3A-Getting-Started)
   * **Guides**
       * [Use QuestionnaireFragment](https://github.com/google/android-fhir/wiki/SDCL%3A-Use-QuestionnaireFragment)
@@ -21,7 +21,7 @@
   *  **Reference**
       * [FHIR specification support](https://github.com/google/android-fhir/wiki/SDCL%3A-FHIR-specification-support)
       * [Structured Data Capture Catalog](https://github.com/google/android-fhir/wiki/SDCL%3A-Structured-Data-Capture-Catalog)
-* [Workflow Library](https://github.com/google/android-fhir/wiki/Workflow-Library)
+* [**Workflow Library**](https://github.com/google/android-fhir/wiki/Workflow-Library)
 * References
   * [Extensions](https://github.com/google/android-fhir/wiki/Extensions)
 * SDK Development
