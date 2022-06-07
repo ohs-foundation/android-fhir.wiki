@@ -7,6 +7,7 @@
   * [Sync Data with FHIR Server](https://github.com/google/android-fhir/wiki/FHIR-Engine-Library#sync-data-with-fhir-server)
   * [Privacy & Security](https://github.com/google/android-fhir/wiki/FHIR-Engine-Library#privacy--security)
   * [Demo App](https://github.com/google/android-fhir/wiki/FHIR-Engine-Library#demo-app)
+  * [Extensions](https://github.com/google/android-fhir/wiki/FHIR-Engine-extensions)
 * [Structured Data Capture Library](https://github.com/google/android-fhir/wiki/Structured-Data-Capture-Library)
   * [Getting Started](https://github.com/google/android-fhir/wiki/SDCL%3A-Getting-Started)
   * **Guides**
@@ -16,7 +17,6 @@
     * [Reference external data](https://github.com/google/android-fhir/wiki/SDCL%3A-Reference-external-data)
   *  **Reference**
       * [FHIR specification support](https://github.com/google/android-fhir/wiki/SDCL%3A-FHIR-specification-support)
-      * [FHIR extensions](https://github.com/google/android-fhir/wiki/SDCL%3A-FHIR-extensions)
       * [Structured Data Capture Catalog](https://github.com/google/android-fhir/wiki/SDCL%3A-Structured-Data-Capture-Catalog)
 * [Workflow Library](https://github.com/google/android-fhir/wiki/Workflow-Library)
 * SDK Development
