@@ -97,9 +97,24 @@ The [`itemControl`](https://build.fhir.org/codesystem-questionnaire-item-control
 
 #### Additional display content
 
-Not currently supported.
+| Code               | Support | Notes                              |
+|:-------------------|:--------|:-----------------------------------|
+| supportLink        | No      |                                    |
+| choiceColumn	     | No      |                                    |
+| optionPrefix       | No      |                                    |
+| valueset-label     | No      |                                    |
+| entryFormat	     | No      |                                    |
+| shortText          | No      |                                    |
 
 #### Other
+
+| Code                     | Support | Notes                              |
+|:-------------------------|:--------|:-----------------------------------|
+| required                 | No      |                                    |
+| repeats	           | No      |                                    |
+| readOnly                 | No      |                                    |
+| rendering-styleSensitive | No      |                                    |
+| optionalDisplay          | No      |                                    |
 
 ### Enhanced behavior
 
@@ -167,5 +182,4 @@ For examples, see http://build.fhir.org/ig/HL7/sdc/examples.html#using-calculate
 | library | http://hl7.org/fhir/R4/extension-cqf-library.html | No | [#1060](https://github.com/google/android-fhir/issues/1060) |
 
 ## Other extensions
-* entryFormat / No
 * optionPrefix / No
