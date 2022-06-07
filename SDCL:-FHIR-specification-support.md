@@ -74,9 +74,6 @@ The library supports the following [advanced form rendering](http://build.fhir.o
 | itemMedia          | WIP     | [#802](https://github.com/google/android-fhir/issues/802) |
 | itemAnswerMedia    | No      |                   |
 
-https://github.com/google/android-fhir/issues/802
-Not currently supported.
-
 #### Control appearance
 
 | Control appearance | Support | Notes             |
@@ -158,18 +155,17 @@ This is the current set of identified expressions that we aim to support via **F
 For examples, see http://build.fhir.org/ig/HL7/sdc/examples.html#using-calculatedexpression-and-variable
 
 | Name | URL| Support | Issue
-|--|--|--|--| 
+| ---- |-- |--|--| 
 | variable | http://hl7.org/fhir/StructureDefinition/variable | WIP | [#1059](https://github.com/google/android-fhir/issues/1059) | 
-|initialExpression | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-initialExpression.html | Yes | |
-|candidateExpression | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-candidateExpression.html | No | [#1038](https://github.com/google/android-fhir/issues/1038) |
-|answerExpression | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-answerExpression.html | No | [#1039](https://github.com/google/android-fhir/issues/1039) |
-|calculatedExpression | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-calculatedExpression.html | no | [#971](https://github.com/google/android-fhir/issues/971) |
+| initialEx pression | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-initialExpression.html | Yes | |
+| candidateExpression | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-candidateExpression.html | WIP | [#1038](https://github.com/google/android-fhir/issues/1038) |
+| answerExpression | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-answerExpression.html | WIP | [#1039](https://github.com/google/android-fhir/issues/1039) |
+| calculatedExpression | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-calculatedExpression.html | WIP | [#971](https://github.com/google/android-fhir/issues/971) |
 |enableWhenExpression | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-enableWhenExpression.html | Yes | |
-|cqf-expression | http://hl7.org/fhir/StructureDefinition/cqf-expression | no | N/A |
-|launchContext | http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext | no | [#1061](https://github.com/google/android-fhir/issues/1061) |
-|library | http://hl7.org/fhir/R4/extension-cqf-library.html | no | [#1060](https://github.com/google/android-fhir/issues/1060) |
+| cqf-expression | http://hl7.org/fhir/StructureDefinition/cqf-expression | No | |
+| launchContext | http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext | No | [#1061](https://github.com/google/android-fhir/issues/1061) |
+| library | http://hl7.org/fhir/R4/extension-cqf-library.html | No | [#1060](https://github.com/google/android-fhir/issues/1060) |
 
 ## Other extensions
-* Hidden / Yes
 * entryFormat / No
 * optionPrefix / No
