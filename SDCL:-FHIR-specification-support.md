@@ -18,7 +18,7 @@ The following table summarizes the library's support for the key fields in the [
 | code              | no      |                                 |
 | prefix            | yes     |                                 |
 | text              | yes     |                                 |
-| type              | yes     | See [Questionnaire item type](#questionnaire-item-type)  |
+| type              | yes     | See [Questionnaire item type](#questionnaire-item-type) |
 | enableWhen        | yes     |                                 |
 | enableBehavior    | yes     |                                 |
 | required          | yes     |                                 |
@@ -29,7 +29,7 @@ The following table summarizes the library's support for the key fields in the [
 | answerValueSet    | yes     |                                 |
 | answerOption      | yes     |                                 |
 | initial           | yes     |                                 |
-| item              | no      | WIP                             |
+| item              | no      | [#910](https://github.com/google/android-fhir/issues/910) |
 
 
 ### Questionnaire item type
