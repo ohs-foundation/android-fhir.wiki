@@ -9,7 +9,7 @@ In this section, we will provide details on how each requirement in these two sp
 
 ### Questionnaire item
 
-The following table summarizes the library's support for the key fields in the [questionnaire item element](http://build.fhir.org/questionnaire-definitions.html#Questionnaire.item).
+The following table summarizes the library's support for the key fields in the [questionnaire item element](https://www.hl7.org/fhir/questionnaire-definitions.html#Questionnaire.item).
 
 |                   | Support | Notes                           |
 |:------------------|:--------|:--------------------------------|
