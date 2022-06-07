@@ -14,22 +14,22 @@ The following table summarizes the library's support for the key fields in the [
 |                   | Support | Notes                           |
 |:------------------|:--------|:--------------------------------|
 | linkId            | -       |                                 |
-| definition        | yes     | See [Definition-based extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html#definition-based-extraction) |
-| code              | no      |                                 |
-| prefix            | yes     |                                 |
-| text              | yes     |                                 |
-| type              | yes     | See [Questionnaire item type](#questionnaire-item-type) |
-| enableWhen        | yes     |                                 |
-| enableBehavior    | yes     |                                 |
-| required          | yes     |                                 |
-| repeats           | yes     |                                 |
-| readOnly          | yes     |                                 |
-| maxLength         | yes     |                                 |
-| answerConstraint  | no      |                                 |
-| answerValueSet    | yes     |                                 |
-| answerOption      | yes     |                                 |
-| initial           | yes     |                                 |
-| item              | no      | [#910](https://github.com/google/android-fhir/issues/910) |
+| definition        | Yes     | See [Definition-based extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html#definition-based-extraction) |
+| code              | No      |                                 |
+| prefix            | Yes     |                                 |
+| text              | Yes     |                                 |
+| type              | Yes     | See [Questionnaire item type](#questionnaire-item-type) |
+| enableWhen        | Yes     |                                 |
+| enableBehavior    | Yes     |                                 |
+| required          | Yes     |                                 |
+| repeats           | Yes     |                                 |
+| readOnly          | Yes     |                                 |
+| maxLength         | Yes     |                                 |
+| answerConstraint  | No      |                                 |
+| answerValueSet    | Yes     |                                 |
+| answerOption      | Yes     |                                 |
+| initial           | Yes     |                                 |
+| item              | No      | [#910](https://github.com/google/android-fhir/issues/910) |
 
 
 ### Questionnaire item type
@@ -38,23 +38,23 @@ The following table summarizes the library's support for [questionnaire item typ
 
 |Item type          | Support | Notes                           |
 |:------------------|:--------|:--------------------------------|
-| Group             | yes     |                                 |
-| Display           | yes     |                                 |
-| Question          | yes     | See sub-types below             |
-| Boolean           | yes     |                                 |
-| Decimal           | yes     |                                 |
-| Integer           | yes     |                                 |
-| Date              | yes     |                                 |
-| Date time         | yes     |                                 |
-| Time              | no      |                                 |
-| String            | yes     | Rendered as single-line text box|
-| Text              | yes     | Rendered as multi-line text box |
-| Url               | no      |                                 |
-| Choice            | yes     | Can be single or multi-selection depending on use of repeats |
-| Open Choice       | yes     | Enables a single-selection OR other value (entered as a string) |
-| Attachment        | no      |                                 |
-| Reference         | no      |                                 |  
-| Quantity          | yes     |                                 |
+| Group             | Yes     |                                 |
+| Display           | Yes     |                                 |
+| Question          | Yes     | See sub-types below             |
+| Boolean           | Yes     |                                 |
+| Decimal           | Yes     |                                 |
+| Integer           | Yes     |                                 |
+| Date              | Yes     |                                 |
+| Date time         | Yes     |                                 |
+| Time              | No      |                                 |
+| String            | Yes     | Rendered as single-line text box|
+| Text              | Yes     | Rendered as multi-line text box |
+| Url               | No      |                                 |
+| Choice            | Yes     | Can be single or multi-selection depending on use of repeats |
+| Open Choice       | Yes     | Enables a single-selection OR other value (entered as a string) |
+| Attachment        | No      |                                 |
+| Reference         | No      |                                 |  
+| Quantity          | Yes     |                                 |
 
 ## Structured Data Capture Specification
 
@@ -64,6 +64,17 @@ The library supports the following [advanced form rendering](http://build.fhir.o
 
 #### Text appearance
 
+| Code               | Support | Notes             |
+|:-------------------|:--------|:------------------|
+| rendering-style    | No      |                   |
+| rendering-xhtml    | No      |                   |
+| displayCatagory    | No      |                   |
+| openLabel          | No      |                   |
+| hidden             | Yes     |                   |
+| itemMedia          | WIP     | [#802](https://github.com/google/android-fhir/issues/802) |
+| itemAnswerMedia    | No      |                   |
+
+https://github.com/google/android-fhir/issues/802
 Not currently supported.
 
 #### Control appearance
@@ -103,16 +114,16 @@ The library supports the following [value constraints](http://build.fhir.org/ig/
 
 | Value constraint   | Support | Notes                              |
 |:-------------------|:--------|:-----------------------------------|
-| maxLength          | yes     | See [Questionnaire item support](#questionnaire-item) |    
-| minLength	     | yes     | Support for string inputs          |
-| regex              | yes     |
-| minValue	     | yes     |
-| maxValue	     | yes     |
-| minQuantity        | no      |
-| maxQuantity        | no      |
-| maxDecimalPlaces   | no      |
-| mimeType	     | no      |
-| maxSize            | no      |
+| maxLength          | Yes     | See [Questionnaire item support](#questionnaire-item) |    
+| minLength	     | Yes     | Support for string inputs          |
+| regex              | Yes     |
+| minValue	     | Yes     |
+| maxValue	     | Yes     |
+| minQuantity        | No      |
+| maxQuantity        | No      |
+| maxDecimalPlaces   | No      |
+| mimeType	     | No      |
+| maxSize            | No      |
 
 #### Choice restriction
 
@@ -120,21 +131,21 @@ The library supports the following [choice restrictions](http://build.fhir.org/i
 
 | Choice restriction   | Support | Notes                           |
 |:---------------------|:--------|:--------------------------------|
-| answerOption         | yes     |                                 |
-| answerValueSet       | WIP     | Working on contains and reference to ValueSet resource (add issues)
-| answerExpression     | no      |             
-| required             | yes     | See [Questionnaire item support](#questionnaire-item-support)   |
-| repeats              | yes     | See [Questionnaire item support](#questionnaire-item-support)   |
-| readOnly             | yes     | See [Questionnaire item support](#questionnaire-item-support)   |
-| minOccurs            | no      |                                
-| maxOccurs            | no      |                               
-| optionExclusive      | no      |                                 
-| unitOption           | no      |
-| unitValueSet         | no      |
-| referenceResource    | no      |     
-| referenceProfile     | no      |         
-| candidateExpression  | no      |
-| lookupQuestionnaire  | no      |
+| answerOption         | Yes     |                                 |
+| answerValueSet       | Yes     |                                 |
+| answerExpression     | No      |                                 |
+| required             | Yes     | See [Questionnaire item support](#questionnaire-item-support)   |
+| repeats              | Yes     | See [Questionnaire item support](#questionnaire-item-support)   |
+| readOnly             | Yes     | See [Questionnaire item support](#questionnaire-item-support)   |
+| minOccurs            | No      |                                 |                                
+| maxOccurs            | No      |                                 |                               
+| optionExclusive      | No      |                                 |                                 
+| unitOption           | No      |                                 |
+| unitValueSet         | No      |                                 |
+| referenceResource    | No      |                                 |     
+| referenceProfile     | No      |                                 |         
+| candidateExpression  | No      |                                 |
+| lookupQuestionnaire  | No      |                                 |
 
 #### Calculations
 
