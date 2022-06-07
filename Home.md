@@ -1,17 +1,18 @@
 The Android FHIR SDK is a set of Kotlin libraries for building offline-capable, mobile-first healthcare applications using the HL7® FHIR® standard on Android.
 
+Use the following table for documentation and resources to get started with each library in the SDK.
+
+| Library              | Latest release                                                                                                                                                                                                                    | Code                                                                  | Wiki                                                                                | Summary                                                                             |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Data Capture Library | [![Google Maven](https://badgen.net/maven/v/metadata-url/dl.google.com/dl/android/maven2/com/google/android/fhir/data-capture/maven-metadata.xml)](https://maven.google.com/web/index.html?#com.google.android.fhir:data-capture) | [code](https://github.com/google/android-fhir/tree/master/datacapture)| [wiki](https://github.com/google/android-fhir/wiki/Structured-Data-Capture-Library) | Collect, validate, and process healthcare data on Android                           |
+| FHIR Engine Library  | [![Google Maven](https://badgen.net/maven/v/metadata-url/dl.google.com/dl/android/maven2/com/google/android/fhir/engine/maven-metadata.xml)](https://maven.google.com/web/index.html?#com.google.android.fhir:engine)             | [code](https://github.com/google/android-fhir/tree/master/engine)     | [wiki](https://github.com/google/android-fhir/wiki/FHIR-Engine-Library)             | Store and manage FHIR resources locally on Android and synchronize with FHIR server |
+| Workflow Library     | [![Google Maven](https://badgen.net/maven/v/metadata-url/dl.google.com/dl/android/maven2/com/google/android/fhir/workflow/maven-metadata.xml)](https://maven.google.com/web/index.html?#com.google.android.fhir:workflow)         | [code](https://github.com/google/android-fhir/tree/master/workflow)   | [wiki](https://github.com/google/android-fhir/wiki/Workflow-Library)                | Provide decision support and analytics in clinical workflow on Android including implementation of specific FHIR operations ($measure_evaluate and $apply) |
+
 # Project information
 
 * [Project roadmap](https://github.com/google/android-fhir/wiki/Roadmap)
 * [Extensions](https://github.com/google/android-fhir/wiki/Extensions)
 * [FAQs](https://github.com/google/android-fhir/wiki/FAQs)
-
-# Developer's guides
-
-* [Data Capture Library](https://github.com/google/android-fhir/wiki/Structured-Data-Capture-Library)
-* [FHIR Engine Library](https://github.com/google/android-fhir/wiki/FHIR-Engine-Library)
-* [Workflow Library](https://github.com/google/android-fhir/wiki/Workflow-Library)
-* [Contributing](https://github.com/google/android-fhir/wiki/Contributing)
 
 # Resources
 
