@@ -195,7 +195,7 @@ For examples, see http://build.fhir.org/ig/HL7/sdc/examples.html#using-calculate
 | Name | URL| Support | Issue
 | ---- |-- |--|--| 
 | variable | http://hl7.org/fhir/StructureDefinition/variable | WIP | [#1059](https://github.com/google/android-fhir/issues/1059) | 
-| initialEx pression | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-initialExpression.html | Yes | |
+| initialExpression | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-initialExpression.html | Yes | |
 | candidateExpression | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-candidateExpression.html | WIP | [#1038](https://github.com/google/android-fhir/issues/1038) |
 | answerExpression | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-answerExpression.html | WIP | [#1039](https://github.com/google/android-fhir/issues/1039) |
 | calculatedExpression | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-calculatedExpression.html | WIP | [#971](https://github.com/google/android-fhir/issues/971) |
