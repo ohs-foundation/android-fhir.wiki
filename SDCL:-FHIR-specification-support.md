@@ -64,6 +64,8 @@ The library supports the following [advanced form rendering](http://build.fhir.o
 
 #### Text appearance
 
+Not currently supported.
+
 #### Control appearance
 
 | Control appearance | Support | Notes             |
@@ -87,9 +89,13 @@ The [`itemControl`](https://build.fhir.org/codesystem-questionnaire-item-control
 
 #### Additional display content
 
+Not currently supported.
+
 #### Other
 
 ### Enhanced behavior
+
+Not currently supported.
 
 #### Value constraints
 
