@@ -110,16 +110,16 @@ be applied to the appropriate questions.
 1.  Create a QuestionnaireFragment.QuestionnaireItemViewHolderFactoryMatcher
     ([example](https://github.com/google/android-fhir/blob/master/catalog/src/main/java/com/google/android/fhir/catalog/CustomQuestionnaireFragment.kt#L26))
     that defines:
-2.  factory: The custom component factory to use.
-3.  matches: A predicate function which, given a
+    1.  factory: The custom component factory to use.
+    2.  matches: A predicate function which, given a
     [`Questionnaire.QuestionnaireItemComponent`](https://hapifhir.io/hapi-fhir/apidocs/hapi-fhir-structures-r4/org/hl7/fhir/r4/model/Questionnaire.QuestionnaireItemComponent.html),
     returns true if the factory should apply to that item.
-4.  Create a custom implementation of `QuestionnaireFragment` that
+2.  Create a custom implementation of `QuestionnaireFragment` that
     overrides `getCustomQuestionnaireItemViewHolderFactoryMatchers`
     ([example](https://github.com/google/android-fhir/blob/master/catalog/src/main/java/com/google/android/fhir/catalog/CustomQuestionnaireFragment.kt#L22)).
     It should return a list that contains your
     `QuestionnaireItemViewHolderFactoryMatcher`.
-5.  When rendering your questionnaire, use your custom implementation of
+3.  When rendering your questionnaire, use your custom implementation of
     <code>QuestionnaireFragment</code> instead.
 
 ## Localize questionnaires
