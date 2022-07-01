@@ -11,7 +11,6 @@ Use the following table for documentation and resources to get started with each
 # Project information
 
 * [Project roadmap](https://github.com/google/android-fhir/wiki/Roadmap)
-* [Extensions](https://github.com/google/android-fhir/wiki/Extensions)
 * [FAQs](https://github.com/google/android-fhir/wiki/FAQs)
 
 # Resources
