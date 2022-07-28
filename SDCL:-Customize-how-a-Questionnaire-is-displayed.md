@@ -16,41 +16,39 @@ The Structured Data Capture Library includes a default
 [theme](https://developer.android.com/guide/topics/ui/look-and-feel/themes)
 [`Theme.Questionnaire`](https://github.com/google/android-fhir/blob/master/datacapture/src/main/res/values/styles.xml#L36)
 which defines a number of custom attributes used to style questionnaires. For
-example, `headerTextAppearanceQuestionnaire` defines the style for all header
+example, `questionnaireQuestionTextStyle` defines the style for all question
 text, and changing it affects all rendered questionnaires. The custom attributes
 are:
 
 *   `groupHeaderTextAppearanceQuestionnaire`
-*   `headerTextAppearanceQuestionnaire`
-*   `subtitleTextAppearanceQuestionnaire`
-*   `checkBoxStyleQuestionnaire`
-*   `radioButtonStyleQuestionnaire`
-*   `dropDownTextAppearanceQuestionnaire`
-*   `dropDownSelectedTextAppearanceQuestionnaire`
-*   `dropDownStyleQuestionnaire`
-*   `editTextInputTextAppearanceQuestionnaire`
-*   `editTextLayoutStyleQuestionnaire`
-*   `chipStyleQuestionnaire`
-*   `buttonStyleQuestionnaire`
-*   `inputErrorTextAppearanceQuestionnaire`
+*   `questionnaireQuestionTextStyle`
+*   `questionnaireSubtitleTextStyle`
+*   `questionnaireRadioButtonStyle`
+*   `questionnaireCheckBoxStyle`
+*   `questionnaireDropDownTextStyle`
+*   `questionnaireDropdownLayoutStyle`
 *   `questionnaireTextInputLayoutStyle`
-*   `questionnaireExposedMenuLayoutStyle`
-*   `chipStyle`
-*   `dialogTextButtonAppearanceQuestionnaire`
-*   `dialogHeaderTextAppearanceQuestionnaire`
+*   `questionnaireTextInputEditTextStyle`
+*   `questionnaireChipStyle`
+*   `questionnaireDialogTitleStyle`
+*   `questionnaireDialogButtonStyle`
+*   `questionnaireAddAnotherAnswerButtonStyle`
+*   `questionnaireErrorTextStyle`
+*   `questionnaireButtonStyle`
+*   `questionnaireSubmitButtonStyle`
 
 To customize the styles used to render questionnaires, create a theme with
 different values for the custom attributes. A simple way to do this is to extend
 the `Theme.Questionnaire` theme and override the attributes you want to change.
 
-For example, to change the appearance of header text, open your project's
+For example, to change the appearance of question text, open your project's
 `res/values/styles.xml` file and add a new theme that extends
 `Theme.Questionnaire`, then set the `headerTextAppearanceQuestionnaire`
 attribute to your preferred value:
 
 ```xml
 <style name="Theme.MyQuestionnaire" parent="Theme.Questionnaire">
-    <item name="headerTextAppearanceQuestionnaire">
+    <item name="questionnaireQuestionTextStyle">
         @style/TextAppearance.MaterialComponents.Subtitle2
     </item>
 </style>
@@ -61,7 +59,7 @@ Next, edit your application's default theme, typically in the
 the new theme you just created:
 
 ```xml
-<style name="Theme.MyApplication" parent="Theme.MaterialComponents.DayNight">
+<style name="Theme.MyApplication" parent="Theme.Material3.DayNight.NoActionBar">
     ...
     <item name="questionnaire_theme">@style/Theme.MyQuestionnaire</item>
 </style>
