@@ -165,7 +165,7 @@ The library supports the following [choice restrictions](http://hl7.org/fhir/uv/
 | cqf-library          | No      |                                    |   
 | launchContext	       | No      |                                    |
 | variable             | No      |                                    | 
-| initialExpression    | No      |                                    | 
+| initialExpression    | Yes     |                                    | 
 | calculatedExpression | No      |                                    | 
 | cqf-calculatedValue  | No      |                                    | 
 | cqf-expression       | No      |                                    | 
@@ -178,7 +178,7 @@ The library supports the following [choice restrictions](http://hl7.org/fhir/uv/
 | intial               | Yes     |                                    |
 | enableWhen           | Yes     |                                    |
 | enableWhenBehavior   | Yes     |                                    |
-| enableWhenExpression | No      |                                    |
+| enableWhenExpression | Yes     |                                    |
 | usageMode            | No      |                                    |
 | constraint           | No      |                                    |
 | endpoint             | No      |                                    |
