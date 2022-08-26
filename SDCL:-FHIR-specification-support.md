@@ -132,7 +132,7 @@ The library supports the following [value constraints](http://hl7.org/fhir/uv/sd
 | maxValue	     | Yes     |
 | minQuantity        | No      |
 | maxQuantity        | No      |
-| maxDecimalPlaces   | No      |
+| maxDecimalPlaces   | Yes     |
 | mimeType	     | No      |
 | maxSize            | No      |
 
