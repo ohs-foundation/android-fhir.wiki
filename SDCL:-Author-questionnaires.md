@@ -15,7 +15,7 @@ The Structured Data Capture Library uses the [FHIR Questionnaire](https://www.hl
 
 There are a number of web-based tools for building FHIR Questionnaires like the [NLM Form Builder](https://lhcformbuilder.nlm.nih.gov/), which are a great starting point for both developers and non-developers to create and edit Questionnaires. They allow you to add and edit questions using a simple drag-and-drop interface, and simplify using more advanced features like conditional display. 
 
-These tools may support different parts of the SDC implementation guide than the Structured Data Capture Library does, so double-check our [FHIR specification support](https://github.com/google/android-fhir/wiki/SDCL%3A-FHIR-specification-support) if something doesn't seem to be working. Also, support for data extraction and population are limited as it requires deeper knowledge of your data.
+These tools may support different parts of the SDC implementation guide than the Structured Data Capture Library does, so double-check our [FHIR specification support](https://github.com/google/android-fhir/wiki/SDCL%3A-FHIR-specification-support) if something doesn't seem to be working. Also, support for [data extraction and population](https://github.com/google/android-fhir/wiki/SDCL:-Author-questionnaires#data-extraction-and-population) are limited as it requires deeper knowledge of your data.
 
 ## Questionnaire basics
 
