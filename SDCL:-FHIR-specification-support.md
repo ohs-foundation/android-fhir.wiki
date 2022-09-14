@@ -83,7 +83,9 @@ This section summarizes the library's support for [advanced form rendering](http
 | width              | No      |                   |
 | collapsible        | No      |                   |
 
-The [`itemControl`](https://build.fhir.org/codesystem-questionnaire-item-control.html) extension allows for the selection of a specific control widget for questionnaire items. See [example usage](http://build.fhir.org/ig/HL7/sdc/examples.html#itemControl). Please note that item controls are only compatible with certain questionnaire item types (e.g. drop down item control cannot be applied to boolean type questions). This is listed in the `Compatible item type` column in the following table. Unsupported item controls are omitted in the table below.
+##### Item control
+
+The [`itemControl`](https://build.fhir.org/codesystem-questionnaire-item-control.html) extension allows for the selection of a specific control widget for questionnaire items. See [example usage](http://build.fhir.org/ig/HL7/sdc/examples.html#itemControl). Item controls are only compatible with certain questionnaire item types (e.g. drop down item control cannot be applied to boolean type questions). This is listed in the `Compatible item type` column in the following table. Unsupported item controls are omitted in the table below.
 
 | Item control  | Compatible item type | Notes                                         |
 |:--------------|:---------------------|:----------------------------------------------|
