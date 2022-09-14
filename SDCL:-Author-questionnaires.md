@@ -153,10 +153,189 @@ There are two extensions: the `questionnaire-itemControl` specifies that the `ch
 
 ### Popular features and extensions
 
-* [Page](https://build.fhir.org/codesystem-questionnaire-item-control.html#questionnaire-item-control-page) item control on group items for paginated questionnaires. Note: the `page` control type is not yet part of a stable FHIR release, but has been added to the SDC Library due to developer demand.
-* [Value constraints](http://hl7.org/fhir/uv/sdc/behavior.html#value-constraints) to add validation to responses. Currently supported: `maxLength`, `minLength`, `regex`, `minValue`, `maxValue`.
-* Conditional display using [enableWhen](http://hl7.org/fhir/uv/sdc/behavior.html#enableWhen) and [enableWhenExpression](http://hl7.org/fhir/uv/sdc/expressions.html#enableWhenExpression).
-* [Autocomplete](http://hl7.org/fhir/R4/codesystem-questionnaire-item-control.html#questionnaire-item-control-autocomplete) for choice-type questionnaire item.
+#### Pagination
+
+[Page](https://build.fhir.org/codesystem-questionnaire-item-control.html#questionnaire-item-control-page) item control on group items for paginated questionnaires. Note: the `page` control type is not yet part of a stable FHIR release, but has been added to the SDC Library due to developer demand.
+
+Example:
+```json
+"item": [
+  {
+    "type": "group",
+    "linkId": "pagedemo",
+    "text": "Page title",
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/questionnaire-item-control",
+              "code": "page",
+              "display": "Page"
+            }
+          ],
+          "text": "Page"
+        }
+      }
+    ],
+    "item": [ ... ]
+  }
+]
+```
+
+#### Value constraints
+
+[Value constraints](http://hl7.org/fhir/uv/sdc/behavior.html#value-constraints) to add validation to responses. Currently supported: `maxLength`, `minLength`, `regex`, `minValue`, `maxValue`.
+
+Example:
+```json
+"item": [
+  {
+    "type": "decimal",
+    "linkId": "weightdemo",
+    "text": "Weight, Measured",
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+        "valueDecimal": 1
+      },
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+        "valueDecimal": 100
+      },
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/maxDecimalPlaces",
+        "valueInteger": 2
+      }
+    ]
+  }
+]
+```
+
+#### Conditional display
+
+Conditional display using [enableWhen](http://hl7.org/fhir/uv/sdc/behavior.html#enableWhen) and [enableWhenExpression](http://hl7.org/fhir/uv/sdc/expressions.html#enableWhenExpression).
+
+Example:
+```json
+"item": [
+  {
+    "linkId": "sex",
+    "text": "Sex",
+    "type": "choice",
+    "answerOption": [
+      {
+        "valueCoding": {
+          "code": "male",
+          "display": "Male"
+        }
+      },
+      {
+        "valueCoding": {
+          "code": "female",
+          "display": "Female"
+        }
+      }
+    ]
+  },
+  {
+    "linkId": "birthdate",
+    "text": "Birth date"
+    "type": "date",
+  },
+  {
+    "linkId" : "example1",
+    "text": "Shown only if female",
+    "type": "text",
+    "enableWhen": [
+      {
+        "question" : "sex",
+        "operator": "=",
+        "answerCoding": {
+          "code": "female"
+        }
+      }
+    ]
+  },
+  {
+    "linkId" : "example2",
+    "text": "Shown only if female over 40 years old",
+    "type": "text",
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-enableWhenExpression",
+        "valueExpression": {
+          "description": "female over 40",
+          "language": "text/fhirpath",
+          "expression": "%resource.repeat(item).where(linkId='sex').answer.value.code ='female' and today().toString().substring(0, 4).toInteger() - %resource.repeat(item).where(linkId='birthdate').answer.value.toString().substring(0, 4).toInteger() >= 40"
+        }
+      }
+    ],
+  }
+]
+```
+
+#### Autocomplete
+
+[Autocomplete](http://hl7.org/fhir/R4/codesystem-questionnaire-item-control.html#questionnaire-item-control-autocomplete) for choice-type questionnaire item.
+
+Example:
+```json
+"item": [
+  {
+    "linkId": "state"
+    "text": "US State",
+    "type": "choice",
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/questionnaire-item-control",
+              "code": "autocomplete",
+              "display": "autocomplete"
+            }
+          ]
+        }
+      }
+    ],
+    "answerOption": [
+      {
+        "valueCoding": {
+          "code": "AL",
+          "display": "Alabama"
+        }
+      },
+      {
+        "valueCoding": {
+          "code": "AK",
+          "display": "Alaska"
+        }
+      },
+      {
+        "valueCoding": {
+          "code": "AS",
+          "display": "American Samoa"
+        }
+      },
+      {
+        "valueCoding": {
+          "code": "AZ",
+          "display": "Arizona"
+        }
+      },
+      {
+        "valueCoding": {
+          "code": "AR",
+          "display": "Arkansas"
+        }
+      },
+    ]
+  }
+]
+```
 
 ## Data extraction and population
 
