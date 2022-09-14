@@ -13,9 +13,11 @@ The Structured Data Capture Library uses the [FHIR Questionnaire](https://www.hl
 
 ## Questionnaire builders
 
-There are a number of web-based tools for building FHIR Questionnaires like the [NLM Form Builder](https://lhcformbuilder.nlm.nih.gov/), which are a great starting point for both developers and non-developers to create and edit Questionnaires. They allow you to add and edit questions using a simple drag-and-drop interface, and simplify using more advanced features like conditional display. 
+There are a number of web-based tools for building FHIR Questionnaires like the [NLM Form Builder](https://lhcformbuilder.nlm.nih.gov/), which are a great starting point for both developers and non-developers to create and edit Questionnaires. They allow you to add and edit questions using a simple drag-and-drop interface, and include some advanced features like conditional display. Many features which require extensions like [data extraction and population](https://github.com/google/android-fhir/wiki/SDCL:-Author-questionnaires#data-extraction-and-population) or [item control](https://github.com/google/android-fhir/wiki/SDCL:-FHIR-specification-support#item-control) are not included in the UI but can be manually added by saving as a JSON file and editing the file. Typically, if you load a file with manually added extensions back into a Questionnaire builder and edit an item with an extension, the extension is maintained. However, if you add new items any desired extensions would need to be manually added.
 
-These tools may support different parts of the SDC implementation guide than the Structured Data Capture Library does, so double-check our [FHIR specification support](https://github.com/google/android-fhir/wiki/SDCL%3A-FHIR-specification-support) if something doesn't seem to be working. Also, support for [data extraction and population](https://github.com/google/android-fhir/wiki/SDCL:-Author-questionnaires#data-extraction-and-population) are limited as it requires deeper knowledge of your data.
+One possible workflow is to have a non-developer create an initial version of a questionnaire using a Questionnaire builder tool, then saving it as a JSON file and it handing off to someone familiar with the FHIR Questionnaire syntax to add any desired extensions or other advanced functionality manually. 
+
+Questionnaire builders may support different parts of the SDC implementation guide than the Structured Data Capture Library does, so double-check the SDC Library's [FHIR specification support](https://github.com/google/android-fhir/wiki/SDCL%3A-FHIR-specification-support) if something doesn't seem to be working.
 
 ## Questionnaire basics
 
@@ -147,7 +149,14 @@ The next example of an item object uses extensions from the SDC implementation g
 ...
 ```
 
-There are two extensions: one specifies that the `choice` type question should use radio buttons (and not a dropdown menu or checkboxes, for example), and the other says question options should be rendered horizontally.
+There are two extensions: the `questionnaire-itemControl` specifies that the `choice` type question should use radio buttons (and not a dropdown menu or checkboxes, for example), and the `questionnaire-choiceOrientation` says question options should be rendered horizontally.
+
+### Popular features and extensions
+
+* [Page](https://build.fhir.org/codesystem-questionnaire-item-control.html#questionnaire-item-control-page) item control on group items for paginated questionnaires. Note: the `page` control type is not yet part of a stable FHIR release, but has been added to the SDC Library due to developer demand.
+* [Value constraints](http://hl7.org/fhir/uv/sdc/behavior.html#value-constraints) to add validation to responses. Currently supported: `maxLength`, `minLength`, `regex`, `minValue`, `maxValue`.
+* Conditional display using [enableWhen](http://hl7.org/fhir/uv/sdc/behavior.html#enableWhen) and [enableWhenExpression](http://hl7.org/fhir/uv/sdc/expressions.html#enableWhenExpression).
+* [Autocomplete](http://hl7.org/fhir/R4/codesystem-questionnaire-item-control.html#questionnaire-item-control-autocomplete) for choice-type questionnaire item.
 
 ## Data extraction and population
 
