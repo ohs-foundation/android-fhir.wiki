@@ -70,19 +70,17 @@ Let's look at a more complex Questionnaire, focused on the top-level `item` elem
       {
         "linkId": "2.1",
         "text": "Cats are better than dogs",
-        "type": "boolean",
-        "item": [
+        "type": "boolean"
+      },
+      {
+        "linkId": "2.2",
+        "text": "Correct!",
+        "type": "display",
+        "enableWhen": [
           {
-            "linkId": "2.1.1",
-            "text": "Correct!",
-            "type": "display",
-            "enableWhen": [
-              {
-                "question": "2.1",
-                "operator": "=",
-                "answerBoolean": true
-              }
-            ]
+            "question": "2.1",
+            "operator": "=",
+            "answerBoolean": true
           }
         ]
       }
