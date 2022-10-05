@@ -5,7 +5,7 @@
       * [Manage FHIR Resources Locally](https://github.com/google/android-fhir/wiki/FEL%3A-Manage-fhir-resources-locally)
       * [Search FHIR Resources](https://github.com/google/android-fhir/wiki/FEL%3A-Search-FHIR-resources)
       * [Sync Data with FHIR Server](https://github.com/google/android-fhir/wiki/FEL%3A-Sync-with-fhir-server)
-      * [Privacy & Security](https://github.com/google/android-fhir/wiki/FHIR-Engine-Library#privacy--security)
+      * [Privacy & Security](https://github.com/google/android-fhir/wiki/FEL%3A-Privacy-%24-security)
   * [Demo App](https://github.com/google/android-fhir/wiki/FHIR-Engine-Library#demo-app)
   * Reference
       * [FHIR search specification support](https://github.com/google/android-fhir/wiki/FHIR-search-specification-support)
