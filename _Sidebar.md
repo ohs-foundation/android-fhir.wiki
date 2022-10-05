@@ -1,6 +1,5 @@
 * [Home](https://github.com/google/android-fhir/wiki)
 * [FHIR Engine Library](https://github.com/google/android-fhir/wiki/FHIR-Engine-Library)
-  * [Overview](https://github.com/google/android-fhir/wiki/FHIR-Engine-Library#overview)
   * [Getting Started](https://github.com/google/android-fhir/wiki/FHIR-Engine-Library#getting-started)
   * Guides
       * [Manage FHIR Resources Locally](https://github.com/google/android-fhir/wiki/FHIR-Engine-Library#manage-fhir-resources-locally)
