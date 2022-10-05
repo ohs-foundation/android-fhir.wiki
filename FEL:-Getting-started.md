@@ -36,3 +36,20 @@ android {
 ```
 
 Once this is done and you have synchronized your Gradle project, you are ready to create a FHIR Engine object.
+
+## Create a FHIR Engine
+
+To obtain a reference to the FhirEngine we suggest to do the initialization of the Engine once in the Application class’s onCreate()
+
+```
+FhirEngineProvider.init(
+ FhirEngineConfiguration(
+   enableEncryptionIfSupported = true,
+   RECREATE_AT_OPEN
+ )
+)
+
+val fhirEngine = FhirEngineProvider.getInstance(this)
+```
+
+See  [FhirApplication.kt](https://github.com/google/android-fhir/blob/master/demo/src/main/java/com/google/android/fhir/demo/FhirApplication.kt) in the demo app for more details.
