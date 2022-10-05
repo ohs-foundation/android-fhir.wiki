@@ -18,7 +18,7 @@ Once you have set up your project in Android Studio, you can add the FHIR Engine
 
 ```
 dependencies {
-  implementation("com.google.android.fhir:engine:0.1.0-alpha06")
+  implementation("com.google.android.fhir:engine:0.1.0-beta02")
 }
 ```
 
@@ -45,7 +45,7 @@ To obtain a reference to the FhirEngine we suggest to do the initialization of t
 FhirEngineProvider.init(
  FhirEngineConfiguration(
    enableEncryptionIfSupported = true,
-   RECREATE_AT_OPEN
+   DatabaseErrorStrategy.RECREATE_AT_OPEN
  )
 )
 
