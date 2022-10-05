@@ -16,7 +16,7 @@ The SDK supports Android 21 (lollipop) and above. Android Studio 4.0 or above is
 
 Once you have set up your project in Android Studio, you can add the FHIR Engine Library to your app by adding the following dependency in your app's `build.gradle` file.
 
-```
+```kotlin
 dependencies {
   implementation("com.google.android.fhir:engine:0.1.0-beta02")
 }
@@ -26,7 +26,7 @@ dependencies {
 
 Next, add the following block to the app-level build script:
 
-```
+```kotlin
 android {
   packagingOptions {
     pickFirst("META-INF/ASL-2.0.txt")
@@ -41,7 +41,7 @@ Once this is done and you have synchronized your Gradle project, you are ready t
 
 To obtain a reference to the FhirEngine we suggest to do the initialization of the Engine once in the Application class’s onCreate()
 
-```
+```kotlin
 FhirEngineProvider.init(
  FhirEngineConfiguration(
    enableEncryptionIfSupported = true,
