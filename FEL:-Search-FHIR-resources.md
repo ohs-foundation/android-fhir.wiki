@@ -1,10 +1,10 @@
 # Search FHIR resources
 
-Provides support for the FHIR search specification. Uses the Kotlin DSL syntax for constructing queries. The SDK supports all search parameters specified in https://www.hl7.org/fhir/searchparameter-registry.html.
+You can search for resources in a FHIR Engine instance using the Android FHIR SDK's Search DSL or [FHIR search strings](https://www.hl7.org/fhir/search.html). The SDK supports [all defined search parameters](https://www.hl7.org/fhir/searchparameter-registry.html).
 
-For a list of the FHIR API support see here
+See the full list of [FHIR search specification support](https://github.com/google/android-fhir/wiki/FHIR-search-specification-support).
 
-## Search examples using FHIR Engine
+## Search using the Search DSL
 
 The following are common examples for using the search API
 
@@ -102,7 +102,7 @@ GlobalScope.launch {
 }
 ```
 
-### Find all Patients with Observation using Code
+### Find all Patients with Observation by Code
 
 Find me all Patients with Observation for Fever using codes: **SNOMED-CT: 386661006** OR **LOINC: 45701-0**
 
@@ -124,3 +124,14 @@ GlobalScope.launch {
    }
 }
 ```
+
+## Search using FHIR search strings
+
+You can also search resources in a FHIR Engine instance using [FHIR search strings](https://www.hl7.org/fhir/search.html).
+
+Complex queries including FHIRPath expressions, global common search parameters, modifiers, prefixes, chained parameters are not supported.
+
+```kotlin
+val result = fhirEngine.search("Patient?active=true&gender=male&_sort=-name,gender&_count=11")
+```
+
