@@ -12,7 +12,7 @@ The following are common examples for using the search API
 
 Searching for patients from the city of Nairobi
 
-```
+```kotlin
 val patients: List<Patient> = fhirEngine.search()
   .of(Patient::class.java)
   .filter(string(Patient.ADDRESS_CITY, ParamPrefixEnum.EQUAL, value: "NAIROBI"))
@@ -23,7 +23,7 @@ val patients: List<Patient> = fhirEngine.search()
 
 This example shows how to search for a Patient with the full name of "Rocky Balboa" using the AND operator to join the Patient.Given name and Patient.Family name
 
-```
+```kotlin
 fhirEngine.search<Patient> {
  filter(Patient.GIVEN, {
    value = "Rocky"
@@ -43,7 +43,7 @@ fhirEngine.search<Patient> {
 
 In this search, we are returning all Patients who have completed their Influenza vaccination in India uses different coded concepts.
 
-```
+```kotlin
 fhirEngine.search<Patient> {
    has<Immunization>(Immunization.PATIENT) {
      filter(
@@ -72,7 +72,7 @@ fhirEngine.search<Patient> {
 
 In this example, the query will return up to 100 patients whose name contains the string "Lance" (case insensitive) and the list will be ordered by family name in ascending order.
 
-```
+```kotlin
 val patients = fhirEngine
   .search<Patient> {
     filter(Patient.NAME) {
@@ -88,7 +88,7 @@ val patients = fhirEngine
 ### Search Patient compartment for Encounters and Observations
 
 Get me all the Encounters and Observations for a given patient with id : 77ec878f-7626-4574-8fa6-a46ac315b1af
-```
+```kotlin
 GlobalScope.launch {
  val observations =
    fhirEngine.search<Observation> {
@@ -106,7 +106,7 @@ GlobalScope.launch {
 
 Find me all Patients with Observation for Fever using codes: **SNOMED-CT: 386661006** OR **LOINC: 45701-0**
 
-```
+```kotlin
 GlobalScope.launch {
  val patients =
    fhirEngine.search<Patient> {
