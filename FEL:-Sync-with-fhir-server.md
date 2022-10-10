@@ -8,6 +8,12 @@ Or ask the engine to regularly sync at given intervals by calling Sync.periodicS
 * getFhirEngine() returns the fhir engine instance you created earlier
 * getDataSource() implements the DataSource interface that specifies how the server returns data.
 
+To implement the worker, you must import `work-runtime-ktx`:
+
+```kotlin
+implementation("androidx.work:work-runtime-ktx:2.7.1")
+```
+
 For detailed implementation see https://github.com/google/android-fhir/blob/master/demo/src/main/java/com/google/android/fhir/demo/data/FhirPeriodicSyncWorker.kt
 
 ```
