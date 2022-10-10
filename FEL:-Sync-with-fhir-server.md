@@ -14,6 +14,19 @@ To implement the worker, you must import `work-runtime-ktx`:
 implementation("androidx.work:work-runtime-ktx:2.7.1")
 ```
 
+And declare Internet permission in `AndroidManifest.xml`:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+  <application ...>
+    ...
+  </application>
+  <uses-permission android:name="android.permission.INTERNET" />
+</manifest>
+```
+
 For detailed implementation see https://github.com/google/android-fhir/blob/master/demo/src/main/java/com/google/android/fhir/demo/data/FhirPeriodicSyncWorker.kt
 
 ```
