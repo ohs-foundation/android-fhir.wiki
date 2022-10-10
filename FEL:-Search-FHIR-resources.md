@@ -1,5 +1,3 @@
-# Search FHIR resources
-
 You can search for resources in a FHIR Engine instance using the Android FHIR SDK's Search DSL or [FHIR search strings](https://www.hl7.org/fhir/search.html). The SDK supports [all defined search parameters](https://www.hl7.org/fhir/searchparameter-registry.html).
 
 See the full list of [FHIR search specification support](https://github.com/google/android-fhir/wiki/FHIR-search-specification-support).
@@ -125,9 +123,9 @@ GlobalScope.launch {
 }
 ```
 
-## Search using FHIR search strings
+## Search using FHIR search queries
 
-You can also search resources in a FHIR Engine instance using [FHIR search strings](https://www.hl7.org/fhir/search.html).
+You can also search resources in a FHIR Engine instance using [FHIR search queries](https://www.hl7.org/fhir/search.html).
 
 Complex queries including FHIRPath expressions, global common search parameters, modifiers, prefixes, chained parameters are not supported.
 
