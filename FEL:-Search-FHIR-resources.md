@@ -2,44 +2,310 @@ You can search for resources in a FHIR Engine instance using the Android FHIR SD
 
 See the full list of [FHIR search specification support](https://github.com/google/android-fhir/wiki/FHIR-search-specification-support).
 
-## Search using the Search DSL
+## Search using Search DSL
 
-The following are common examples for using the search API
+The Search DSL is based on [FHIR search](https://www.hl7.org/fhir/search.html), and most of the capabilities of FHIR search have an equivalent in Search DSL.
 
-### Simple search
+### General search syntax
 
-Searching for patients from the city of Nairobi
+This is the simplest search syntax:
 
 ```kotlin
-val patients: List<Patient> = fhirEngine.search()
-  .of(Patient::class.java)
-  .filter(string(Patient.ADDRESS_CITY, ParamPrefixEnum.EQUAL, value: "NAIROBI"))
-  .run()
+val patients = fhirEngine.search<Patient> {}
 ```
 
-### Search with AND Operator
+This search returns a `List` containing all `Patient` resources in the `FhirEngine` instance and is equivalent to the FHIR search:
 
-This example shows how to search for a Patient with the full name of "Rocky Balboa" using the AND operator to join the Patient.Given name and Patient.Family name
+```
+GET [base]/Patient
+```
+
+If you're having trouble getting search to work, make sure Android Studio is using the correct version of `search`.
+
+![Search code completion](https://user-images.githubusercontent.com/7772901/197892131-38247b9a-9f3c-4dff-a2aa-f1019d8476d2.png)
+
+In most cases, use a `filter` to search for particular Patient resources. 
 
 ```kotlin
 fhirEngine.search<Patient> {
  filter(Patient.GIVEN, {
-   value = "Rocky"
+   value = "Kiran"
+   modifier = StringFilterModifier.MATCHES_EXACTLY
+ })
+}
+```
+
+To do so, first specify a search parameter from the HAPI FHIR resource being searched. For the example above, we recommend you use Android Studio's code completion by first entering the resource followed by a dot, such as `Patient.`, then pressing **ctrl+space** to see valid options. They will be of the type `XClientParam!`.
+
+<img width="426" alt="Search parameter code completion" src="https://user-images.githubusercontent.com/7772901/197892156-e0818dc6-c259-45cf-b8e0-eb11b326a20a.png">
+
+Alternatively, look at the Field Summary for the [HAPI FHIR Patient resource](https://hapifhir.io/hapi-fhir/apidocs/hapi-fhir-structures-r4/org/hl7/fhir/r4/model/Patient.html) and find fields with the description "**Fluent Client** search parameter constant for **field**". These are the Patient resource fields we can search by.
+
+![HAPI FHIR Patient documentation](https://user-images.githubusercontent.com/7772901/197891914-4a5a0e23-ae28-408c-9602-8dcef5f28277.png)
+
+Not every field in a resource has search implemented, for example `Patient.maritalStatus` does not have a search parameter implemented in HAPI FHIR. On the other hand, HAPI FHIR provides some convenience search parameters like [`Patient.NAME`](https://hapifhir.io/hapi-fhir/apidocs/hapi-fhir-structures-r4/org/hl7/fhir/r4/model/Patient.html#NAME) which searches across all name-related fields but is not part of the base FHIR specification.
+
+Next, provide a `value` to search for. The expected type for the value for `value` depends on the type of the search parameter from the HAPI FHIR resource field, or seen in the code completion pop-up. In the example above, `Patient.GIVEN` is a `StringClientParam` so `value` should be a `String`.
+
+In addition, most parameter types have ways to control how the search is performed. In the case of `String` there is a `modifier` field. The `Number`, `Date`, and `Quantity` parameters have a `prefix` field instead, corresponding to the [FHIR Search prefix](https://www.hl7.org/fhir/search.html#prefix).
+
+For more details, see the examples below or [look at the implementation of the specific filter type](https://github.com/google/android-fhir/tree/master/engine/src/main/java/com/google/android/fhir/search/filter).
+
+### Using the OR operator
+
+By default, multiple filters are considered using logical `AND`. You can treat them as an `OR` by setting the `operation` field. The following example returns patients with a given name or family name of exactly "Jay".
+
+```kotlin
+fhirEngine.search<Patient> {
+ filter(Patient.GIVEN, {
+   value = "Jay"
    modifier = StringFilterModifier.MATCHES_EXACTLY
  })
 
  filter(Patient.FAMILY, {
-   value = "Balboa"
+   value = "Jay"
    modifier = StringFilterModifier.MATCHES_EXACTLY
  })
 
- operation = Operation.AND
+ operation = Operation.OR
 }
 ```
 
-### Complex search queries
+You can also pass multiple search criteria to the same filter. In this case, they are considered using `OR` by default. (Using `AND` on multiple search criteria is usually not useful.) The following example returns patients with a given name of exactly "Jay" or "Kat".
 
-In this search, we are returning all Patients who have completed their Influenza vaccination in India uses different coded concepts.
+```kotlin
+fhirEngine.search<Patient> {
+ filter(Patient.GIVEN, {
+   value = "Jay"
+   modifier = StringFilterModifier.MATCHES_EXACTLY
+ } , {
+   value = "Kat"
+   modifier = StringFilterModifier.MATCHES_EXACTLY
+ })
+}
+```
+
+### Reverse chaining
+
+The `has` function allows you to search for a resource based on other resources that reference it and functions similarly to [FHIR Search reverse chaining](https://build.fhir.org/search.html#has). In the following example, the search will return a list of Patients that:
+
+1. have a RelatedPerson that references that Patient in the `RelatedPerson.PATIENT` field
+2. the RelatedPerson has a name matching "Ariel"
+
+In this case, the results will include a patient resource matching `patient1`, plus any others that were already created in the FhirEngine. 
+
+```kotlin
+val patient1 = Patient().apply{
+  id = "1234567"
+  addName(
+    HumanName().apply {
+      addGiven("Alex")
+      family = "Lee"
+    }
+  )
+}
+
+val related1 = RelatedPerson().apply {
+  patient.reference = "Patient/1234567"
+  addName(
+    HumanName().apply {
+      addGiven("Ariel")
+      family = "Lee"
+    }
+  )
+}
+
+fhirEngine.create(patient1)
+fhirEngine.create(related1)
+
+val revinclude = fhirEngine.search<Patient> {
+  has<RelatedPerson>(RelatedPerson.PATIENT) {
+    filter (RelatedPerson.NAME, {
+      value = "Ariel"
+    })
+  }
+}
+```
+
+You can use `has` in combination with the other Search DSL features to create complex searches.
+
+### Search result modification
+
+You can specify several fields to control search results, similar to [FHIR Search results](https://build.fhir.org/search.html#modifyingresults). 
+
+*   `sort` - specify a Date, Number, or String field to sort the results by
+*   `count` - limit the results to a certain size
+*   `from` - start the results from a specified index
+
+```kotlin
+val patients = fhirEngine.search<Patient> {
+  filter (Patient.NAME, {
+    modifier = StringFilterModifier.CONTAINS
+    value = "Quinn"
+  })
+  sort(Patient.FAMILY, Order.ASCENDING)
+  count = 100
+  from = 0
+}
+```
+
+### Search filter parameters by type
+
+#### Number
+
+https://www.hl7.org/fhir/search.html#number 
+
+Fields
+
+*   `prefix` - A [FHIR search prefix](https://build.fhir.org/search.html#prefix), represented by [`ParamPrefixEnum`](https://hapifhir.io/hapi-fhir/apidocs/hapi-fhir-base/ca/uhn/fhir/rest/param/ParamPrefixEnum.html).
+*   `value` - A `BigDecimal` of the value to search for.
+
+Search for all the Risk Assessments with probability greater than 0.8.
+
+```kotlin
+fhirEngine.search<RiskAssessment> {
+  filter(RiskAssessment.PROBABILITY, {
+    value = BigDecimal(0.8)
+    prefix = ParamPrefixEnum.GREATERTHAN
+  })
+}
+```
+
+#### Date
+
+https://www.hl7.org/fhir/search.html#date
+
+*   `prefix` - A [FHIR search prefix](https://build.fhir.org/search.html#prefix), represented by [`ParamPrefixEnum`](https://hapifhir.io/hapi-fhir/apidocs/hapi-fhir-base/ca/uhn/fhir/rest/param/ParamPrefixEnum.html).
+*   `value` - A `DateFilterValues` of the value to search for. Pass a [`DateType`](https://hapifhir.io/hapi-fhir/apidocs/hapi-fhir-structures-r5/org/hl7/fhir/r5/model/DateType.html) or [`DateTimeType`](https://hapifhir.io/hapi-fhir/apidocs/hapi-fhir-structures-r5/org/hl7/fhir/r5/model/DateTimeType.html) to the `of` function to create.
+
+Search for any patients born after 2013-03-14.
+
+```kotlin
+fhirEngine.search<Patient> {
+  filter(
+    Patient.BIRTHDATE,
+    {
+      prefix = ParamPrefixEnum.STARTS_AFTER
+      value = of(DateType("2013-03-14"))
+    }
+  )
+}
+```
+
+#### String
+
+https://www.hl7.org/fhir/search.html#string
+
+*   `value` - The `String` to search for.
+*   `modifier` - An option from [`StringFilterModifier`](https://google.github.io/android-fhir/engine/engine/com.google.android.fhir.search/-string-filter-modifier/index.html), corresponding to a [FHIR string search](https://www.hl7.org/fhir/search.html#string) modifier. Default: `StringFilterModifier.STARTS_WITH`
+
+Search for any patients with a name with a given part containing "eve" at any position. This would include patients with the given name "Eve", "Evelyn", and also "Severine".
+
+```kotlin
+val patients = fhirEngine.search<Patient> {
+  filter (Patient.NAME, {
+    value = "eve"
+    modifier = StringFilterModifier.CONTAINS
+  })
+}
+```
+
+#### Token
+
+https://www.hl7.org/fhir/search.html#token 
+
+*   `value` - A `TokenFilterValue` of the value to search for. Pass the appropriate object type to the `of` function to create: `Boolean`, `String`, `UriType`, `CodeType`, `Coding`, `CodeableConcept`, `Identifier`
+
+Search for any patient with a gender that has the code "male".
+
+```kotlin
+fhirEngine.search<Patient> {
+  filter(Patient.GENDER, {
+    value = of(CodeType("male"))
+  })
+}
+```
+
+
+Search for any patients that are active.
+
+```kotlin
+fhirEngine.search<Patient> {
+  filter(Patient.ACTIVE, {
+    value = of(true)
+  })
+}
+```
+
+Search for any condition with a code "123" in the code system "http://example.org/codes".
+
+```kotlin
+fhirEngine.search<Patient> {
+  filter(Condition.CODE, {
+    value = of(Coding("http://example.org/codes", "123", ""))
+  })
+}
+```
+
+#### Reference
+
+https://www.hl7.org/fhir/search.html#reference
+
+*   `value` - a `String` of a resource reference.
+
+Search for all the observations where the subject references "Patient/123".
+
+```kotlin
+fhirEngine.search<Observation> {
+  filter(Observation.SUBJECT, {
+    value = "Patient/123"
+  })
+}
+```
+
+#### Quantity
+
+https://www.hl7.org/fhir/search.html#quantity
+
+*   `prefix` - A [FHIR search prefix](https://build.fhir.org/search.html#prefix), represented by [`ParamPrefixEnum`](https://hapifhir.io/hapi-fhir/apidocs/hapi-fhir-base/ca/uhn/fhir/rest/param/ParamPrefixEnum.html).
+*   `value` - A `BigDecimal` of the value to search for.
+*   `system` - A `String` of the URI identifying the coding system.
+*   `unit` - A `String` of the coded form of the unit.
+
+Search for all the observations where the value of is about 5.4 mg, where mg is understood as a UCUM unit.
+
+```kotlin
+fhirEngine.search<Observation> {
+  filter(Observation.VALUE_QUANTITY, {
+    prefix = ParamPrefixEnum.APPROXIMATE
+    value = BigDecimal(5.4)
+    system = "http://unitsofmeasure.org"
+    unit = "mg"
+  })
+}
+```
+
+#### URI
+
+https://www.hl7.org/fhir/search.html#uri
+
+*   `value` - a `String` of the URI to search for.
+
+Search for all the value sets with the exact URL "http://example.org/fhir/ValueSet/123".
+
+```kotlin
+fhirEngine.search<ValueSet> {
+  filter(ValueSet.URL, {
+    value = "http://example.org/fhir/ValueSet/123"
+  })
+}
+```
+
+### Search query examples
+
+#### Complex search queries
+
+Search for Patients in India who have completed their Influenza vaccination.
 
 ```kotlin
 fhirEngine.search<Patient> {
@@ -66,60 +332,38 @@ fhirEngine.search<Patient> {
  }
 ```
 
-### Search for a resource by search parameters
+#### Search Patient compartment for Encounters and Observations
 
-In this example, the query will return up to 100 patients whose name contains the string "Lance" (case insensitive) and the list will be ordered by family name in ascending order.
+Search for all Encounters and Observations where the subject is patient ID "123".
 
 ```kotlin
-val patients = fhirEngine
-  .search<Patient> {
-    filter(Patient.NAME) {
-      modifier = StringFilterModifier.CONTAINS
-      value = "Lance"
-    }
-    sort(Patient.FAMILY, Order.ASCENDING)
-    count = 100
-    from = 0
-  }
-```
+val observations =
+ fhirEngine.search<Observation> {
+   filter(Observation.SUBJECT, { value = "Patient/123" })
+ }
 
-### Search Patient compartment for Encounters and Observations
-
-Get me all the Encounters and Observations for a given patient with id : 77ec878f-7626-4574-8fa6-a46ac315b1af
-```kotlin
-GlobalScope.launch {
- val observations =
-   fhirEngine.search<Observation> {
-     filter(Observation.SUBJECT, { value = "Patient/77ec878f-7626-4574-8fa6-a46ac315b1af" })
-   }
-
- val conditions =
-   fhirEngine.search<Condition> {
-     filter(Condition.SUBJECT, { value = "Patient/77ec878f-7626-4574-8fa6-a46ac315b1af" })
-   }
+val conditions =
+ fhirEngine.search<Condition> {
+   filter(Condition.SUBJECT, { value = "Patient/123" })
 }
 ```
 
-### Find all Patients with Observation by Code
+#### Search Patients with Observation by Code
 
-Find me all Patients with Observation for Fever using codes: **SNOMED-CT: 386661006** OR **LOINC: 45701-0**
+Search for all Patients where they are the subject of an Observation with the code "http://snomed.info/sct|386661006" or "http://loinc.org|45701-0" (different codes for fever).
 
 ```kotlin
-GlobalScope.launch {
- val patients =
-   fhirEngine.search<Patient> {
-     // All patients who are subjects in the Observations matching the filter criteria
-     has<Observation>(Observation.SUBJECT) {
-       filter(
-         Observation.CODE,
-         {
-           of(Coding("http://snomed.info/sct", "386661006", "Fever" ))
-         }, {
-           of(Coding("http://loinc.org", "45701-0", "Fever"))
-         }, operation = Operation.OR
-       )
+val patients = fhirEngine.search<Patient> {
+ has<Observation>(Observation.SUBJECT) {
+   filter(
+     Observation.CODE,
+     {
+       of(Coding("http://snomed.info/sct", "386661006", "Fever" ))
+     }, {
+       of(Coding("http://loinc.org", "45701-0", "Fever"))
      }
-   }
+   )
+ }
 }
 ```
 
