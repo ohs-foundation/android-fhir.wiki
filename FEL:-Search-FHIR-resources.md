@@ -127,7 +127,7 @@ val revinclude = fhirEngine.search<Patient> {
 }
 ```
 
-You can use `has` in combination with the other Search DSL features to create complex searches.
+You can use `has` in combination with the other Search DSL features to create [complex searches](#complex-search-queries).
 
 ### Search result modification
 
