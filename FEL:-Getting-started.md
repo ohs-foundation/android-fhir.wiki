@@ -54,3 +54,9 @@ val fhirEngine = FhirEngineProvider.getInstance(this)
 ```
 
 See [FhirApplication](https://github.com/google/android-fhir/blob/master/demo/src/main/java/com/google/android/fhir/demo/FhirApplication.kt) in the demo app for a sample implementation.
+
+## Next steps
+
+* [Manage FHIR resources Locally](https://github.com/google/android-fhir/wiki/FEL%3A-Manage-FHIR-resources-locally)
+* [Search FHIR resources](https://github.com/google/android-fhir/wiki/FEL%3A-Search-FHIR-resources)
+* [Sync data with a FHIR server](https://github.com/google/android-fhir/wiki/FEL%3A-Sync-data-with-FHIR-server)
