@@ -6,7 +6,7 @@ The FHIR Engine Library has a CRUD-like interface for managing local FHIR resour
 
 A `FhirEngine` instance stores FHIR resources represented as [HAPI FHIR Structures](https://hapifhir.io/hapi-fhir/apidocs/hapi-fhir-structures-r4/index.html) objects. To create a FHIR resource in a `FhirEngine` instance, first make the resource using the HAPI FHIR Structures API, then use `FhirEngine.create()`.
 
-The FHIR Engine requires all stored resources to have a logical [`Resource.id`](https://www.hl7.org/fhir/resource-definitions.html#Resource.id). If the `id` is specified in the resource passed to `create()`, the resource created in `FhirEngine` will have the same `id`. If no `id` is specified, `FhirEngine` will generate a UUID as that resource's `id`.
+**NOTE:** The FHIR Engine requires all stored resources to have a logical [`Resource.id`](https://www.hl7.org/fhir/resource-definitions.html#Resource.id). If the `id` is specified in the resource passed to `create()`, the resource created in `FhirEngine` will have the same `id`. If no `id` is specified, `FhirEngine` will generate a UUID as that resource's `id` and include it in the returned list of IDs.
 
 Example: Create a Patient resource
 
