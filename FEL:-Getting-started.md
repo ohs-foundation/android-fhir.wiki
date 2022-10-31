@@ -1,4 +1,3 @@
-
 ## Things to know before starting
 
 * **Generation of UUIDs:** As of the beta release, when creating new FHIR Resources, if you do not specify an id for the Resource, the FHIREngine will generate a UUID and return this
@@ -9,12 +8,15 @@
 
 ## Getting started
 
-To get started, you need an Android Studio project first. If you are new to Android, start with the [Build Your First App](https://developer.android.com/training/basics/firstapp) tutorial. The rest of this document assumes familiarity with the fundamentals of Android development.
+This page describes how to configure an Android Studio project to use the FHIR Engine Library, and simple examples of how to use the library.
 
-The SDK supports Android 21 (lollipop) and above. Android Studio 4.0 or above is required for [Java 8 library desugaring](https://developer.android.com/studio/preview/features#j8-desugar).
-## Add the FHIR Engine Library
+This guide is intended for developers who are familiar with basic Android development with Kotlin, and proficient in working with [FHIR](http://hl7.org/fhir/) concepts and resources.
 
-Once you have set up your project in Android Studio, you can add the FHIR Engine Library to your app by adding the following dependency in your app's `build.gradle` file.
+## Dependencies
+
+The Structured Data Capture Library is available through [Google's Maven repository](https://maven.google.com/web/index.html), which should be already configured for Android projects created in Android Studio 3.0 and higher.
+
+Add the following dependency to your module's app-level `build.gradle` file, typically `app/build.gradle`:
 
 ```kotlin
 dependencies {
@@ -22,34 +24,43 @@ dependencies {
 }
 ```
 
-### Set up package options
-
-Next, add the following block to the app-level build script:
+In the same file, add the following APK packaging options:
 
 ```kotlin
 android {
+  // ...
   packagingOptions {
-    pickFirst("META-INF/ASL-2.0.txt")
-    pickFirst("META-INF/LGPL-3.0.txt")
+    resources.excludes.addAll(listOf("META-INF/ASL-2.0.txt", "META-INF/LGPL-3.0.txt"))
   }
 }
 ```
 
-Once this is done and you have synchronized your Gradle project, you are ready to create a FHIR Engine object.
+The minimum API level supported is 21. The library also requires [Android Gradle Plugin](https://developer.android.com/studio/releases/gradle-plugin)
+version 4.0.0 or later for [Java 8+ API desugaring support](https://developer.android.com/studio/write/java8-support#library-desugaring).
 
-### Create a FHIR Engine
+### Initialize and get a FHIR Engine
 
-To obtain a reference to the FhirEngine we suggest to do the initialization of the Engine once in the Application class’s onCreate()
+To use a FHIR Engine instance, first call `FhirEngineProvider.init()` with a `FhirEngineConfiguration`. This must be done only once; we recommend doing this in the `onCreate()` function of your `Application` class.
 
 ```kotlin
-FhirEngineProvider.init(
- FhirEngineConfiguration(
-   enableEncryptionIfSupported = true,
-   DatabaseErrorStrategy.RECREATE_AT_OPEN
- )
-)
+class MyApplication : Application() {
+  override fun onCreate() {
+    super.onCreate()
 
+    FhirEngineProvider.init(
+      FhirEngineConfiguration(
+        enableEncryptionIfSupported = true,
+        RECREATE_AT_OPEN
+      )
+    )
+  }
+}
+```
+
+When you need to use a `FhirEngine`, make sure to call the method `FhirEngineProvider.getInstance(Context)`:
+
+```
 val fhirEngine = FhirEngineProvider.getInstance(this)
 ```
 
-See  [FhirApplication.kt](https://github.com/google/android-fhir/blob/master/demo/src/main/java/com/google/android/fhir/demo/FhirApplication.kt) in the demo app for more details.
+See [FhirApplication](https://github.com/google/android-fhir/blob/master/demo/src/main/java/com/google/android/fhir/demo/FhirApplication.kt) in the demo app for a sample implementation.
