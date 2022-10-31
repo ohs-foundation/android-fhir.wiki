@@ -1,13 +1,3 @@
-## Things to know before starting
-
-* **Generation of UUIDs:** As of the beta release, when creating new FHIR Resources, if you do not specify an id for the Resource, the FHIREngine will generate a UUID and return this
-
-* **Use of http PUT/PATCH for Sync:** The sync operation is designed to use http PUT for creation of Resources and http PATCH for updates
-
-* **Configure FHIR Server:** Please ensure that the FHIR server is configured to support PUT - see [https://www.hl7.org/fhir/http.html#upsert](https://www.hl7.org/fhir/http.html#upsert)
-
-## Getting started
-
 This page describes how to configure an Android Studio project to use the FHIR Engine Library, and simple examples of how to use the library.
 
 This guide is intended for developers who are familiar with basic Android development with Kotlin, and proficient in working with [FHIR](http://hl7.org/fhir/) concepts and resources.
