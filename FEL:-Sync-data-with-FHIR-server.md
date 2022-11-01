@@ -2,6 +2,10 @@ There are two ways to synchronize with a FHIR server, you can use **one-time syn
 
 ## Initial setup
 
+### Server requirements
+
+Sync uses http `PUT` to create resources and `PATCH` to update. The FHIR server you are syncing with must support the [optional capability to allow clients to `PUT` resources to locations that don't yet exist](https://www.hl7.org/fhir/http.html#upsert).
+
 ### Add necessary prerequisites
 
 Add work-runtime-ktx as a dependency to your module's app-level build.gradle file, typically app/build.gradle:
@@ -81,45 +85,63 @@ class FhirPeriodicSyncWorker(appContext: Context, workerParams: WorkerParameters
 See [FhirPeriodicSyncWorker](https://github.com/google/android-fhir/blob/master/demo/src/main/java/com/google/android/fhir/demo/data/FhirPeriodicSyncWorker.kt) from the demo app for an example implementation.
 
 
-## To sync with the server one time:
+## Sync once
 
-1. Using FhirSyncWorker:
-```
+### Using FhirSyncWorker
+
+```kotlin
 Sync.oneTimeSync<FhirPeriodicSyncWorker>(applicationContext)
 ```
 
-2. Using a suspend function with shared flow:
-```
-CoroutineScope.launch {
+### Using a suspend function
 
- val  subscribeTo = MutableSharedFlow<State>()
- val job = launch { subscribeTo.collect { /**Handle State Here*/ } }
- val syncResult = Sync.basicSyncJob(getApplication()).run(fhirEngine, downloadManager, subscribeTo )
- job.cancel()
+```kotlin
+CoroutineScope.launch {
+  val result = Sync.oneTimeSync(applicationContext,
+                                fhirEngine,
+                                DownloadWorkManagerImpl(),
+                                resolver = AcceptRemoteConflictResolver )
 }
 ```
 
-3. Using a suspend function:
-```
+### Using a suspend function with shared flow
+
+```kotlin
 CoroutineScope.launch {
- val result = Sync.oneTimeSync(applicationContext,fhirEngine,  downloadManager )
+  val results = mutableListOf<State>()
+
+  val flow = MutableSharedFlow<State>()
+  val syncJob = Sync.basicSyncJob(applicationContext)
+  val job = launch { flow.collect { /* Handle state here */ results.add(it) } }
+
+  syncJob.run(
+    fhirEngine,
+    DownloadWorkManagerImpl(),
+    AcceptRemoteConflictResolver,
+    flow
+  )
+
+  job.cancel()
 }
 ```
 
-## Sync changes with Server periodically: 
+## Sync periodically
 
-1. Using FhirSyncWorker 
-```
+### Using FhirSyncWorker 
+
+```kotlin
 Sync.periodicSync<FhirPeriodicSyncWorker>(applicationContext, PeriodicSyncConfiguration(
- syncConstraints = Constraints.Builder().build(),
- repeat = RepeatInterval(interval = 15, timeUnit = TimeUnit.MINUTES)
+  syncConstraints = Constraints.Builder().build(),
+  repeat = RepeatInterval(interval = 15, timeUnit = TimeUnit.MINUTES)
 )
 ```
 
-2. Using FhirSyncWorker and collecting state as well
-```
+### Using FhirSyncWorker and collecting state as well
+
+```kotlin
 CoroutineScope.launch {
-Sync.basicSyncJob(applicationContext).poll(
+val job = Sync.basicSyncJob(applicationContext)
+job.poll(
    PeriodicSyncConfiguration(
      syncConstraints = Constraints.Builder().build(),
      repeat = RepeatInterval(interval = 15, timeUnit = TimeUnit.MINUTES)
