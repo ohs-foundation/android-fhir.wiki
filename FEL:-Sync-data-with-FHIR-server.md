@@ -87,6 +87,8 @@ See [FhirPeriodicSyncWorker](https://github.com/google/android-fhir/blob/master/
 
 ## Sync once
 
+Following are various strategies for syncing with a remote server once. You may wish to do so to trigger an initial sync on application launch, or for user-initiated syncs.
+
 ### Using FhirSyncWorker
 
 ```kotlin
@@ -126,6 +128,8 @@ CoroutineScope.launch {
 ```
 
 ## Sync periodically
+
+Following are various strategies for continuously syncing with a remote server.
 
 ### Using FhirSyncWorker 
 
