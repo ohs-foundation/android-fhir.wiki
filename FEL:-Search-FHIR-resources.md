@@ -106,7 +106,7 @@ val patient1 = Patient().apply{
 }
 
 val related1 = RelatedPerson().apply {
-  patient.reference = "Patient/1234567"
+  patient.reference = "${patient1.fhirType()}/${patient1.logicalId}"
   addName(
     HumanName().apply {
       addGiven("Ariel")
