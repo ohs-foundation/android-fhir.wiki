@@ -24,7 +24,7 @@ dependencies {
 }
 ```
 
-The minimum API level supported is 21. The library also requires
+The minimum API level supported is 24. The library also requires
 [Android Gradle Plugin](https://developer.android.com/studio/releases/gradle-plugin)
 version 4.0.0 or later for
 [Java 8+ API desugaring support](https://developer.android.com/studio/write/java8-support#library-desugaring).
