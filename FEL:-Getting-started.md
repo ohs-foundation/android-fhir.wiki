@@ -4,7 +4,7 @@ This guide is intended for developers who are familiar with basic Android develo
 
 ## Dependencies
 
-The Structured Data Capture Library is available through [Google's Maven repository](https://maven.google.com/web/index.html), which should be already configured for Android projects created in Android Studio 3.0 and higher.
+The FHIR Engine Library is available through [Google's Maven repository](https://maven.google.com/web/index.html), which should be already configured for Android projects created in Android Studio 3.0 and higher.
 
 Add the following dependency to your module's app-level `build.gradle` file, typically `app/build.gradle`:
 
