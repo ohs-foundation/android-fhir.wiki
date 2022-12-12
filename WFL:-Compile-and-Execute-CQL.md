@@ -61,7 +61,7 @@ val patientStr =
  }
  """
 
-val planDefinitionStr =
+val immunizationStr =
  """
    {
    "resourceType": "Immunization",
@@ -95,8 +95,8 @@ Add the data objects to the Engine:
 val jsonParser = MyApplication.fhirContext(this).newJsonParser()
 
 MyApplication.fhirEngine(this).apply {
- create(jsonParser.parseResource(planDefinitionStr) as PlanDefinition)
  create(jsonParser.parseResource(patientStr) as Patient)
+ create(jsonParser.parseResource(immunizationStr) as Immunization)
 }
 ```
 Add the library to the Fhir Operator
