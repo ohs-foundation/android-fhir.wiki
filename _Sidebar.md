@@ -21,11 +21,12 @@
   *  Reference
       * [FHIR specification support](https://github.com/google/android-fhir/wiki/SDCL%3A-FHIR-specification-support)
 * [Workflow Library](https://github.com/google/android-fhir/wiki/Workflow-Library)
-  * [Getting Started](https://github.com/google/android-fhir/wiki/WFL%3A-Getting-Started) 
-  * [Generate a Care Plan](https://github.com/google/android-fhir/wiki/WFL%3A-Generate-A-Care-Plan)
-  * [Evaluate a Measure](https://github.com/google/android-fhir/wiki/WFL%3A-Evaluate-a-Measure) 
-  * [Evaluate a Library](https://github.com/google/android-fhir/wiki/WFL%3A-Evaluate-a-Library)
-  * [Compile CQL](https://github.com/google/android-fhir/wiki/WFL:-Compile-and-Execute-CQL) 
+  * [Getting Started](https://github.com/google/android-fhir/wiki/WFL%3A-Getting-Started)
+  * Guides 
+    * [Generate a Care Plan](https://github.com/google/android-fhir/wiki/WFL%3A-Generate-A-Care-Plan)
+    * [Evaluate a Measure](https://github.com/google/android-fhir/wiki/WFL%3A-Evaluate-a-Measure) 
+    * [Evaluate a Library](https://github.com/google/android-fhir/wiki/WFL%3A-Evaluate-a-Library)
+    * [Compile CQL](https://github.com/google/android-fhir/wiki/WFL:-Compile-and-Execute-CQL) 
 * References
   * [Extensions](https://github.com/google/android-fhir/wiki/Extensions)
 * SDK Development
