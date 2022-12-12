@@ -106,7 +106,7 @@ MyApplication.fhirOperator(this).loadLib(library)
 And call `FhirOperator.evaluateLibrary` with the library URL, the Patient ID and a set of functions to evaluate. 
 ```kotlin
 val results = FhirApplication.fhirOperator(requireContext()).evaluateLibrary(
-   "[http://localhost/Library/DDCCPass|1.0.0](http://localhost/Library/$libName%7C$libVersion)",
+   "http://localhost/Library/DDCCPass|1.0.0",
    "d4d35004-24f8-40e4-8084-1ad75924514f",
    setOf("Completed Immunization")) as Parameters
 
