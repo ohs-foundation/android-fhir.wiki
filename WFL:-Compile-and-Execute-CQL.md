@@ -31,7 +31,7 @@ val library = Library().apply {
  version = "1.0.0"
  status = Enumerations.PublicationStatus.ACTIVE
  experimental = true
- url = "[http://localhost/Library/DDCCPass|1.0.0](http://localhost/Library/$libName%7C$libVersion)"
+ url = "http://localhost/Library/DDCCPass|1.0.0"
  addContent(
    Attachment().apply {
      contentType = "text/cql"
