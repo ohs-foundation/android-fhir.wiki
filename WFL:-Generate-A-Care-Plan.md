@@ -14,11 +14,11 @@ val planDefinitionStr =
 
 val patientStr =
  """
- {
-   "resourceType": "Patient",
-   "id": "Test-Patient"
-   ...
- }
+   {
+     "resourceType": "Patient",
+     "id": "Test-Patient"
+     ...
+   }
  """
 ```
 
@@ -77,7 +77,7 @@ val activityDefinitionStr =
 
 val patientStr =
  """
- {
+   {
         "resourceType": "Patient",
         "id": "Patient-Example",
         "active": true,
@@ -91,8 +91,8 @@ val patientStr =
         ],
         "gender": "female",
         "birthDate": "1999-01-14"
-   ...
- }
+        ...
+   }
  """
 ```
 
