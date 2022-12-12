@@ -81,7 +81,7 @@ Don't forget to add the custom MyApplication to the AndroidManifest.xml
 ## Use FhirOperator APIs
 
 **1. Evaluate Individual Subject Matters:**
-```
+```kotlin
 fhirOperator.evaluateMeasure(
  url = "http://fhir.org/guides/who/anc-cds/Measure/ANCIND01",
  start = "2020-01-01",
@@ -94,7 +94,7 @@ fhirOperator.evaluateMeasure(
 ```
 
 **2. Evaluate Population Matters:**
-```
+```kotlin
 val measureReport : MeasureReport =
  fhirOperator.evaluateMeasure(
    url = "http://fhir.org/guides/who/anc-cds/Measure/ANCIND01",
@@ -108,7 +108,7 @@ val measureReport : MeasureReport =
 ```
 **3. Generate Care Plan for a Patient:**
 
-```
+```kotlin
 val plan: CarePlan = fhirOperator.generateCarePlan(
  planDefinitionId = "plandefinition-RuleFilters-1.0.0",
  patientId = "Reportable",
