@@ -21,6 +21,7 @@
   *  Reference
       * [FHIR specification support](https://github.com/google/android-fhir/wiki/SDCL%3A-FHIR-specification-support)
 * [Workflow Library](https://github.com/google/android-fhir/wiki/Workflow-Library)
+  * [Generate a Care Plan](https://github.com/google/android-fhir/wiki/WFL:-Generate-A-Care-Plan)
 * References
   * [Extensions](https://github.com/google/android-fhir/wiki/Extensions)
 * SDK Development
