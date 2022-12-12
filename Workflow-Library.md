@@ -12,6 +12,14 @@ The workflow library is dependent on the [Engine library](https://github.com/goo
 
 Future features of the library will provide support for Tasking and other Workflow related requirements
 
+## Next Steps: 
+* [Getting Started](https://github.com/google/android-fhir/wiki/WFL%3A-Getting-Started)
+* Guides 
+  * [Generate a Care Plan](https://github.com/google/android-fhir/wiki/WFL%3A-Generate-A-Care-Plan)
+  * [Evaluate a Measure](https://github.com/google/android-fhir/wiki/WFL%3A-Evaluate-a-Measure) 
+  * [Evaluate a Library](https://github.com/google/android-fhir/wiki/WFL%3A-Evaluate-a-Library)
+  * [Compile CQL](https://github.com/google/android-fhir/wiki/WFL:-Compile-and-Execute-CQL) 
+
 # Data safety
 This library does not collect or share any personal or sensitive [user data](https://developer.android.com/guide/topics/data/collect-share) with any third party libraries or SDKs.
 
