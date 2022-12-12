@@ -7,7 +7,7 @@ This Measure example calculates the proportion of the numerator over a denominat
 With a measure: 
 
 ```kotlin
-val libraryStr =
+val measureStr =
  """
 {
   "resourceType": "Measure",
