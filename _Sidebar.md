@@ -23,6 +23,7 @@
 * [Workflow Library](https://github.com/google/android-fhir/wiki/Workflow-Library)
   * [Getting Started](https://github.com/google/android-fhir/wiki/WFL%3A-Getting-Started) 
   * [Generate a Care Plan](https://github.com/google/android-fhir/wiki/WFL%3A-Generate-A-Care-Plan)
+  * [Evaluate a Measure](https://github.com/google/android-fhir/wiki/WFL%3A-Evaluate-a-Measure) 
 * References
   * [Extensions](https://github.com/google/android-fhir/wiki/Extensions)
 * SDK Development
