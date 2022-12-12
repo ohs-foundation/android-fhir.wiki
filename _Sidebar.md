@@ -24,6 +24,7 @@
   * [Getting Started](https://github.com/google/android-fhir/wiki/WFL%3A-Getting-Started) 
   * [Generate a Care Plan](https://github.com/google/android-fhir/wiki/WFL%3A-Generate-A-Care-Plan)
   * [Evaluate a Measure](https://github.com/google/android-fhir/wiki/WFL%3A-Evaluate-a-Measure) 
+  * [Evaluate a Library](https://github.com/google/android-fhir/wiki/WFL%3A-Evaluate-a-Library)
 * References
   * [Extensions](https://github.com/google/android-fhir/wiki/Extensions)
 * SDK Development
