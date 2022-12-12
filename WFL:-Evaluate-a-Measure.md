@@ -10,51 +10,67 @@ With a measure:
 val libraryStr =
  """
 {
-"resourceType": "Measure",
-"id": "Under18Measure",
-"url": "http://localhost/Measure/Under18Measure",
-"title": "Measure for Patients Under18",
-"status": "draft",
-"library": [ "http://localhost/Library/PatientsUnder18|1.0.0" ],
-"scoring": {
- "coding": [ {
-   "code": "proportion"
- } ]
-},
-"group": [ {
- "id": "Main",
- "population": [ {
-   "code": {
-     "coding": [ {
-       "code": "initial-population"
-     } ]
-   },
-   "criteria": {
-     "language": "text/cql",
-     "expression": "Initial Population"
-   }
- }, {
-   "code": {
-     "coding": [ {
-       "code": "denominator"
-     } ]
-   },
-   "criteria": {
-     "language": "text/cql",
-     "expression": "Denominator"
-   }
- }, {
-   "code": {
-     "coding": [ {
-       "code": "numerator"
-     } ]
-   },
-   "criteria": {
-     "language": "text/cql",
-     "expression": "Numerator"
-   }
- } ]
-} ]
+  "resourceType": "Measure",
+  "id": "Under18Measure",
+  "url": "http://localhost/Measure/Under18Measure",
+  "title": "Measure for Patients Under18",
+  "status": "draft",
+  "library": [
+    "http://localhost/Library/PatientsUnder18|1.0.0"
+  ],
+  "scoring": {
+    "coding": [
+      {
+        "code": "proportion"
+      }
+    ]
+  },
+  "group": [
+    {
+      "id": "Main",
+      "population": [
+        {
+          "code": {
+            "coding": [
+              {
+                "code": "initial-population"
+              }
+            ]
+          },
+          "criteria": {
+            "language": "text/cql",
+            "expression": "Initial Population"
+          }
+        },
+        {
+          "code": {
+            "coding": [
+              {
+                "code": "denominator"
+              }
+            ]
+          },
+          "criteria": {
+            "language": "text/cql",
+            "expression": "Denominator"
+          }
+        },
+        {
+          "code": {
+            "coding": [
+              {
+                "code": "numerator"
+              }
+            ]
+          },
+          "criteria": {
+            "language": "text/cql",
+            "expression": "Numerator"
+          }
+        }
+      ]
+    }
+  ]
 }
 """.trimIndent()
 ```
@@ -62,19 +78,21 @@ And the respective Fhir Library with a base-64 encoded CQL code:
 ```kotlin
 val libraryStr =
  """
-   {
-"resourceType": "Library",
-"id": "PatientsUnder18-1.0.0",
-"url": "http://localhost/Library/PatientsUnder18|1.0.0",
-"version": "1.0.0",
-"name": "PatientsUnder18",
-"status": "active",
-"experimental": true,
-"content": [ {
- "contentType": "text/cql",
- "data": "bGlicmFyeSBQYXRpZW50c1VuZGVyMTggdmVyc2lvbiAnMS4wLjAnCgp1c2luZyBGSElSIHZlcnNpb24gJzQuMC4xJwoKaW5jbHVkZSAiRkhJUkhlbHBlcnMiIHZlcnNpb24gJzQuMC4xJyBjYWxsZWQgRkhJUkhlbHBlcnMKCmNvbnRleHQgUGF0aWVudAoKZGVmaW5lICJJbml0aWFsIFBvcHVsYXRpb24iOiBbUGF0aWVudF0gUApkZWZpbmUgIk51bWVyYXRvciI6ICJJbml0aWFsIFBvcHVsYXRpb24iIFAgd2hlcmUgQ2FsY3VsYXRlQWdlSW5ZZWFycyhQLmJpcnRoRGF0ZSkgPCAxOApkZWZpbmUgIkRlbm9taW5hdG9yIjogIkluaXRpYWwgUG9wdWxhdGlvbiIK"
-} ]
-   }
+{
+  "resourceType": "Library",
+  "id": "PatientsUnder18-1.0.0",
+  "url": "http://localhost/Library/PatientsUnder18|1.0.0",
+  "version": "1.0.0",
+  "name": "PatientsUnder18",
+  "status": "active",
+  "experimental": true,
+  "content": [
+    {
+      "contentType": "text/cql",
+      "data": "bGlicmFyeSBQYXRpZW50c1VuZGVyMTggdmVyc2lvbiAnMS4wLjAnCgp1c2luZyBGSElSIHZlcnNpb24gJzQuMC4xJwoKaW5jbHVkZSAiRkhJUkhlbHBlcnMiIHZlcnNpb24gJzQuMC4xJyBjYWxsZWQgRkhJUkhlbHBlcnMKCmNvbnRleHQgUGF0aWVudAoKZGVmaW5lICJJbml0aWFsIFBvcHVsYXRpb24iOiBbUGF0aWVudF0gUApkZWZpbmUgIk51bWVyYXRvciI6ICJJbml0aWFsIFBvcHVsYXRpb24iIFAgd2hlcmUgQ2FsY3VsYXRlQWdlSW5ZZWFycyhQLmJpcnRoRGF0ZSkgPCAxOApkZWZpbmUgIkRlbm9taW5hdG9yIjogIkluaXRpYWwgUG9wdWxhdGlvbiIK"
+    }
+  ]
+}
  """.trimIndent()
 ```
 Add the Measure to the Engine: 
