@@ -241,10 +241,10 @@ Search for any condition with a code "123" in the code system "http://example.or
 
 ```kotlin
 fhirEngine.search<Condition> {
-      filter(Condition.CODE, {
-        value = of(CodeableConcept(Coding("http://example.org/codes", "123", "")))
-      })
-    }
+  filter(Condition.CODE, {
+    value = of(CodeableConcept(Coding("http://example.org/codes", "123", "")))
+  })
+}
 ```
 
 #### Reference
