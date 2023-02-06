@@ -37,20 +37,6 @@ To make developing/testing these type of updates more efficient, it is recommend
 
 Remember to update the `Versions.androidFhirCommon` variable with the correct/new version of the published artifact in the `Dependencies.kt` file
 
-## Branch Naming
-
-Create a new branch using the following naming convention:
-
-```
-intials/feature-name
-```
-
-For example:
-
-```
-jt/magic-button
-```
-
 # Testing
 
 ## Unit Tests
