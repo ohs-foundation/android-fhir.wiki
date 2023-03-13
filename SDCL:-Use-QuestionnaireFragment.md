@@ -21,20 +21,14 @@ following example:
 
 Next, define the content of the FHIR Questionnaire to render. The Questionnaire
 must be JSON-encoded and can be provided as a `String` or a `URI` to a JSON
-file. These arguments are put in a `Bundle` used when adding a
+file. These values are provided in `QuestionnaireFragment.Builder` used to create a
 `QuestionnaireFragment`.
 
-The following example reads an file in the `assets/` directory to a `String` and
-creates an appropriate arguments bundle:
+The following example reads a file in the `assets/` directory to a `String` which will be passed to the `QuestionnaireFragment`.
 
 ```kotlin
-val questionnaireJsonString =
-    application.assets.open("questionnaire.json")
-        .bufferedReader().use { it.readText() }
-
-val arguments = bundleOf(
-    QuestionnaireFragment.EXTRA_QUESTIONNAIRE_JSON_STRING to questionnaireJsonString
-)
+val questionnaire: String =
+    application.assets.open("questionnaire.json").bufferedReader().use { it.readText() }
 ```
 
 Providing a `String` is only suitable for Questionnaires that are a few KBs in
@@ -42,44 +36,40 @@ size, or
 [you may get a TransactionTooLargeException exception](https://developer.android.com/guide/components/activities/parcelables-and-bundles#sdba).
 For larger FHIR Questionnaires, use the URI-based option below.
 
-Alternatively, you may set a `URI` pointing to a JSON file containing the
+Alternatively, you may use a `URI` pointing to a JSON file containing the
 questionnaire. The example below creates a `URI` for a questionnaire file stored
-as a raw resource and creates an appropriate arguments bundle:
+as a raw resource.
 
 ```kotlin
-val questionnaireUri =
-    Uri.parse(
-        "android.resource://" + this.packageName + "/" + R.raw.questionnaire
-    )
-
-val questionnaireParams = bundleOf(
-    QuestionnaireFragment.EXTRA_QUESTIONNAIRE_JSON_URI to questionnaireUri
-)
+val questionnaire: Uri =
+ Uri.parse("android.resource://" + this.packageName + "/" + R.raw.questionnaire)
 ```
 
 How you get or create a `URI` for your questionnaire will depend on your data
-source. You cannot get a `URI` for a file in the `assets/` directory, however
+source. You cannot get a `URI` for a file in the `assets/` directory. However,
 you can use the following code to create a temporary copy and get a `URI` for
 it.
 
 ```kotlin
-/** Returns a [Uri] pointing to a temporary file containing the content of the asset file with [filename]. */
+/**
+* Returns a [Uri] pointing to a temporary file containing the content of the asset file with
+* [filename].
+*/
 private suspend fun createUri(filename: String) =
-  withContext(backgroundContext) {
-    val application = getApplication<Application>()
-    val outputFile = File(application.externalCacheDir, filename)
-    application.assets.open(filename).use { inputStream ->
-      outputFile.outputStream().use { outputStream -> IOUtils.copy(inputStream, outputStream) }
-    }
-    Uri.fromFile(outputFile)
-  }
+ withContext(backgroundContext) {
+   val application = getApplication<Application>()
+   val outputFile = File(application.externalCacheDir, filename)
+   application.assets.open(filename).use { inputStream ->
+     outputFile.outputStream().use { outputStream -> IOUtils.copy(inputStream, outputStream) }
+   }
+   Uri.fromFile(outputFile)
+ }
 ```
 
-Provide one of `EXTRA_QUESTIONNAIRE_JSON_STRING` or
-`EXTRA_QUESTIONNAIRE_JSON_URI` in the arguments for `QuestionnaireFragment`. If
-neither is provided, the system throws an `IllegalStateException` exception. If
-both are provided, `EXTRA_QUESTIONNAIRE_JSON_URI` takes precedence and
-`EXTRA_QUESTIONNAIRE_JSON_STRING` is ignored.
+Use `QuestionnaireFragment.Builder` to create the `QuestionnaireFragment`. You must call one of `setQuestionnaire(questionnaireJson: String)` or
+`setQuestionnaire(questionnaireUri: Uri)` in  `QuestionnaireFragment.Builder`. If neither is provided, the system throws an `IllegalStateException` exception. If
+both are provided, `setQuestionnaire(questionnaireUri: Uri)` takes precedence and
+`setQuestionnaire(questionnaireJson: String)` is ignored.
 
 In a real application, the FHIR Questionnaire JSON can be loaded from a file
 (like in the examples above), a database, the network, or even hardcoded,
@@ -93,10 +83,14 @@ to programmatically set the fragment to the FragmentContainerView.
 
 ```kotlin
 if (savedInstanceState == null) {
-    supportFragmentManager.commit {
-        setReorderingAllowed(true)
-        add<QuestionnaireFragment>(R.id.fragment_container_view, args = bundle)
-    }
+ supportFragmentManager.commit {
+   setReorderingAllowed(true)
+   add(
+     R.id.fragment_container_view,
+     QuestionnaireFragment.builder().setQuestionnaire(questionnaire).build(),
+     QUESTIONNAIRE_FRAGMENT_TAG
+   )
+ }
 }
 ```
 
@@ -114,7 +108,7 @@ questionnaire fragment and then call `getQuestionnaireResponse()`.
 
 ```kotlin
 val fragment: QuestionnaireFragment =
-    supportFragmentManager.findFragmentById(R.id.fragment_container_view) as QuestionnaireFragment
+ supportFragmentManager.findFragmentById(R.id.fragment_container_view) as QuestionnaireFragment
 val questionnaireResponse = fragment.getQuestionnaireResponse()
 ```
 
@@ -131,14 +125,13 @@ provides a relatively convenient interface to work with the data:
 ```kotlin
 // Get the first answer for the first item
 val questionnaireResponseFirstAnswer =
-    questionnaireResponse.item[0].answer[0].value.asStringValue()
+ questionnaireResponse.item[0].answer[0].value.asStringValue()
 
 // Convert the whole response to a JSON string and send to log
 val jsonParser = FhirContext.forCached(FhirVersionEnum.R4).newJsonParser()
 val questionnaireResponseString = jsonParser.encodeResourceToString(questionnaireResponse)
-Log.d(
-    "response", questionnaireResponseString
-)
+Log.d( "response", questionnaireResponseString)
+
 ```
 
 Learn more about
@@ -161,25 +154,25 @@ include a questionnaire response in your arguments bundle for your
 `QuestionnaireFragment`.
 
 ```kotlin
-val arguments = bundleOf(
-    QuestionnaireFragment.EXTRA_QUESTIONNAIRE_JSON_STRING to questionnaireJsonString
-    QuestionnaireFragment.EXTRA_QUESTIONNAIRE_RESPONSE_JSON_STRING to questionnaireResponseJsonString
-)
+val questionnaireFragment =
+ QuestionnaireFragment.builder()
+   .setQuestionnaire(questionnaire)
+   .setQuestionnaireResponse(questionnaireResponse)
+   .build()
 ```
 
 This may be useful if, for example, you allow a user to edit a form they have
 previously submitted, or to pre-fill certain fields where you already know the
 value based on another source.
 
-Provide one of `EXTRA_QUESTIONNAIRE_RESPONSE_JSON_STRING` or
-`EXTRA_QUESTIONNAIRE_RESPONSE_JSON_URI` in the arguments for
-QuestionnaireFragment. If both are provided,
-`EXTRA_QUESTIONNAIRE_RESPONSE_JSON_URI` takes precedence and
-`EXTRA_QUESTIONNAIRE_RESPONSE_JSON_STRING` is ignored.
+Provide one of `setQuestionnaire(questionnaireJson: String)` or
+`setQuestionnaire(questionnaireUri: Uri)` in the QuestionnaireFragment.Builder.
+ If both are provided, `setQuestionnaire(questionnaireUri: Uri)` takes precedence and
+`setQuestionnaire(questionnaireJson: String)` is ignored.
 
 Similar to questionnaires, do not pass questionnaire responses over a few KBs in
-size as a `String`, but instead provide a `URI` using
-`EXTRA_QUESTIONNAIRE_RESPONSE_JSON_URI`.
+size as a `String` in `setQuestionnaireResponse(questionnaireResponseJson: String)`,
+ but instead provide a `URI` using `setQuestionnaireResponse(questionnaireResponseUri: Uri)`.
 
 ## Further reading
 
