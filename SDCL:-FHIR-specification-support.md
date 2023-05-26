@@ -35,25 +35,25 @@ The following table summarizes the library's support for the key fields in the [
 
 The following table summarizes the library's support for [questionnaire item types](https://www.hl7.org/fhir/codesystem-item-type.html).
 
-|Item type          | Support | Notes                           |
-|:------------------|:--------|:--------------------------------|
-| Group             | Yes     |                                 |
-| Display           | Yes     |                                 |
-| Question          | Yes     | See sub-types below             |
-| Boolean           | Yes     |                                 |
-| Decimal           | Yes     |                                 |
-| Integer           | Yes     |                                 |
-| Date              | Yes     |                                 |
-| Date time         | Yes     |                                 |
-| Time              | No      |                                 |
-| String            | Yes     | Rendered as single-line text box|
-| Text              | Yes     | Rendered as multi-line text box |
-| Url               | No      |                                 |
+|Item type          | Support | Notes                                                        |
+|:------------------|:--------|:-------------------------------------------------------------|
+| Group             | Yes     |                                                              |
+| Display           | Yes     |                                                              |
+| Question          | Yes     | See sub-types below                                          |
+| Boolean           | Yes     |                                                              |
+| Decimal           | Yes     |                                                              |
+| Integer           | Yes     |                                                              |
+| Date              | Yes     |                                                              |
+| Date time         | Yes     |                                                              |
+| Time              | No      |                                                              |
+| String            | Yes     | Rendered as single-line text box                             |
+| Text              | Yes     | Rendered as multi-line text box                              |
+| Url               | No      |                                                              |
 | Choice            | Yes     | Can be single or multi-selection depending on use of repeats |
-| ~~Open Choice~~   | ~~Yes~~ | Deprecated in R5.               |
-| Attachment        | Yes     |                                |
-| Reference         | No      |                                 |  
-| Quantity          | Yes     |                                 |
+| ~~Open Choice~~   | ~~Yes~~ | Deprecated in R5. Use answerConstraint instead.              |
+| Attachment        | Yes     |                                                              |
+| Reference         | No      |                                                              |  
+| Quantity          | Yes     |                                                              |
 
 ## Structured Data Capture Specification
 
