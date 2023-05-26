@@ -37,14 +37,14 @@ The following table summarizes the library's support for [questionnaire item typ
 
 |Item type          | Support | Example                                                                                                     | Notes                                                        |
 |:------------------|:-------:|:------------------------------------------------------------------------------------------------------------|:-------------------------------------------------------------|
-| Group             | ✅      |                                                                                                                    |                                                              |
+| Group             | ✅      | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/layout_paginated.json) |                                                              |
 | Display           | ✅      |                                                                                                                    |                                                              |
 | Question          | ✅      |                                                                                                                    | See sub-types below                                          |
-| Boolean           | ✅      |                                                                                                                    |                                                              |
+| Boolean           | ✅      | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_boolean_choice.json)   |                                                              |
 | Decimal           | ✅      |                                                                                                                    |                                                              |
 | Integer           | ✅      |                                                                                                                    |                                                              |
-| Date              | ✅      |                                                                                                                    |                                                              |
-| Date time         | ✅      |                                                                                                                    |                                                              |
+| Date              | ✅      | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_date_picker.json)      |                                                              |
+| Date time         | ✅      | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_date_time_picker.json) |                                                              |
 | Time              | ⛔️      |                                                                                                                    |                                                              |
 | String            | ✅      |                                                                                                                    | Rendered as single-line text box                             |
 | Text              | ✅      |                                                                                                                    | Rendered as multi-line text box                              |
@@ -89,9 +89,9 @@ The [`itemControl`](https://build.fhir.org/ig/HL7/fhir-extensions/ValueSet-quest
 
 | Item control  | Compatible item type | Example | Notes                                         |
 |:--------------|:---------------------|:--------|:----------------------------------------------|
-| Page          | Group                |         |                                               |
+| Page          | Group                | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/layout_paginated.json)              |                                               |
 | Fly-over      | Display              |         |                                               |
-| Help-Button   | Display              |         |                                               |
+| Help-Button   | Display              | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_help.json)                |                                               |
 | Auto-complete	| Choice               | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_auto_complete.json)       | Filter-forward based on inlined answerOptions |
 | Drop down	| Choice               | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_dropdown.json)            | Default for 4 or more answer options          |
 | Check-box	| Choice               | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_multi_select_choice.json) | Default for repeat answers                    |
