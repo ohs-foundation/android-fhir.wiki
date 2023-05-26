@@ -24,7 +24,7 @@ The following table summarizes the library's support for the key fields in the [
 | required          | ✅      |                                 |
 | repeats           | ✅      |                                 |
 | readOnly          | ✅      |                                 |
-| maxLength         | ✅      |                                 |
+| maxLength         | ✅      | For text only                   |
 | answerConstraint  | ⛔️      |                                 |
 | answerValueSet    | ✅      |                                 |
 | answerOption      | ✅      |                                 |
@@ -106,7 +106,7 @@ The [`itemControl`](https://build.fhir.org/ig/HL7/fhir-extensions/ValueSet-quest
 | choiceColumn	     | ⛔️      |                                                                 |
 | optionPrefix       | ⛔️      |                                                                 |
 | valueset-label     | ⛔️      |                                                                 |
-| entryFormat	     | ⚠️      | See [#1850](https://github.com/google/android-fhir/issues/1850) |
+| entryFormat	     | ⚠️      | See [#1850](https://github.com/google/android-fhir/issues/1850)  |
 | shortText          | ⛔️      |                                                                 |
 
 #### Other
@@ -127,18 +127,18 @@ This section summarizes the library's support for [form behavior and calculation
 
 The library supports the following [value constraints](http://hl7.org/fhir/uv/sdc/behavior.html#value-constraints) which limit the allowed values for answers.
 
-| Value constraint   | Support | Notes                              |
-|:-------------------|:-------:|:-----------------------------------|
-| maxLength          | ✅      | See [Questionnaire item support](#questionnaire-item) |    
-| minLength	     | ✅      | Support for string inputs          |
-| regex              | ✅      |
-| minValue	     | ✅      |
-| maxValue	     | ✅      |
-| minQuantity        | ⛔️      |
-| maxQuantity        | ⛔️      |
-| maxDecimalPlaces   | ✅      |
-| mimeType	     | ⛔️      |
-| maxSize            | ⛔️      |
+| Value constraint   | Support | Notes         |
+|:-------------------|:-------:|:--------------|
+| maxLength          | ✅      | For text only |    
+| minLength	     | ✅      | For text only |
+| regex              | ✅      |               |
+| minValue	     | ✅      |               |
+| maxValue	     | ✅      |               |
+| minQuantity        | ⛔️      |               |
+| maxQuantity        | ⛔️      |               |
+| maxDecimalPlaces   | ✅      |               |
+| mimeType	     | ⛔️      |               |
+| maxSize            | ⛔️      |               |
 
 #### Choice restriction
 
@@ -194,8 +194,6 @@ The library supports the following [choice restrictions](http://hl7.org/fhir/uv/
 
 This section summarizes the library's support for [expressions](http://build.fhir.org/ig/HL7/sdc/expressions.html).
 
-For examples, see http://build.fhir.org/ig/HL7/sdc/examples.html#using-calculatedexpression-and-variable
-
 | Name                         | Support | Notes                                                       |
 | ---------------------------- | :-----: | ----------------------------------------------------------- |
 | variable                     | ✅      |                                                             |
@@ -210,4 +208,4 @@ For examples, see http://build.fhir.org/ig/HL7/sdc/examples.html#using-calculate
 | itemExtractionContext        | ⛔️      |                                                             |
 | constraint                   | ⛔️      |                                                             |
 | library                      | ⛔️      | [#1060](https://github.com/google/android-fhir/issues/1060) |
-| launchContext                | ⛔️      | [#1061](https://github.com/google/android-fhir/issues/1061) |
+| launchContext                | ✅      |                                                             |
