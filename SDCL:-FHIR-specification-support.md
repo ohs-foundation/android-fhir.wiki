@@ -35,25 +35,25 @@ The following table summarizes the library's support for the key fields in the [
 
 The following table summarizes the library's support for [questionnaire item types](https://www.hl7.org/fhir/codesystem-item-type.html).
 
-|Item type          | Support | Notes                                                        | Example |
-|:------------------|:-------:|:-------------------------------------------------------------|:--------|
-| Group             | ✅      |                                                              |         |
-| Display           | ✅      |                                                              |         |
-| Question          | ✅      | See sub-types below                                          |         |
-| Boolean           | ✅      |                                                              |         |
-| Decimal           | ✅      |                                                              |         |
-| Integer           | ✅      |                                                              |         |
-| Date              | ✅      |                                                              |         |
-| Date time         | ✅      |                                                              |         |
-| Time              | ⛔️      |                                                              |         |
-| String            | ✅      | Rendered as single-line text box                             |         |
-| Text              | ✅      | Rendered as multi-line text box                              |         |
-| Url               | ⛔️      |                                                              |         |
-| Choice            | ✅      |                                                              |         |
-| ~~Open Choice~~   | ✅      | Deprecated in R5. Use `answerConstraint` instead.            |         |
-| Attachment        | ✅      |                                                              | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_attachment.json) |
-| Reference         | ⛔️      |                                                              |         | 
-| Quantity          | ✅      |                                                              |         |
+|Item type          | Support | Example                                                                                                     | Notes                                                        |
+|:------------------|:-------:|:------------------------------------------------------------------------------------------------------------|:-------------------------------------------------------------|
+| Group             | ✅      |                                                                                                                    |                                                              |
+| Display           | ✅      |                                                                                                                    |                                                              |
+| Question          | ✅      |                                                                                                                    | See sub-types below                                          |
+| Boolean           | ✅      |                                                                                                                    |                                                              |
+| Decimal           | ✅      |                                                                                                                    |                                                              |
+| Integer           | ✅      |                                                                                                                    |                                                              |
+| Date              | ✅      |                                                                                                                    |                                                              |
+| Date time         | ✅      |                                                                                                                    |                                                              |
+| Time              | ⛔️      |                                                                                                                    |                                                              |
+| String            | ✅      |                                                                                                                    | Rendered as single-line text box                             |
+| Text              | ✅      |                                                                                                                    | Rendered as multi-line text box                              |
+| Url               | ⛔️      |                                                                                                                    |                                                              |
+| Choice            | ✅      |                                                                                                                    |                                                              |
+| ~~Open Choice~~   | ✅      |                                                                                                                    | Deprecated in R5. Use `answerConstraint` instead.            |
+| Attachment        | ✅      | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_attachment.json) |                                                              |
+| Reference         | ⛔️      |                                                                                                                    |                                                              |
+| Quantity          | ✅      |                                                                                                                    |                                                              |
 
 ## Structured Data Capture Specification
 
@@ -63,15 +63,15 @@ This section summarizes the library's support for [advanced form rendering](http
 
 #### Text appearance
 
-| Code               | Support | Notes                    | Example |
-|:-------------------|:-------:|:-------------------------|:--------|
-| rendering-style    | ⛔️      |                          |         |
-| rendering-xhtml    | ⛔️      |                          |         |
-| displayCatagory    | ⚠️       | `instructions` code only |         |
-| openLabel          | ⛔️      |                          |         |
-| hidden             | ✅      |                          |         |
-| itemMedia          | ✅      |                          | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_item_media.json) |
-| itemAnswerMedia    | ✅      |                          |         |
+| Code               | Support | Example | Notes                    |
+|:-------------------|:-------:|:--------|:-------------------------|
+| rendering-style    | ⛔️      |         |                          |
+| rendering-xhtml    | ⛔️      |         |                          |
+| displayCatagory    | ⚠️       |         | `instructions` code only |
+| openLabel          | ⛔️      |         |                          |
+| hidden             | ✅      |         |                          |
+| itemMedia          | ✅      | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_item_media.json) |                          |
+| itemAnswerMedia    | ✅      |         |                          |
 
 #### Control appearance
 
@@ -87,16 +87,16 @@ This section summarizes the library's support for [advanced form rendering](http
 
 The [`itemControl`](https://build.fhir.org/ig/HL7/fhir-extensions/ValueSet-questionnaire-item-control.html) extension allows for the selection of a specific control widget for questionnaire items. See [example usage](http://build.fhir.org/ig/HL7/sdc/examples.html#itemControl). Item controls are only compatible with certain questionnaire item types (e.g. drop down item control cannot be applied to boolean type questions). This is listed in the `Compatible item type` column in the following table. Unsupported item controls are omitted in the table below.
 
-| Item control  | Compatible item type | Notes                                         | Example |
-|:--------------|:---------------------|:----------------------------------------------|---------|
-| Page          | Group                |                                               |         |
-| Fly-over      | Display              |                                               |         |
-| Help-Button   | Display              |                                               |         |
-| Auto-complete	| Choice               | Filter-forward based on inlined answerOptions | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_auto_complete.json) |
-| Drop down	| Choice               | Default for 4 or more answer options          |         |
-| Check-box	| Choice               | Default for repeat answers                    | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_multi_select_choice.json) |
-| Radio Button	| Choice               | Default for less than 4 answer options        | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_single_choice.json) |
-| Slider        | Integer              |                                               | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_slider.json) |
+| Item control  | Compatible item type | Example | Notes                                         |
+|:--------------|:---------------------|:--------|:----------------------------------------------|
+| Page          | Group                |         |                                               |
+| Fly-over      | Display              |         |                                               |
+| Help-Button   | Display              |         |                                               |
+| Auto-complete	| Choice               | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_auto_complete.json)       | Filter-forward based on inlined answerOptions |
+| Drop down	| Choice               | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_dropdown.json)            | Default for 4 or more answer options          |
+| Check-box	| Choice               | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_multi_select_choice.json) | Default for repeat answers                    |
+| Radio Button	| Choice               | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_single_choice.json)       | Default for less than 4 answer options        |
+| Slider        | Integer              | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_slider.json)              |                                               |
 
 #### Additional display content
 
