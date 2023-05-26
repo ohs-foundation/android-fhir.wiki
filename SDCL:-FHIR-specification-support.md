@@ -165,13 +165,13 @@ The library supports the following [choice restrictions](http://hl7.org/fhir/uv/
 #### Calculations
 
 | Code                 | Support | Example | Notes                              |
-|:---------------------|:-------:|:-----------------------------------|
-| cqf-library          | ⛔️      |                                    |   
-| launchContext	       | ✅      |                                    |
-| variable             | ✅      |                                    | 
-| initialExpression    | ✅      |                                    | 
+|:---------------------|:-------:|:--------|:-----------------------------------|
+| cqf-library          | ⛔️      |         |                                    |   
+| launchContext	       | ✅      |         |                                    |
+| variable             | ✅      |         |                                    | 
+| initialExpression    | ✅      |         |                                    | 
 | calculatedExpression | ✅      | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/behavior_calculated_expression.json)                                    | 
-| cqf-calculatedValue  | ⛔️      |                                    | 
+| cqf-calculatedValue  | ⛔️      |         |                                    | 
 | cqf-expression       | ⚠️       | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/behavior_dynamic_question_text.json) | `text` only                        | 
 
 #### Other control
