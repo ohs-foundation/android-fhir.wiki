@@ -63,15 +63,15 @@ This section summarizes the library's support for [advanced form rendering](http
 
 #### Text appearance
 
-| Code               | Support | Notes             |
-|:-------------------|:--------|:------------------|
-| rendering-style    | No      |                   |
-| rendering-xhtml    | No      |                   |
-| displayCatagory    | No      |                   |
-| openLabel          | No      |                   |
-| hidden             | Yes     |                   |
+| Code               | Support | Notes                                                     |
+|:-------------------|:--------|:----------------------------------------------------------|
+| rendering-style    | No      |                                                           |
+| rendering-xhtml    | No      |                                                           |
+| displayCatagory    | Yes     | Only `instructions` code.                                 |
+| openLabel          | No      |                                                           |
+| hidden             | Yes     |                                                           |
 | itemMedia          | Yes     | [#802](https://github.com/google/android-fhir/issues/802) |
-| itemAnswerMedia    | No      |                   |
+| itemAnswerMedia    | No      |                                                           |
 
 #### Control appearance
 
