@@ -98,14 +98,14 @@ The [`itemControl`](https://build.fhir.org/codesystem-questionnaire-item-control
 
 #### Additional display content
 
-| Code               | Support | Notes                              |
-|:-------------------|:--------|:-----------------------------------|
-| supportLink        | No      |                                    |
-| choiceColumn	     | No      |                                    |
-| optionPrefix       | No      |                                    |
-| valueset-label     | No      |                                    |
-| entryFormat	     | No      |                                    |
-| shortText          | No      |                                    |
+| Code               | Support | Notes                                                           |
+|:-------------------|:--------|:----------------------------------------------------------------|
+| supportLink        | No      |                                                                 |
+| choiceColumn	     | No      |                                                                 |
+| optionPrefix       | No      |                                                                 |
+| valueset-label     | No      |                                                                 |
+| entryFormat	     | WIP     | See [#1850](https://github.com/google/android-fhir/issues/1850) |
+| shortText          | No      |                                                                 |
 
 #### Other
 
