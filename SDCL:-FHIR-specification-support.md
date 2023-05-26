@@ -36,7 +36,7 @@ The following table summarizes the library's support for the key fields in the [
 The following table summarizes the library's support for [questionnaire item types](https://www.hl7.org/fhir/codesystem-item-type.html).
 
 |Item type          | Support | Notes                                                        |
-|:------------------|:--------|:-------------------------------------------------------------|
+|:------------------|:-------:|:-------------------------------------------------------------|
 | Group             | ✅      |                                                              |
 | Display           | ✅      |                                                              |
 | Question          | ✅      | See sub-types below                                          |
@@ -64,7 +64,7 @@ This section summarizes the library's support for [advanced form rendering](http
 #### Text appearance
 
 | Code               | Support | Notes                                                     |
-|:-------------------|:--------|:----------------------------------------------------------|
+|:-------------------|:-------:|:----------------------------------------------------------|
 | rendering-style    | ⛔️      |                                                           |
 | rendering-xhtml    | ⛔️      |                                                           |
 | displayCatagory    | ✅      | `instructions` code only                                  |
@@ -101,7 +101,7 @@ The [`itemControl`](https://build.fhir.org/ig/HL7/fhir-extensions/ValueSet-quest
 #### Additional display content
 
 | Code               | Support | Notes                                                           |
-|:-------------------|:--------|:----------------------------------------------------------------|
+|:-------------------|:-------:|:----------------------------------------------------------------|
 | supportLink        | ⛔️      |                                                                 |
 | choiceColumn	     | ⛔️      |                                                                 |
 | optionPrefix       | ⛔️      |                                                                 |
@@ -112,7 +112,7 @@ The [`itemControl`](https://build.fhir.org/ig/HL7/fhir-extensions/ValueSet-quest
 #### Other
 
 | Code                     | Support | Notes                              |
-|:-------------------------|:--------|:-----------------------------------|
+|:-------------------------|:-------:|:-----------------------------------|
 | required                 | ✅      |                                    |
 | repeats	           | ✅      |                                    |
 | readOnly                 | ✅      |                                    |
@@ -128,7 +128,7 @@ This section summarizes the library's support for [form behavior and calculation
 The library supports the following [value constraints](http://hl7.org/fhir/uv/sdc/behavior.html#value-constraints) which limit the allowed values for answers.
 
 | Value constraint   | Support | Notes                              |
-|:-------------------|:--------|:-----------------------------------|
+|:-------------------|:-------:|:-----------------------------------|
 | maxLength          | ✅      | See [Questionnaire item support](#questionnaire-item) |    
 | minLength	     | ✅      | Support for string inputs          |
 | regex              | ✅      |
@@ -145,7 +145,7 @@ The library supports the following [value constraints](http://hl7.org/fhir/uv/sd
 The library supports the following [choice restrictions](http://hl7.org/fhir/uv/sdc/behavior.html#choice-restriction). Note some of these are already covered in [Questionnaire item support](#questionnaire-item-support).
 
 | Choice restriction   | Support | Notes                           |
-|:---------------------|:--------|:--------------------------------|
+|:---------------------|:-------:|:--------------------------------|
 | answerOption         | ✅      |                                 |
 | answerValueSet       | ✅      |                                 |
 | answerExpression     | ✅      |                                 |
@@ -165,7 +165,7 @@ The library supports the following [choice restrictions](http://hl7.org/fhir/uv/
 #### Calculations
 
 | Code                 | Support | Notes                              |
-|:---------------------|:--------|:-----------------------------------|
+|:---------------------|:-------:|:-----------------------------------|
 | cqf-library          | ⛔️      |                                    |   
 | launchContext	       | ⛔️      |                                    |
 | variable             | ⛔️      |                                    | 
@@ -177,7 +177,7 @@ The library supports the following [choice restrictions](http://hl7.org/fhir/uv/
 #### Other control
 
 | Code                 | Support | Notes                              |
-|:---------------------|:--------|:-----------------------------------|
+|:---------------------|:-------:|:-----------------------------------|
 | entryMode            | ⛔️      |                                    |   
 | intial               | ✅      |                                    |
 | enableWhen           | ✅      |                                    |
@@ -197,7 +197,7 @@ This is the current set of identified expressions that we aim to support via **F
 For examples, see http://build.fhir.org/ig/HL7/sdc/examples.html#using-calculatedexpression-and-variable
 
 | Name                 | Reference                                                                                        | Support | Notes                                                       |
-| -------------------- | ------------------------------------------------------------------------------------------------ | ------- | ----------------------------------------------------------- |
+| -------------------- | ------------------------------------------------------------------------------------------------ | ------: | ----------------------------------------------------------- |
 | variable             | http://hl7.org/fhir/StructureDefinition/variable                                                 | ✅      |                                                             |  |
 | initialExpression    | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-initialExpression.html    | ✅      |                                                             |
 | candidateExpression  | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-candidateExpression.html  | ⚠️      | [#1038](https://github.com/google/android-fhir/issues/1038) |
