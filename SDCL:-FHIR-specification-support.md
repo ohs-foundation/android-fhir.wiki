@@ -67,7 +67,7 @@ This section summarizes the library's support for [advanced form rendering](http
 |:-------------------|:-------:|:----------------------------------------------------------|
 | rendering-style    | ⛔️      |                                                           |
 | rendering-xhtml    | ⛔️      |                                                           |
-| displayCatagory    | ✅      | `instructions` code only                                  |
+| displayCatagory    | ⚠️       | `instructions` code only                                  |
 | openLabel          | ⛔️      |                                                           |
 | hidden             | ✅      |                                                           |
 | itemMedia          | ✅      |                                                           |
@@ -168,17 +168,17 @@ The library supports the following [choice restrictions](http://hl7.org/fhir/uv/
 |:---------------------|:-------:|:-----------------------------------|
 | cqf-library          | ⛔️      |                                    |   
 | launchContext	       | ⛔️      |                                    |
-| variable             | ⛔️      |                                    | 
+| variable             | ✅      |                                    | 
 | initialExpression    | ✅      |                                    | 
-| calculatedExpression | ⛔️      |                                    | 
+| calculatedExpression | ✅      |                                    | 
 | cqf-calculatedValue  | ⛔️      |                                    | 
-| cqf-expression       | ⛔️      |                                    | 
+| cqf-expression       | ⚠️       | `text` only                        | 
 
 #### Other control
 
 | Code                 | Support | Notes                              |
 |:---------------------|:-------:|:-----------------------------------|
-| entryMode            | ⛔️      |                                    |   
+| entryMode            | ✅      |                                    |   
 | intial               | ✅      |                                    |
 | enableWhen           | ✅      |                                    |
 | enableWhenBehavior   | ✅      |                                    |
@@ -192,18 +192,22 @@ The library supports the following [choice restrictions](http://hl7.org/fhir/uv/
 
 ## Expression extensions
 
-This is the current set of identified expressions that we aim to support via **FHIRPath**. If there are additional extensions, [please create an issue](https://github.com/google/android-fhir/issues) describing the use case.
+This section summarizes the library's support for [expressions](http://build.fhir.org/ig/HL7/sdc/expressions.html).
 
 For examples, see http://build.fhir.org/ig/HL7/sdc/examples.html#using-calculatedexpression-and-variable
 
-| Name                 | Reference                                                                                        | Support | Notes                                                       |
-| -------------------- | ------------------------------------------------------------------------------------------------ | ------: | ----------------------------------------------------------- |
-| variable             | http://hl7.org/fhir/StructureDefinition/variable                                                 | ✅      |                                                             |  |
-| initialExpression    | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-initialExpression.html    | ✅      |                                                             |
-| candidateExpression  | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-candidateExpression.html  | ⚠️      | [#1038](https://github.com/google/android-fhir/issues/1038) |
-| answerExpression     | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-answerExpression.html     | ✅      |         |
-| calculatedExpression | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-calculatedExpression.html | ✅      |         |
-| enableWhenExpression | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-enableWhenExpression.html | ✅      |                                                             |
-| cqf-expression       | http://hl7.org/fhir/StructureDefinition/cqf-expression                                           | ⛔️      |                                                             |
-| launchContext        | http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext                   | ⛔️      | [#1061](https://github.com/google/android-fhir/issues/1061) |
-| library              | http://hl7.org/fhir/R4/extension-cqf-library.html                                                | ⛔️      | [#1060](https://github.com/google/android-fhir/issues/1060) |
+| Name                         | Support | Notes                                                       |
+| ---------------------------- | :-----: | ----------------------------------------------------------- |
+| variable                     | ✅      |                                                             |
+| answerExpression             | ✅      |                                                             |
+| initialExpression            | ✅      |                                                             |
+| candidateExpression          | ⚠️       | [#1038](https://github.com/google/android-fhir/issues/1038) |
+| contextExpression            | ⛔️      |                                                             |
+| calculatedExpression         | ✅      |                                                             |
+| enableWhenExpression         | ✅      |                                                             |
+| answerOptionToggleExpression | ⛔️      |                                                             |
+| itemPopulationContext        | ⛔️      |                                                             |
+| itemExtractionContext        | ⛔️      |                                                             |
+| constraint                   | ⛔️      |                                                             |
+| library                      | ⛔️      | [#1060](https://github.com/google/android-fhir/issues/1060) |
+| launchContext                | ⛔️      | [#1061](https://github.com/google/android-fhir/issues/1061) |
