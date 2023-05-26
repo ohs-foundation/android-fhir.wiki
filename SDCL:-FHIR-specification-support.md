@@ -50,7 +50,7 @@ The following table summarizes the library's support for [questionnaire item typ
 | Text              | Yes     | Rendered as multi-line text box                              |
 | Url               | No      |                                                              |
 | Choice            | Yes     |                                                              |
-| ~~Open Choice~~   | ~~Yes~~ | Deprecated in R5. Use answerConstraint instead.              |
+| ~~Open Choice~~   | ~~Yes~~ | Deprecated in R5. Use `answerConstraint` instead.            |
 | Attachment        | Yes     |                                                              |
 | Reference         | No      |                                                              |  
 | Quantity          | Yes     |                                                              |
@@ -67,7 +67,7 @@ This section summarizes the library's support for [advanced form rendering](http
 |:-------------------|:--------|:----------------------------------------------------------|
 | rendering-style    | No      |                                                           |
 | rendering-xhtml    | No      |                                                           |
-| displayCatagory    | Yes     | Only `instructions` code.                                 |
+| displayCatagory    | Yes     | `instructions` code only                                  |
 | openLabel          | No      |                                                           |
 | hidden             | Yes     |                                                           |
 | itemMedia          | Yes     |                                                           |
@@ -79,22 +79,24 @@ This section summarizes the library's support for [advanced form rendering](http
 |:-------------------|:--------|:------------------|
 | itemControl        | Yes     | See below         |
 | choiceOrientation  | Yes     |                   |
-| sliderStepValue    | Yes      |                   |
+| sliderStepValue    | Yes     |                   |
 | width              | No      |                   |
 | collapsible        | No      |                   |
 
 ##### Item control
 
-The [`itemControl`](https://build.fhir.org/codesystem-questionnaire-item-control.html) extension allows for the selection of a specific control widget for questionnaire items. See [example usage](http://build.fhir.org/ig/HL7/sdc/examples.html#itemControl). Item controls are only compatible with certain questionnaire item types (e.g. drop down item control cannot be applied to boolean type questions). This is listed in the `Compatible item type` column in the following table. Unsupported item controls are omitted in the table below.
+The [`itemControl`](https://build.fhir.org/ig/HL7/fhir-extensions/ValueSet-questionnaire-item-control.html) extension allows for the selection of a specific control widget for questionnaire items. See [example usage](http://build.fhir.org/ig/HL7/sdc/examples.html#itemControl). Item controls are only compatible with certain questionnaire item types (e.g. drop down item control cannot be applied to boolean type questions). This is listed in the `Compatible item type` column in the following table. Unsupported item controls are omitted in the table below.
 
 | Item control  | Compatible item type | Notes                                         |
 |:--------------|:---------------------|:----------------------------------------------|
 | Page          | Group                |                                               |
+| Fly-over      | Display              |                                               |
+| Help-Button   | Display              |                                               |
 | Auto-complete	| Choice               | Filter-forward based on inlined answerOptions |
 | Drop down	| Choice               | Default for 4 or more answer options          |
 | Check-box	| Choice               | Default for repeat answers                    |
 | Radio Button	| Choice               | Default for less than 4 answer options        |
-| Slider        | Integer              | WIP                                           |
+| Slider        | Integer              |                                               |
 
 #### Additional display content
 
