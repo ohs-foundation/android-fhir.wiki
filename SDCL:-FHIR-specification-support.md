@@ -29,7 +29,7 @@ The following table summarizes the library's support for the key fields in the [
 | answerValueSet    | Yes     |                                 |
 | answerOption      | Yes     |                                 |
 | initial           | Yes     |                                 |
-| item              | No      | [#910](https://github.com/google/android-fhir/issues/910) |
+| item              | Partial | Items nested under group are supported (see [#726](https://github.com/google/android-fhir/issues/726)); items nested under non-group questions are not yet supported (see [#910](https://github.com/google/android-fhir/issues/910)). |
 
 ### Questionnaire item type
 
