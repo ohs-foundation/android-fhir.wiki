@@ -13,7 +13,7 @@ The following table summarizes the library's support for the key fields in the [
 
 |                   | Support | Notes                           |
 |:------------------|:-------:|:--------------------------------|
-| linkId            | NA      |                                 |
+| linkId            | ✅      |                                 |
 | definition        | ✅      | See [Definition-based extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html#definition-based-extraction) |
 | code              | ⛔️      |                                 |
 | prefix            | ✅      |                                 |
