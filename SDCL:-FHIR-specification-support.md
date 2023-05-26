@@ -70,7 +70,7 @@ This section summarizes the library's support for [advanced form rendering](http
 | displayCatagory    | No      |                   |
 | openLabel          | No      |                   |
 | hidden             | Yes     |                   |
-| itemMedia          | WIP     | [#802](https://github.com/google/android-fhir/issues/802) |
+| itemMedia          | Yes     | [#802](https://github.com/google/android-fhir/issues/802) |
 | itemAnswerMedia    | No      |                   |
 
 #### Control appearance
