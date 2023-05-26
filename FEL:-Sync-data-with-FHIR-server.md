@@ -64,7 +64,7 @@ data class ServerConfiguration(
 )
 ```
 
-You may provide a NetworkConfiguration to adjust various network connection parameters. These parameters are:
+You may provide a `NetworkConfiguration` to adjust various network connection parameters. These parameters are:
 
 ```kotlin
 data class NetworkConfiguration(
