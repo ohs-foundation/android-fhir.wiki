@@ -49,7 +49,7 @@ The following table summarizes the library's support for [questionnaire item typ
 | String            | Yes     | Rendered as single-line text box                             |
 | Text              | Yes     | Rendered as multi-line text box                              |
 | Url               | No      |                                                              |
-| Choice            | Yes     | Can be single or multi-selection depending on use of repeats |
+| Choice            | Yes     |                                                              |
 | ~~Open Choice~~   | ~~Yes~~ | Deprecated in R5. Use answerConstraint instead.              |
 | Attachment        | Yes     |                                                              |
 | Reference         | No      |                                                              |  
