@@ -34,7 +34,7 @@ Also include the Internet permission in your application's manifest (`AndroidMan
 
 ### Provide a ServerConfiguration during FhirEngineProvider.init()
 
-If you are syncing to a FHIR server, you must include a `ServerConfiguration` with at least the `baseUrl` set with the URL of the server to sync with, as part of the `FhirEngineConfiguration`:
+If you are syncing to a FHIR server, you must include a `ServerConfiguration` with at least the `baseUrl` set with the URL of the server to sync with, as part of the [`FhirEngineConfiguration`](https://github.com/google/android-fhir/blob/master/engine/src/main/java/com/google/android/fhir/FhirEngineProvider.kt#L106):
 
 ```kotlin
 FhirEngineProvider.init(
@@ -46,7 +46,7 @@ FhirEngineProvider.init(
 )
 ```
 
-The `ServerConfiguration` takes in other parameters as well:
+The [`ServerConfiguration`](https://github.com/google/android-fhir/blob/master/engine/src/main/java/com/google/android/fhir/FhirEngineProvider.kt#L143) takes in other parameters as well:
 
 ```kotlin
 data class ServerConfiguration(
@@ -64,7 +64,7 @@ data class ServerConfiguration(
 )
 ```
 
-You may provide a `NetworkConfiguration` to adjust various network connection parameters. These parameters are:
+You may provide a [`NetworkConfiguration`](https://github.com/google/android-fhir/blob/master/engine/src/main/java/com/google/android/fhir/FhirEngineProvider.kt#L158) to adjust various network connection parameters. These parameters are:
 
 ```kotlin
 data class NetworkConfiguration(
