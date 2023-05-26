@@ -164,15 +164,15 @@ The library supports the following [choice restrictions](http://hl7.org/fhir/uv/
 
 #### Calculations
 
-| Code                 | Support | Notes                              |
+| Code                 | Support | Example | Notes                              |
 |:---------------------|:-------:|:-----------------------------------|
 | cqf-library          | ⛔️      |                                    |   
-| launchContext	       | ⛔️      |                                    |
+| launchContext	       | ✅      |                                    |
 | variable             | ✅      |                                    | 
 | initialExpression    | ✅      |                                    | 
-| calculatedExpression | ✅      |                                    | 
+| calculatedExpression | ✅      | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/behavior_calculated_expression.json)                                    | 
 | cqf-calculatedValue  | ⛔️      |                                    | 
-| cqf-expression       | ⚠️       | `text` only                        | 
+| cqf-expression       | ⚠️       | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/behavior_dynamic_question_text.json) | `text` only                        | 
 
 #### Other control
 
@@ -194,18 +194,18 @@ The library supports the following [choice restrictions](http://hl7.org/fhir/uv/
 
 This section summarizes the library's support for [expressions](http://build.fhir.org/ig/HL7/sdc/expressions.html).
 
-| Name                         | Support | Notes                                                       |
-| ---------------------------- | :-----: | ----------------------------------------------------------- |
-| variable                     | ✅      |                                                             |
-| answerExpression             | ✅      |                                                             |
-| initialExpression            | ✅      |                                                             |
-| candidateExpression          | ⚠️       | [#1038](https://github.com/google/android-fhir/issues/1038) |
-| contextExpression            | ⛔️      |                                                             |
-| calculatedExpression         | ✅      |                                                             |
-| enableWhenExpression         | ✅      |                                                             |
-| answerOptionToggleExpression | ⛔️      |                                                             |
-| itemPopulationContext        | ⛔️      |                                                             |
-| itemExtractionContext        | ⛔️      |                                                             |
-| constraint                   | ⛔️      |                                                             |
-| library                      | ⛔️      | [#1060](https://github.com/google/android-fhir/issues/1060) |
-| launchContext                | ✅      |                                                             |
+| Name                         | Support | Example | Notes                                                       |
+| ---------------------------- | :-----: | :------ | ----------------------------------------------------------- |
+| variable                     | ✅      |         |                                                             |
+| answerExpression             | ✅      |         |                                                             |
+| initialExpression            | ✅      |         |                                                             |
+| candidateExpression          | ⚠️       |         | [#1038](https://github.com/google/android-fhir/issues/1038) |
+| contextExpression            | ⛔️      |         |                                                             |
+| calculatedExpression         | ✅      | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/behavior_calculated_expression.json) |                                                             |
+| enableWhenExpression         | ✅      | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/behavior_skip_logic.json) |                                                             |
+| answerOptionToggleExpression | ⛔️      |         |                                                             |
+| itemPopulationContext        | ⛔️      |         |                                                             |
+| itemExtractionContext        | ⛔️      |         |                                                             |
+| constraint                   | ⛔️      |         |                                                             |
+| library                      | ⛔️      |         | [#1060](https://github.com/google/android-fhir/issues/1060) |
+| launchContext                | ✅      |         |                                                             |
