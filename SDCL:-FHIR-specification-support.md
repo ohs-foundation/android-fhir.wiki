@@ -113,7 +113,7 @@ The [`itemControl`](https://build.fhir.org/codesystem-questionnaire-item-control
 |:-------------------------|:--------|:-----------------------------------|
 | required                 | Yes     |                                    |
 | repeats	           | Yes     |                                    |
-| readOnly                 | No      |                                    |
+| readOnly                 | Yes     |                                    |
 | rendering-styleSensitive | No      |                                    |
 | optionalDisplay          | No      |                                    |
 
