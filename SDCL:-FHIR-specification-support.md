@@ -50,8 +50,8 @@ The following table summarizes the library's support for [questionnaire item typ
 | Text              | Yes     | Rendered as multi-line text box |
 | Url               | No      |                                 |
 | Choice            | Yes     | Can be single or multi-selection depending on use of repeats |
-| Open Choice       | Yes     | Enables a single-selection OR other value (entered as a string) |
-| Attachment        | Yes      |                                 |
+| ~~Open Choice~~   | ~~Yes~~ | Deprecated in R5.               |
+| Attachment        | Yes     |                                |
 | Reference         | No      |                                 |  
 | Quantity          | Yes     |                                 |
 
