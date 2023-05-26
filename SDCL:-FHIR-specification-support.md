@@ -111,8 +111,8 @@ The [`itemControl`](https://build.fhir.org/codesystem-questionnaire-item-control
 
 | Code                     | Support | Notes                              |
 |:-------------------------|:--------|:-----------------------------------|
-| required                 | No      |                                    |
-| repeats	           | No      |                                    |
+| required                 | Yes     |                                    |
+| repeats	           | Yes     |                                    |
 | readOnly                 | No      |                                    |
 | rendering-styleSensitive | No      |                                    |
 | optionalDisplay          | No      |                                    |
