@@ -12,24 +12,24 @@ In this section, we will provide details on how each requirement in these two sp
 The following table summarizes the library's support for the key fields in the [questionnaire item element](https://www.hl7.org/fhir/questionnaire-definitions.html#Questionnaire.item).
 
 |                   | Support | Notes                           |
-|:------------------|:--------|:--------------------------------|
-| linkId            | -       |                                 |
-| definition        | Yes     | See [Definition-based extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html#definition-based-extraction) |
-| code              | No      |                                 |
-| prefix            | Yes     |                                 |
-| text              | Yes     |                                 |
-| type              | Yes     | See [Questionnaire item type](#questionnaire-item-type) |
-| enableWhen        | Yes     |                                 |
-| enableBehavior    | Yes     |                                 |
-| required          | Yes     |                                 |
-| repeats           | Yes     |                                 |
-| readOnly          | Yes     |                                 |
-| maxLength         | Yes     |                                 |
-| answerConstraint  | No      |                                 |
-| answerValueSet    | Yes     |                                 |
-| answerOption      | Yes     |                                 |
-| initial           | Yes     |                                 |
-| item              | Partial | Items nested under group are supported (see [#726](https://github.com/google/android-fhir/issues/726)); items nested under non-group questions are not yet supported (see [#910](https://github.com/google/android-fhir/issues/910)). |
+|:------------------|:-------:|:--------------------------------|
+| linkId            | NA      |                                 |
+| definition        | ✅      | See [Definition-based extraction](http://build.fhir.org/ig/HL7/sdc/extraction.html#definition-based-extraction) |
+| code              | ⛔️      |                                 |
+| prefix            | ✅      |                                 |
+| text              | ✅      |                                 |
+| type              | ✅      | See [Questionnaire item type](#questionnaire-item-type) |
+| enableWhen        | ✅      |                                 |
+| enableBehavior    | ✅      |                                 |
+| required          | ✅      |                                 |
+| repeats           | ✅      |                                 |
+| readOnly          | ✅      |                                 |
+| maxLength         | ✅      |                                 |
+| answerConstraint  | ⛔️      |                                 |
+| answerValueSet    | ✅      |                                 |
+| answerOption      | ✅      |                                 |
+| initial           | ✅      |                                 |
+| item              | ⚠️       | Items nested under group are supported (see [#726](https://github.com/google/android-fhir/issues/726)); items nested under non-group questions are not yet supported (see [#910](https://github.com/google/android-fhir/issues/910)). |
 
 ### Questionnaire item type
 
@@ -37,23 +37,23 @@ The following table summarizes the library's support for [questionnaire item typ
 
 |Item type          | Support | Notes                                                        |
 |:------------------|:--------|:-------------------------------------------------------------|
-| Group             | Yes     |                                                              |
-| Display           | Yes     |                                                              |
-| Question          | Yes     | See sub-types below                                          |
-| Boolean           | Yes     |                                                              |
-| Decimal           | Yes     |                                                              |
-| Integer           | Yes     |                                                              |
-| Date              | Yes     |                                                              |
-| Date time         | Yes     |                                                              |
-| Time              | No      |                                                              |
-| String            | Yes     | Rendered as single-line text box                             |
-| Text              | Yes     | Rendered as multi-line text box                              |
-| Url               | No      |                                                              |
-| Choice            | Yes     |                                                              |
-| ~~Open Choice~~   | ~~Yes~~ | Deprecated in R5. Use `answerConstraint` instead.            |
-| Attachment        | Yes     |                                                              |
-| Reference         | No      |                                                              |  
-| Quantity          | Yes     |                                                              |
+| Group             | ✅      |                                                              |
+| Display           | ✅      |                                                              |
+| Question          | ✅      | See sub-types below                                          |
+| Boolean           | ✅      |                                                              |
+| Decimal           | ✅      |                                                              |
+| Integer           | ✅      |                                                              |
+| Date              | ✅      |                                                              |
+| Date time         | ✅      |                                                              |
+| Time              | ⛔️      |                                                              |
+| String            | ✅      | Rendered as single-line text box                             |
+| Text              | ✅      | Rendered as multi-line text box                              |
+| Url               | ⛔️      |                                                              |
+| Choice            | ✅      |                                                              |
+| ~~Open Choice~~   | ✅      | Deprecated in R5. Use `answerConstraint` instead.            |
+| Attachment        | ✅      |                                                              |
+| Reference         | ⛔️      |                                                              |  
+| Quantity          | ✅      |                                                              |
 
 ## Structured Data Capture Specification
 
@@ -65,23 +65,23 @@ This section summarizes the library's support for [advanced form rendering](http
 
 | Code               | Support | Notes                                                     |
 |:-------------------|:--------|:----------------------------------------------------------|
-| rendering-style    | No      |                                                           |
-| rendering-xhtml    | No      |                                                           |
-| displayCatagory    | Yes     | `instructions` code only                                  |
-| openLabel          | No      |                                                           |
-| hidden             | Yes     |                                                           |
-| itemMedia          | Yes     |                                                           |
-| itemAnswerMedia    | Yes     |                                                           |
+| rendering-style    | ⛔️      |                                                           |
+| rendering-xhtml    | ⛔️      |                                                           |
+| displayCatagory    | ✅      | `instructions` code only                                  |
+| openLabel          | ⛔️      |                                                           |
+| hidden             | ✅      |                                                           |
+| itemMedia          | ✅      |                                                           |
+| itemAnswerMedia    | ✅      |                                                           |
 
 #### Control appearance
 
 | Control appearance | Support | Notes             |
 |:-------------------|:--------|:------------------|
-| itemControl        | Yes     | See below         |
-| choiceOrientation  | Yes     |                   |
-| sliderStepValue    | Yes     |                   |
-| width              | No      |                   |
-| collapsible        | No      |                   |
+| itemControl        | ✅      | See below         |
+| choiceOrientation  | ✅      |                   |
+| sliderStepValue    | ✅      |                   |
+| width              | ⛔️      |                   |
+| collapsible        | ⛔️      |                   |
 
 ##### Item control
 
@@ -102,22 +102,22 @@ The [`itemControl`](https://build.fhir.org/ig/HL7/fhir-extensions/ValueSet-quest
 
 | Code               | Support | Notes                                                           |
 |:-------------------|:--------|:----------------------------------------------------------------|
-| supportLink        | No      |                                                                 |
-| choiceColumn	     | No      |                                                                 |
-| optionPrefix       | No      |                                                                 |
-| valueset-label     | No      |                                                                 |
-| entryFormat	     | WIP     | See [#1850](https://github.com/google/android-fhir/issues/1850) |
-| shortText          | No      |                                                                 |
+| supportLink        | ⛔️      |                                                                 |
+| choiceColumn	     | ⛔️      |                                                                 |
+| optionPrefix       | ⛔️      |                                                                 |
+| valueset-label     | ⛔️      |                                                                 |
+| entryFormat	     | ⚠️      | See [#1850](https://github.com/google/android-fhir/issues/1850) |
+| shortText          | ⛔️      |                                                                 |
 
 #### Other
 
 | Code                     | Support | Notes                              |
 |:-------------------------|:--------|:-----------------------------------|
-| required                 | Yes     |                                    |
-| repeats	           | Yes     |                                    |
-| readOnly                 | Yes     |                                    |
-| rendering-styleSensitive | No      |                                    |
-| optionalDisplay          | No      |                                    |
+| required                 | ✅      |                                    |
+| repeats	           | ✅      |                                    |
+| readOnly                 | ✅      |                                    |
+| rendering-styleSensitive | ⛔️      |                                    |
+| optionalDisplay          | ⛔️      |                                    |
 
 ### Enhanced behavior
 
@@ -129,16 +129,16 @@ The library supports the following [value constraints](http://hl7.org/fhir/uv/sd
 
 | Value constraint   | Support | Notes                              |
 |:-------------------|:--------|:-----------------------------------|
-| maxLength          | Yes     | See [Questionnaire item support](#questionnaire-item) |    
-| minLength	     | Yes     | Support for string inputs          |
-| regex              | Yes     |
-| minValue	     | Yes     |
-| maxValue	     | Yes     |
-| minQuantity        | No      |
-| maxQuantity        | No      |
-| maxDecimalPlaces   | Yes     |
-| mimeType	     | No      |
-| maxSize            | No      |
+| maxLength          | ✅      | See [Questionnaire item support](#questionnaire-item) |    
+| minLength	     | ✅      | Support for string inputs          |
+| regex              | ✅      |
+| minValue	     | ✅      |
+| maxValue	     | ✅      |
+| minQuantity        | ⛔️      |
+| maxQuantity        | ⛔️      |
+| maxDecimalPlaces   | ✅      |
+| mimeType	     | ⛔️      |
+| maxSize            | ⛔️      |
 
 #### Choice restriction
 
@@ -146,49 +146,49 @@ The library supports the following [choice restrictions](http://hl7.org/fhir/uv/
 
 | Choice restriction   | Support | Notes                           |
 |:---------------------|:--------|:--------------------------------|
-| answerOption         | Yes     |                                 |
-| answerValueSet       | Yes     |                                 |
-| answerExpression     | WIP     | [#1039](https://github.com/google/android-fhir/issues/1039) |
-| required             | Yes     | See [Questionnaire item support](#questionnaire-item-support)   |
-| repeats              | Yes     | See [Questionnaire item support](#questionnaire-item-support)   |
-| readOnly             | Yes     | See [Questionnaire item support](#questionnaire-item-support)   |
-| minOccurs            | No      |                                 |                                
-| maxOccurs            | No      |                                 |                               
-| optionExclusive      | Yes     |                                 |                                 
-| unitOption           | No      |                                 |
-| unitValueSet         | No      |                                 |
-| referenceResource    | No      |                                 |     
-| referenceProfile     | No      |                                 |         
-| candidateExpression  | WIP     | [#1038](https://github.com/google/android-fhir/issues/1038) |
-| lookupQuestionnaire  | No      |                                 |
+| answerOption         | ✅      |                                 |
+| answerValueSet       | ✅      |                                 |
+| answerExpression     | ✅      |                                 |
+| required             | ✅      |                                 |
+| repeats              | ✅      |                                 |
+| readOnly             | ✅      |                                 |
+| minOccurs            | ⛔️      |                                 |                                
+| maxOccurs            | ⛔️      |                                 |                               
+| optionExclusive      | ✅      |                                 |                                 
+| unitOption           | ⛔️      |                                 |
+| unitValueSet         | ⛔️      |                                 |
+| referenceResource    | ⛔️      |                                 |     
+| referenceProfile     | ⛔️      |                                 |         
+| candidateExpression  | ✅      |                                 |
+| lookupQuestionnaire  | ⛔️      |                                 |
 
 #### Calculations
 
 | Code                 | Support | Notes                              |
 |:---------------------|:--------|:-----------------------------------|
-| cqf-library          | No      |                                    |   
-| launchContext	       | No      |                                    |
-| variable             | No      |                                    | 
-| initialExpression    | Yes     |                                    | 
-| calculatedExpression | No      |                                    | 
-| cqf-calculatedValue  | No      |                                    | 
-| cqf-expression       | No      |                                    | 
+| cqf-library          | ⛔️      |                                    |   
+| launchContext	       | ⛔️      |                                    |
+| variable             | ⛔️      |                                    | 
+| initialExpression    | ✅      |                                    | 
+| calculatedExpression | ⛔️      |                                    | 
+| cqf-calculatedValue  | ⛔️      |                                    | 
+| cqf-expression       | ⛔️      |                                    | 
 
 #### Other control
 
 | Code                 | Support | Notes                              |
 |:---------------------|:--------|:-----------------------------------|
-| entryMode            | No      |                                    |   
-| intial               | Yes     |                                    |
-| enableWhen           | Yes     |                                    |
-| enableWhenBehavior   | Yes     |                                    |
-| enableWhenExpression | Yes     |                                    |
-| usageMode            | No      |                                    |
-| constraint           | No      |                                    |
-| endpoint             | No      |                                    |
-| signatureRequired    | No      |                                    |
-| ordinalValue         | No      |                                    |
-| text                 | No      |                                    |
+| entryMode            | ⛔️      |                                    |   
+| intial               | ✅      |                                    |
+| enableWhen           | ✅      |                                    |
+| enableWhenBehavior   | ✅      |                                    |
+| enableWhenExpression | ✅      |                                    |
+| usageMode            | ⛔️      |                                    |
+| constraint           | ⛔️      |                                    |
+| endpoint             | ⛔️      |                                    |
+| signatureRequired    | ⛔️      |                                    |
+| ordinalValue         | ⛔️      |                                    |
+| text                 | ⛔️      |                                    |
 
 ## Expression extensions
 
@@ -198,12 +198,12 @@ For examples, see http://build.fhir.org/ig/HL7/sdc/examples.html#using-calculate
 
 | Name                 | Reference                                                                                        | Support | Notes                                                       |
 | -------------------- | ------------------------------------------------------------------------------------------------ | ------- | ----------------------------------------------------------- |
-| variable             | http://hl7.org/fhir/StructureDefinition/variable                                                 | Yes     |                                                             |  |
-| initialExpression    | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-initialExpression.html    | Yes     |                                                             |
-| candidateExpression  | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-candidateExpression.html  | WIP     | [#1038](https://github.com/google/android-fhir/issues/1038) |
-| answerExpression     | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-answerExpression.html     | Yes     |         |
-| calculatedExpression | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-calculatedExpression.html | Yes     |         |
-| enableWhenExpression | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-enableWhenExpression.html | Yes     |                                                             |
-| cqf-expression       | http://hl7.org/fhir/StructureDefinition/cqf-expression                                           | No      |                                                             |
-| launchContext        | http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext                   | No      | [#1061](https://github.com/google/android-fhir/issues/1061) |
-| library              | http://hl7.org/fhir/R4/extension-cqf-library.html                                                | No      | [#1060](https://github.com/google/android-fhir/issues/1060) |
+| variable             | http://hl7.org/fhir/StructureDefinition/variable                                                 | ✅      |                                                             |  |
+| initialExpression    | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-initialExpression.html    | ✅      |                                                             |
+| candidateExpression  | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-candidateExpression.html  | ⚠️      | [#1038](https://github.com/google/android-fhir/issues/1038) |
+| answerExpression     | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-answerExpression.html     | ✅      |         |
+| calculatedExpression | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-calculatedExpression.html | ✅      |         |
+| enableWhenExpression | http://build.fhir.org/ig/HL7/sdc/StructureDefinition-sdc-questionnaire-enableWhenExpression.html | ✅      |                                                             |
+| cqf-expression       | http://hl7.org/fhir/StructureDefinition/cqf-expression                                           | ⛔️      |                                                             |
+| launchContext        | http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext                   | ⛔️      | [#1061](https://github.com/google/android-fhir/issues/1061) |
+| library              | http://hl7.org/fhir/R4/extension-cqf-library.html                                                | ⛔️      | [#1060](https://github.com/google/android-fhir/issues/1060) |
