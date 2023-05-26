@@ -51,7 +51,7 @@ The following table summarizes the library's support for [questionnaire item typ
 | Url               | No      |                                 |
 | Choice            | Yes     | Can be single or multi-selection depending on use of repeats |
 | Open Choice       | Yes     | Enables a single-selection OR other value (entered as a string) |
-| Attachment        | No      |                                 |
+| Attachment        | Yes      |                                 |
 | Reference         | No      |                                 |  
 | Quantity          | Yes     |                                 |
 
