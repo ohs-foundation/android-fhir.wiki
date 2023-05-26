@@ -79,7 +79,7 @@ This section summarizes the library's support for [advanced form rendering](http
 |:-------------------|:--------|:------------------|
 | itemControl        | Yes     | See below         |
 | choiceOrientation  | Yes     |                   |
-| sliderStepValue    | No      |                   |
+| sliderStepValue    | Yes      |                   |
 | width              | No      |                   |
 | collapsible        | No      |                   |
 
