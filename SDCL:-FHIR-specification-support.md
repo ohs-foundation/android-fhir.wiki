@@ -37,7 +37,7 @@ The following table summarizes the library's support for [questionnaire item typ
 
 |Item type          | Support | Example                                                                                                     | Notes                                                        |
 |:------------------|:-------:|:------------------------------------------------------------------------------------------------------------|:-------------------------------------------------------------|
-| Group             | ✅      | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/layout_paginated.json) |                                                              |
+| Group             | ✅      |                                                                                                                    |                                                              |
 | Display           | ✅      |                                                                                                                    |                                                              |
 | Question          | ✅      |                                                                                                                    | See sub-types below                                          |
 | Boolean           | ✅      | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_boolean_choice.json)   |                                                              |
