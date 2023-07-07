@@ -377,3 +377,79 @@ Complex queries including FHIRPath expressions, global common search parameters,
 val result = fhirEngine.search("Patient?active=true&gender=male&_sort=-name,gender&_count=11")
 ```
 
+## Adding custom search parameters
+
+You can define custom search parameters, in addition to the ones defined in the [FHIR spec](https://www.hl7.org/fhir/searchparameter-registry.html), add them to FHIR Engine and use them to search for resources. Adding custom search parameters is particularly useful when you want to search for extensions defined in custom profiles. 
+
+### Setting up custom search parameters
+```kotlin
+class FhirApplicationTest : Application(){
+
+  override fun onCreate() {
+    super.onCreate()
+
+    FhirEngineProvider.init(
+      FhirEngineConfiguration(
+        enableEncryptionIfSupported = true,
+        RECREATE_AT_OPEN,
+        ServerConfiguration("https://hapi.fhir.org/baseR4/"),
+        customSearchParameters = listOf(
+          SearchParameter().apply {
+            url = "http://example.com/SearchParameter/patient-mothersMaidenName"
+            addBase("Patient")
+            name = "mothers-maiden-name"
+            code = "mothers-maiden-name"
+            type = Enumerations.SearchParamType.STRING
+            expression =
+              "Patient.extension('http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName').value.as(String)"
+            description = "search on mother's maiden name"
+          },
+// Additional String Type Search param for Patient.identifier for value matching along with the standard Token Type provided by FHIR.
+          SearchParameter().apply {
+            url = "http://example.com/SearchParameter/patient-identifierPartial"
+            addBase("Patient")
+            name = "identifierPartial"
+            code = "identifierPartial"
+            type = Enumerations.SearchParamType.STRING
+            expression = "Patient.identifier.value"
+            description = "Search the identifier"
+          }
+        )
+      )
+    )
+  }
+}
+```
+
+### Searching with the added custom search parameters
+
+```kotlin 
+// Identifier partial search returns all Patients whose Patient.identifier.value starts with 5005- .
+fhirEngine.search<Patient> {
+  filter(
+    StringClientParam("identifierPartial"),
+    {
+      value = "5005-"
+      modifier = StringFilterModifier.STARTS_WITH
+    }
+  )
+}
+```
+
+```kotlin 
+// searching with the extension returns all Patients who have Marca as their Maiden name.
+// (custom extension http://example.com/SearchParameter/patient-mothersMaidenName).
+fhirEngine.search<Patient> {
+  filter(
+    StringClientParam("mothers-maiden-name"),
+    {
+      value = "Marca"
+      modifier = StringFilterModifier.MATCHES_EXACTLY
+    }
+  )
+}
+```
+
+**NOTE:**
+The engine doesn't automatically reindex existing resources after a new SearchParameter is added. Resources created after the new SearchParameter is created will be indexed accordingly. Updates to the existing resources will result in the reindexing of the resource.
+
