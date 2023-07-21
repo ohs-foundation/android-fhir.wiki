@@ -87,16 +87,16 @@ This section summarizes the library's support for [advanced form rendering](http
 
 The [`itemControl`](https://build.fhir.org/ig/HL7/fhir-extensions/ValueSet-questionnaire-item-control.html) extension allows for the selection of a specific control widget for questionnaire items. See [example usage](http://build.fhir.org/ig/HL7/sdc/examples.html#itemControl). Item controls are only compatible with certain questionnaire item types (e.g. drop down item control cannot be applied to boolean type questions). This is listed in the `Compatible item type` column in the following table. Unsupported item controls are omitted in the table below.
 
-| Item control  | Compatible item type | Example | Notes                                         |
-|:--------------|:---------------------|:--------|:----------------------------------------------|
-| Page          | Group                | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/layout_paginated.json)              |                                               |
+| Item control  | Compatible item type | Example | Notes                                         | Image |
+|:--------------|:---------------------|:--------|:----------------------------------------------|:-----:|
+| Page          | Group                | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/layout_paginated.json)              |                                               | |
 | Fly-over      | Display              |         |                                               |
-| Help-Button   | Display              | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_help.json)                |                                               |
-| Auto-complete	| Choice               | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_auto_complete.json)       | Filter-forward based on inlined answerOptions |
-| Drop down	| Choice               | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_dropdown.json)            | Default for 4 or more answer options          |
-| Check-box	| Choice               | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_multi_select_choice.json) | Default for repeat answers                    |
-| Radio Button	| Choice               | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_single_choice.json)       | Default for less than 4 answer options        |
-| Slider        | Integer              | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_slider.json)              |                                               |
+| Help-Button   | Display              | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_help.json)                |                                               | |
+| Auto-complete	| Choice               | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_auto_complete.json)       | Filter-forward based on inlined answerOptions | |
+| Drop down	| Choice               | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_dropdown.json)            | Default for 4 or more answer options          | ![image](sdc-ref-dropdown.png) |
+| Check-box	| Choice               | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_multi_select_choice.json) | Default for repeat answers                    | |
+| Radio Button	| Choice               | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_single_choice.json)       | Default for less than 4 answer options        | |
+| Slider        | Integer              | [JSON](https://github.com/google/android-fhir/blob/master/catalog/src/main/assets/component_slider.json)              |                                               | |
 
 #### Additional display content
 
