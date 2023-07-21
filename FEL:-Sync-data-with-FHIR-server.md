@@ -129,76 +129,51 @@ class FhirPeriodicSyncWorker(appContext: Context, workerParams: WorkerParameters
 
 ```
 
-See [`FhirPeriodicSyncWorker`](https://github.com/google/android-fhir/blob/master/demo/src/main/java/com/google/android/fhir/demo/data/FhirPeriodicSyncWorker.kt) from the demo app for an example implementation.
+See [`DemoFhirSyncWorker`](https://github.com/google/android-fhir/blob/master/demo/src/main/java/com/google/android/fhir/demo/data/DemoFhirSyncWorker.kt) from the demo app for an example implementation.
 
 
-## Sync once
+## Sync
 
-Following are various strategies for syncing with a remote server once. You may wish to do so to trigger an initial sync on application launch, or for user-initiated syncs.
-
-### Using FhirSyncWorker
+Once you have set up your FhirSyncWorker, you can can start syncing with a remote server. To trigger a user-initiated sync, you can use the [Sync.oneTimeSync](https://github.com/google/android-fhir/blob/master/engine/src/main/java/com/google/android/fhir/sync/Sync.kt#L54) API:
 
 ```kotlin
 Sync.oneTimeSync<FhirPeriodicSyncWorker>(applicationContext)
 ```
 
-### Using a suspend function
+if you would like to collect the state of SyncJobStatus as it updates, you can collect the job like this:
 
 ```kotlin
 CoroutineScope.launch {
-  val result = Sync.oneTimeSync(applicationContext,
-                                fhirEngine,
-                                DownloadWorkManagerImpl(),
-                                resolver = AcceptRemoteConflictResolver )
+  Sync.oneTimeSync<DemoFhirSyncWorker>(applicationContext)
+    .shareIn(this, SharingStarted.Eagerly, 0)
+    .collect {  /* Handle SyncJobStatus here */ }
 }
 ```
 
-### Using a suspend function with shared flow
+We can also sync at repeated intervals with a remote server as well, by using the [Sync.periodicSync](https://github.com/google/android-fhir/blob/master/engine/src/main/java/com/google/android/fhir/sync/Sync.kt#L80) API:
 
 ```kotlin
-CoroutineScope.launch {
-  val results = mutableListOf<State>()
-
-  val flow = MutableSharedFlow<State>()
-  val syncJob = Sync.basicSyncJob(applicationContext)
-  val job = launch { flow.collect { /* Handle state here */ results.add(it) } }
-
-  syncJob.run(
-    fhirEngine,
-    DownloadWorkManagerImpl(),
-    AcceptRemoteConflictResolver,
-    flow
-  )
-
-  job.cancel()
-}
-```
-
-## Sync periodically
-
-Following are various strategies for continuously syncing with a remote server.
-
-### Using FhirSyncWorker 
-
-```kotlin
-Sync.periodicSync<FhirPeriodicSyncWorker>(applicationContext, PeriodicSyncConfiguration(
+Sync.periodicSync<DemoFhirSyncWorker>(applicationContext, PeriodicSyncConfiguration(
   syncConstraints = Constraints.Builder().build(),
   repeat = RepeatInterval(interval = 15, timeUnit = TimeUnit.MINUTES)
 )
 ```
 
-### Using FhirSyncWorker and collecting state as well
+Similar to the oneTimeSync API, we can also collect the SyncJobStatus as well:
 
 ```kotlin
 CoroutineScope.launch {
-val job = Sync.basicSyncJob(applicationContext)
-job.poll(
-   PeriodicSyncConfiguration(
-     syncConstraints = Constraints.Builder().build(),
-     repeat = RepeatInterval(interval = 15, timeUnit = TimeUnit.MINUTES)
-   ),
-   FhirPeriodicSyncWorker::class.java
- )
- .collect { /**Handle State Here*/ }
+  Sync.periodicSync<DemoFhirSyncWorker>(
+      application.applicationContext,
+      periodicSyncConfiguration =
+        PeriodicSyncConfiguration(
+          syncConstraints = Constraints.Builder().build(),
+              repeat = RepeatInterval(interval = 15, timeUnit = TimeUnit.MINUTES)
+        )
+    )
+    .shareIn(this, SharingStarted.Eagerly, 10)
+    .collect { /**Handle SyncJobStatus Here*/ }
 }
 ```
+
+Under the hood, both Sync APIs use the WorkManager library. To read more about the WorkManager library, check out the docs [here](https://developer.android.com/reference/androidx/work/WorkManager)
