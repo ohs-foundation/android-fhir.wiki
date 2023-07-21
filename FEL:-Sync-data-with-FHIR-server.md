@@ -103,7 +103,7 @@ Putting all this together, we can have a ServerConfiguration that looks like thi
 
 Next, provide an implementation of `DownloadWorkManager`.
 
-See [`DownloadWorkManagerImpl`](https://github.com/google/android-fhir/blob/master/demo/src/main/java/com/google/android/fhir/demo/data/DownloadWorkManagerImpl.kt) from the demo app for an example implementation.
+See [`TimestampBasedDownloadWorkManagerImpl`](https://github.com/google/android-fhir/blob/master/demo/src/main/java/com/google/android/fhir/demo/data/TimestampBasedDownloadWorkManagerImpl.kt) from the demo app for an example implementation.
 
 
 ### Implement a subclass of FhirSyncWorker
