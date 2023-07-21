@@ -54,11 +54,8 @@ data class ServerConfiguration(
   val baseUrl: String,
   /** A configuration to provide the network connection parameters. */
   val networkConfiguration: NetworkConfiguration = NetworkConfiguration(),
-  /**
-   * An [Authenticator] for supplying any auth token that may be necessary to communicate with the
-   * server
-   */
-  val authenticator: Authenticator? = null,
+  /** An [HttpAuthenticator] for providing HTTP authorization header. */
+  val authenticator: HttpAuthenticator? = null,
   /** Logs the communication between the engine and the remote server. */
   val httpLogger: HttpLogger = HttpLogger.NONE
 )
@@ -81,7 +78,7 @@ data class NetworkConfiguration(
 
 By default, `uploadWithGzip` is set to `false`. If you are uploading to Google Cloud FHIR Store or a HAPI FHIR Server, we recommend setting it to `true` as those two servers support gzip compression.
 
-The `ServerConfiguration` config also supports OAuth 2.0 Bearer Token authentication. To use it, implement the `Authenticator` interface and its `getAccessToken()` function, which should return the bearer token string required by the server. It will be added to the header of all requests.
+The `ServerConfiguration` config also supports OAuth 2.0 Bearer Token authentication. To use it, implement the [`HttpAuthenticator`](https://github.com/google/android-fhir/blob/master/engine/src/main/java/com/google/android/fhir/sync/HttpAuthenticator.kt#L33) interface using the [HttpAuthenticationMethod.Bearer](https://github.com/google/android-fhir/blob/master/engine/src/main/java/com/google/android/fhir/sync/HttpAuthenticator.kt#L52) function, which should return the bearer token string required by the server. It will be added to the header of all requests.
 
 Finally, you can set the logging verbosity and format between the client and the server by setting the `httpLogger` parameter, which takes in an initialized `HttpLogger` class. 
 
@@ -95,7 +92,8 @@ Putting all this together, we can have a ServerConfiguration that looks like thi
                 if (BuildConfig.DEBUG) HttpLogger.Level.BODY else HttpLogger.Level.BASIC
               )
             ) { Timber.tag("App-HttpLog").d(it) },
-          networkConfiguration = NetworkConfiguration(uploadWithGzip = true)
+          networkConfiguration = NetworkConfiguration(uploadWithGzip = true),
+          authenticator = { HttpAuthenticationMethod.Bearer("mySecureToken") }
         )
 ```
 
