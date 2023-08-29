@@ -106,7 +106,7 @@ The [`itemControl`](https://build.fhir.org/ig/HL7/fhir-extensions/ValueSet-quest
 | choiceColumn	     | ⛔️      |                                                                 |
 | optionPrefix       | ⛔️      |                                                                 |
 | valueset-label     | ⛔️      |                                                                 |
-| entryFormat	     | ⚠️      | See [#1850](https://github.com/google/android-fhir/issues/1850)  |
+| entryFormat	     | ⚠️      | Used in SDC for user guidance, not for validation. However, we use it to validate date where appropriate. See [#1850](https://github.com/google/android-fhir/issues/1850).  |
 | shortText          | ⛔️      |                                                                 |
 
 #### Other
