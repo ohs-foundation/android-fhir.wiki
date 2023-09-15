@@ -14,9 +14,9 @@ Figure 1: FHIR Engine Library components
 The FHIR Engine library comprises an SQLLite database for offline storage of FHIR Resources and a suite of APIs (sync, search, data-access) for managing FHIR resources on the device.
 
 **Local db for offline storage of FHIR resources**
-* The backbone of the FHIR Engine Library is the **SQLite database** storing FHIR resources in serialized JSON format.
-* Data stored in the on device storage is **stored securely** - see [encryption section](#database-encryption)
-* The database has **indexes for enabling fast retrieval** of resources based on <index keys>
+* The backbone of the FHIR Engine Library is the **SQLite database** storing FHIR resources in serialized JSON format
+* Data stored in the on device storage is **[stored securely](https://github.com/google/android-fhir/wiki/FEL%3A-Privacy-%26-security)**
+* The database has **indexes for enabling fast retrieval** of resources based on [FHIR Search](https://www.hl7.org/fhir/search.html)
 
 **FHIR Engine APIs**
 - **Data Access API**: basic access to local FHIR resources, namely, the CRUD operations: create, read, update, and delete. This relies on the HAPI FHIR Structures libraries ([api docs](https://hapifhir.io/hapi-fhir/apidocs/hapi-fhir-structures-r4/) | [documentation](https://hapifhir.io/hapi-fhir/docs/model/working_with_resources.html))
