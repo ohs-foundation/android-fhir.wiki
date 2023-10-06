@@ -1,17 +1,16 @@
 To get started, you need an Android Studio project first. If you are new to Android, start with the [Build Your First App](https://developer.android.com/training/basics/firstapp) tutorial. The rest of this document assumes familiarity with the fundamentals of Android development.
 
-The SDK supports Android 26 (Oreo) and above. Android Studio 4.0 or above is required for [Java 8 library desugaring](https://developer.android.com/studio/preview/features#j8-desugar).
+The Workflow library supports Android 24 and above. Android Studio 4.0 or above is required for [Java 11 library desugaring](https://developer.android.com/studio/write/java11-default-support-table).
 
 This guide is intended for developers who are familiar with basic Android development with Kotlin, and proficient in working with FHIR concepts and resources.
 
 ## Add the Workflow Library
 
-Once you have set up your project in Android Studio, set the `minSdk` of the app to `26` and add the Engine and Workflow modules to your app's build.gradle file: 
+Once you have set up your project in Android Studio, set the `minSdk` of the app to `24` and add the Workflow modules to your app's build.gradle file: 
 
 ```gradle
 dependencies {
-  implementation("com.google.android.fhir:engine:0.1.0-beta02")
-  implementation("com.google.android.fhir:workflow:0.1.0-alpha02")
+  implementation("com.google.android.fhir:workflow:0.1.0-alpha03")
 }
 ```
 
