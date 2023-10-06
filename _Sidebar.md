@@ -29,7 +29,7 @@
     * [Compile CQL](https://github.com/google/android-fhir/wiki/WFL:-Compile-and-Execute-CQL) 
 * References
   * [Extensions](https://github.com/google/android-fhir/wiki/Extensions)
-  * [External Dependencies](https://github.com/google/android-fhir/wiki/Dependencies)
+  * [External Dependencies](https://github.com/google/android-fhir/wiki/External-Dependencies)
 * SDK Development
   * [Contributing](https://github.com/google/android-fhir/wiki/Contributing)
   * [Roadmap](https://github.com/google/android-fhir/wiki/Roadmap)
