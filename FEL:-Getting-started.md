@@ -49,7 +49,7 @@ class MyApplication : Application() {
 
 When you need to use a `FhirEngine`, make sure to call the method `FhirEngineProvider.getInstance(Context)`:
 
-```
+```kotlin
 val fhirEngine = FhirEngineProvider.getInstance(this)
 ```
 
