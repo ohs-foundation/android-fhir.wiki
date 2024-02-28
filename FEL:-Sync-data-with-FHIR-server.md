@@ -1,14 +1,20 @@
-There are two ways to synchronize with a FHIR server: **one-time sync** to trigger a sync job on user demand, or **schedule a periodic sync job** that will synchronize automatically with the FHIR server.
+This guide explains how to synchronize data between your Android app and a FHIR server using the Android FHIR Engine. The FHIR Engine provides two ways to achieve this: **one-time sync** and **periodic sync**.
+
+**One-time sync** allows you to trigger a synchronization job manually, on demand. This is useful for scenarios where you want to control when data is synchronized, such as when a user explicitly requests it.
+
+**Periodic sync** allows you to schedule a job that automatically synchronizes data with the FHIR server at regular intervals. This is useful for keeping the local data in your app up-to-date with the server.
 
 ## Initial setup
 
+Before you can start syncing data, you need to perform some initial setup.
+
 ### Server requirements
 
-Sync uses http `PUT` to create resources and `PATCH` to update. The FHIR server you are syncing with must support the [optional capability to allow clients to `PUT` resources to locations that don't yet exist](https://www.hl7.org/fhir/http.html#upsert).
+The FHIR server you are syncing with must support the [optional capability to allow clients to `PUT` resources to locations that don't yet exist (upsert)](https://www.hl7.org/fhir/http.html#upsert).
 
-### Add necessary prerequisites
+### Add dependencies and permissions
 
-Add `work-runtime-ktx` as a dependency to your module's app-level `build.gradle` file, typically `app/build.gradle`:
+* Add the `work-runtime-ktx` dependency to your app-level `build.gradle` file, typically `app/build.gradle`:
 
 ```kotlin
 dependencies {
@@ -17,8 +23,7 @@ dependencies {
 }
 ```
 
-Also include the Internet permission in your application's manifest (`AndroidManifest.xml`):
-
+* Include the Internet permission in your `AndroidManifest.xml`:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -32,55 +37,29 @@ Also include the Internet permission in your application's manifest (`AndroidMan
 </manifest>
 ```
 
-### Provide a ServerConfiguration during FhirEngineProvider.init()
+### Configure FhirEngine
 
-If you are syncing to a FHIR server, you must include a `ServerConfiguration` with at least the `baseUrl` set with the URL of the server to sync with, as part of the [`FhirEngineConfiguration`](https://github.com/google/android-fhir/blob/master/engine/src/main/java/com/google/android/fhir/FhirEngineProvider.kt#L106):
+* During `FhirEngineProvider.init()`, provide a `ServerConfiguration` object with at least the `baseUrl` set to the URL of your FHIR server as part of the [`FhirEngineConfiguration`](https://github.com/google/android-fhir/blob/master/engine/src/main/java/com/google/android/fhir/FhirEngineProvider.kt#L106):
 
 ```kotlin
 FhirEngineProvider.init(
   FhirEngineConfiguration(
     enableEncryptionIfSupported = true,
-    RECREATE_AT_OPEN,
-    ServerConfiguration("https://hapi.fhir.org/baseR4/"),
+    databaseErrorStrategy = DatabaseErrorStrategy.RECREATE_AT_OPEN,
+    serverConfiguration = ServerConfiguration("https://your-fhir-server-url"),
   )
 )
 ```
 
-The [`ServerConfiguration`](https://github.com/google/android-fhir/blob/master/engine/src/main/java/com/google/android/fhir/FhirEngineProvider.kt#L143) takes in other parameters as well:
+#### Advanced configuration
 
-```kotlin
-data class ServerConfiguration(
-  /** Url of the remote FHIR server. */
-  val baseUrl: String,
-  /** A configuration to provide the network connection parameters. */
-  val networkConfiguration: NetworkConfiguration = NetworkConfiguration(),
-  /** An [HttpAuthenticator] for providing HTTP authorization header. */
-  val authenticator: HttpAuthenticator? = null,
-  /** Logs the communication between the engine and the remote server. */
-  val httpLogger: HttpLogger = HttpLogger.NONE
-)
-```
+The [`ServerConfiguration`](https://github.com/google/android-fhir/blob/master/engine/src/main/java/com/google/android/fhir/FhirEngineProvider.kt#L143) takes in other parameters as well.
 
-You may provide a [`NetworkConfiguration`](https://github.com/google/android-fhir/blob/master/engine/src/main/java/com/google/android/fhir/FhirEngineProvider.kt#L158) to adjust various network connection parameters. These parameters are:
+Optionally, you can customize network connection parameters like timeouts and gzip compression using [`NetworkConfiguration`](https://github.com/google/android-fhir/blob/master/engine/src/main/java/com/google/android/fhir/FhirEngineProvider.kt#L164). By default, `uploadWithGzip` is set to `false`. If you are uploading to Google Cloud FHIR Store or a HAPI FHIR Server, we recommend setting it to `true` as those two servers support gzip compression.
 
-```kotlin
-data class NetworkConfiguration(
-  /** Connection timeout (in seconds). The default is 10 seconds. */
-  val connectionTimeOut: Long = 10,
-  /** Read timeout (in seconds) for network connection. The default is 10 seconds. */
-  val readTimeOut: Long = 10,
-  /** Write timeout (in seconds) for network connection. The default is 10 seconds. */
-  val writeTimeOut: Long = 10,
-  /** Compresses requests when uploading to a server that supports gzip. */
-  val uploadWithGzip: Boolean = false,
-)
-```
+If your server requires authentication, implement the `HttpAuthenticator` interface and provide it to `ServerConfiguration`. This allows you to specify how the FHIR Engine should authenticate with the server. For example, let's say your server requires OAuth 2.0 Bearer Token authentication. To use it, implement the [`HttpAuthenticator`](https://github.com/google/android-fhir/blob/master/engine/src/main/java/com/google/android/fhir/sync/HttpAuthenticator.kt#L33) interface using the [HttpAuthenticationMethod.Bearer](https://github.com/google/android-fhir/blob/master/engine/src/main/java/com/google/android/fhir/sync/HttpAuthenticator.kt#L52) function, which should return the bearer token string required by the server. It will be added to the header of all requests.
 
-By default, `uploadWithGzip` is set to `false`. If you are uploading to Google Cloud FHIR Store or a HAPI FHIR Server, we recommend setting it to `true` as those two servers support gzip compression.
-
-The `ServerConfiguration` config also supports OAuth 2.0 Bearer Token authentication. To use it, implement the [`HttpAuthenticator`](https://github.com/google/android-fhir/blob/master/engine/src/main/java/com/google/android/fhir/sync/HttpAuthenticator.kt#L33) interface using the [HttpAuthenticationMethod.Bearer](https://github.com/google/android-fhir/blob/master/engine/src/main/java/com/google/android/fhir/sync/HttpAuthenticator.kt#L52) function, which should return the bearer token string required by the server. It will be added to the header of all requests.
-
-Finally, you can set the logging verbosity and format between the client and the server by setting the `httpLogger` parameter, which takes in an initialized `HttpLogger` class. 
+For debugging purposes, you can configure the `httpLogger` parameter in `ServerConfiguration` to log the communication between the FHIR Engine and the server.
 
 Putting all this together, we can have a ServerConfiguration that looks like this:
 ```kotlin
@@ -97,50 +76,57 @@ Putting all this together, we can have a ServerConfiguration that looks like thi
         )
 ```
 
-### Implement a subclass of DownloadWorkManager
+### Implement DownloadWorkManager
 
-Next, provide an implementation of `DownloadWorkManager`.
-
-See [`TimestampBasedDownloadWorkManagerImpl`](https://github.com/google/android-fhir/blob/master/demo/src/main/java/com/google/android/fhir/demo/data/TimestampBasedDownloadWorkManagerImpl.kt) from the demo app for an example implementation.
+Create a subclass of [`DownloadWorkManager`](https://github.com/google/android-fhir/blob/master/engine/src/main/java/com/google/android/fhir/sync/DownloadWorkManager.kt) to define how the engine should generate download requests and process responses from the server. You can refer to the [`TimestampBasedDownloadWorkManagerImpl`](https://github.com/google/android-fhir/blob/master/demo/src/main/java/com/google/android/fhir/demo/data/TimestampBasedDownloadWorkManagerImpl.kt) in the demo app for an example implementation.
 
 
-### Implement a subclass of FhirSyncWorker
+### Implement FhirSyncWorker
 
-Finally, provide an implementation of `FhirSyncWorker`. 
+Finally, provide an implementation of `FhirSyncWorker`. This class is responsible for defining how your app interacts with the FHIR Engine during synchronization. It has four functions to implement:
 
-The class has 3 functions to implement:
+* **`getDownloadWorkManager()`**: This should return the implementation of `DownloadWorkManager` you created earlier.
+* **`getConflictResolver()`**: This controls how conflicts between the local and remote versions of resources are resolved. You can set it to `AcceptLocalConflictResolver` if the local version should take precedence, or `AcceptRemoteConflictResolver` if the remote version should.
+* **`getFhirEngine()`**: This should return your application's `FhirEngine` instance.
+* **`getUploadStrategy()`**: This defines how local changes are uploaded to the FHIR server. Currently, the only supported strategy is `UploadStrategy.AllChangesSquashedBundlePut`, which squashes all local changes into a single bundle and uses the `PUT` method to upload it.
 
-*   `getDownloadWorkManager()` - this should return the implementation of `DownloadWorkManager` you created earlier.
-*   `getConflictResolver()` - this controls how conflicts between the local and remote version of resources are resolved, and can be set to `AcceptLocalConflictResolver` if the local version should take precedence, or `AcceptRemoteConflictResolver` if the remote version should.
-*   `getFhirEngine()` - this should return your application's `FhirEngine` instance.  
+Here's an example implementation:
 
 ```kotlin
 class FhirPeriodicSyncWorker(appContext: Context, workerParams: WorkerParameters) :
   FhirSyncWorker(appContext, workerParams) {
 
   override fun getDownloadWorkManager(): DownloadWorkManager {
-    return DownloadWorkManagerImpl()
+    return DownloadWorkManagerImpl() // Replace with your implementation
   }
 
   override fun getConflictResolver() = AcceptLocalConflictResolver
 
   override fun getFhirEngine() = FhirApplication.fhirEngine(applicationContext)
-}
 
+  override fun getUploadStrategy(): UploadStrategy {
+    return UploadStrategy.AllChangesSquashedBundlePut
+  }
+}
 ```
 
-See [`DemoFhirSyncWorker`](https://github.com/google/android-fhir/blob/master/demo/src/main/java/com/google/android/fhir/demo/data/DemoFhirSyncWorker.kt) from the demo app for an example implementation.
+Remember to replace `DownloadWorkManagerImpl` with your actual implementation.
 
+See the [`DemoFhirSyncWorker`](https://github.com/google/android-fhir/blob/master/demo/src/main/java/com/google/android/fhir/demo/data/DemoFhirSyncWorker.kt) in the demo app for a more complete example.
 
-## Sync
+## Perform synchronization
 
-Once you have set up your FhirSyncWorker, you can can start syncing with a remote server. To trigger a user-initiated sync, you can use the [Sync.oneTimeSync](https://github.com/google/android-fhir/blob/master/engine/src/main/java/com/google/android/fhir/sync/Sync.kt#L54) API:
+Once you have completed the initial setup, you can start syncing data with the FHIR server.
+
+### One-Time Sync
+
+Use the [Sync.oneTimeSync](https://github.com/google/android-fhir/blob/master/engine/src/main/java/com/google/android/fhir/sync/Sync.kt#L54) API:
 
 ```kotlin
 Sync.oneTimeSync<FhirPeriodicSyncWorker>(applicationContext)
 ```
 
-if you would like to collect the state of SyncJobStatus as it updates, you can collect the job like this:
+This triggers a single sync job. You can collect the `SyncJobStatus` from the returned `Flow` to monitor the progress and result of the job.
 
 ```kotlin
 CoroutineScope.launch {
@@ -150,16 +136,21 @@ CoroutineScope.launch {
 }
 ```
 
-We can also sync at repeated intervals with a remote server as well, by using the [Sync.periodicSync](https://github.com/google/android-fhir/blob/master/engine/src/main/java/com/google/android/fhir/sync/Sync.kt#L80) API:
+### Periodic Sync
+
+Use the [Sync.periodicSync](https://github.com/google/android-fhir/blob/master/engine/src/main/java/com/google/android/fhir/sync/Sync.kt#L80) API.
 
 ```kotlin
-Sync.periodicSync<DemoFhirSyncWorker>(applicationContext, PeriodicSyncConfiguration(
-  syncConstraints = Constraints.Builder().build(),
-  repeat = RepeatInterval(interval = 15, timeUnit = TimeUnit.MINUTES)
+Sync.periodicSync<YourFhirSyncWorker>(
+  applicationContext,
+  PeriodicSyncConfiguration(
+    syncConstraints = Constraints.Builder().build(),
+    repeat = RepeatInterval(interval = 15, timeUnit = TimeUnit.MINUTES)
+  )
 )
 ```
 
-Similar to the oneTimeSync API, we can also collect the SyncJobStatus as well:
+This schedules a periodic sync job that runs according to the specified `PeriodicSyncConfiguration`. You can customize the sync constraints and repeat interval as needed. Similar to one-time sync, you can collect the `PeriodicSyncJobStatus` from the returned `Flow` to monitor the job.
 
 ```kotlin
 CoroutineScope.launch {
@@ -176,4 +167,4 @@ CoroutineScope.launch {
 }
 ```
 
-Under the hood, both Sync APIs use the WorkManager library. To read more about the WorkManager library, check out the docs [here](https://developer.android.com/reference/androidx/work/WorkManager)
+Note: Both sync methods utilize the WorkManager library under the hood. For more information on WorkManager, refer to the [official documentation](https://developer.android.com/reference/androidx/work/WorkManager)
