@@ -1,6 +1,6 @@
 ## What is the Structured Data Capture Library?
 
-The Structured Data Capture Library lets you easily build Android Kotlin applications that capture and process healthcare data using the [FHIR Questionnaire](https://www.hl7.org/fhir/questionnaire.html). 
+The Structured Data Capture Library lets you easily build Android applications that capture and process healthcare data using the [FHIR Questionnaire](https://www.hl7.org/fhir/questionnaire.html). 
 
 **[GET STARTED](https://github.com/google/android-fhir/wiki/SDCL%3A-Getting-Started)**
 
